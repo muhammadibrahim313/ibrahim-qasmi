@@ -1,73 +1,68 @@
-# Welcome to your Lovable project
+<div align="center">
 
-## Project info
+# ibrahimqasmi.com
 
-**URL**: https://lovable.dev/projects/f3959fb1-3f30-4a40-b9b7-b5570d95f643
+The source code of my personal website.
 
-## How can I edit this code?
+[![Website](https://img.shields.io/badge/Live-ibrahimqasmi.com-0A66C2?style=flat-square)](https://ibrahimqasmi.com)
+[![Research](https://img.shields.io/badge/Research-research.ibrahimqasmi.com-4B5563?style=flat-square)](https://research.ibrahimqasmi.com)
+[![Academic](https://img.shields.io/badge/Academic-academic.ibrahimqasmi.com-4B5563?style=flat-square)](https://academic.ibrahimqasmi.com)
+[![Kaggle](https://img.shields.io/badge/Kaggle-ibrahimqasimi-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/ibrahimqasimi)
 
-There are several ways of editing your application.
+</div>
 
-**Use Lovable**
+## About
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/f3959fb1-3f30-4a40-b9b7-b5570d95f643) and start prompting.
+This is where I keep everything in one place: my Kaggle work as Pakistan's youngest 3x Kaggle Grandmaster, the hackathons I've won, my research, the people I mentor, and what I write about along the way.
 
-Changes made via Lovable will be committed automatically to this repo.
+My research and academic pages live on their own subdomains, linked above.
 
-**Use your preferred IDE**
+## What's on the site
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- **Home and About:** who I am and what I'm working on now
+- **Achievements:** Kaggle competition results, hackathon wins and competitive programming
+- **Skills and Projects:** what I work with and things I've built, with links to code and demos
+- **Experience and Education:** where I've worked and my degree at BZU
+- **Mentorship and community:** Topmate, teaching, BTAJI Crew and the events I've hosted or judged
+- **Publications:** preprints and papers under review
+- **Blogs:** competition write-ups and notes, including my CSIRO solution
+- **Recommendations and testimonials:** what people I've worked with say
+- **Contact:** how to reach me
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Built with
 
-Follow these steps:
+- Vite, React and TypeScript
+- Tailwind CSS and shadcn/ui
+- React Router for pages
+- `public/llms.txt` and `public/robots.txt` so search engines and AI assistants read the site correctly
+
+## Run it locally
+
+You need Node.js 18 or newer.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+git clone https://github.com/muhammadibrahim313/ibrahim-qasmi.git
+cd ibrahim-qasmi
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Then open http://localhost:8080.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Other scripts:
 
-**Use GitHub Codespaces**
+```sh
+npm run build     # production build in dist/
+npm run preview   # serve the production build
+npm run lint      # ESLint
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Editing
 
-## What technologies are used for this project?
+Each section is a component in `src/components/` (for example `Achievements.tsx`, `Projects.tsx`, `Blogs.tsx`), and `src/pages/Index.tsx` decides which sections show and in what order. Images live in `src/assets/`.
 
-This project is built with:
+The site started on Lovable, and changes pushed to `main` sync back to the Lovable project.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Contact
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/f3959fb1-3f30-4a40-b9b7-b5570d95f643) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+[Website](https://ibrahimqasmi.com) · [LinkedIn](https://www.linkedin.com/in/ibrahimqasmi313/) · [Topmate](https://topmate.io/ibrahim_qasmi) · [GitHub](https://github.com/muhammadibrahim313)
