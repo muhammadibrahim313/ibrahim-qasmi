@@ -32,7 +32,7 @@ Muhammad Ibrahim Qasmi holds the record as the youngest person in the world to a
 
 - UC Berkeley CALICO Fall 2024: Bronze Tier
 - MIT Winter Informatics 2025: 65th place (500+ teams)
-- Meta Hacker Cup 2024 & 2025: Round 2 qualifier (both years)
+- Meta Hacker Cup: Round 2 in 2024, Round 1 in 2025
 - Advent of Code 2024: 22nd globally, 2nd in Pakistan
 - Harvard CS50x Puzzle Day 2025: 9/9 puzzles solved (Gold)
 
