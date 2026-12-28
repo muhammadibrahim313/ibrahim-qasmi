@@ -139,7 +139,8 @@ const Projects = () => {
       description: "AI-powered short-form video creator for TikTok/YouTube Shorts with automated editing and effects",
       techStack: ["Aria AI", "Allegro", "Python", "React", "Video Processing"],
       links: {
-        github: "https://github.com/bilal77511/aria-and-allegro-hackathon"
+        github: "https://github.com/muhammadibrahim313/aria-and-allegro-hackathon",
+        demo: "https://aria-and-allegro-hack.streamlit.app/"
       },
       image: pulsePrismImg,
       isSilverWinner: true

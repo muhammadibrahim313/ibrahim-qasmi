@@ -46,8 +46,8 @@ const MentorshipVolunteering = () => {
       topics: ["How to Start with Kaggle", "Path to Kaggle Grandmaster"],
       impact: "200+ data science enthusiasts",
       icon: <Video className="h-6 w-6" />,
-      link: "https://www.youtube.com/playlist?list=PLsRK1nVL-_ct3v5eZGF59cldfFE8CcpyW",
-      linkText: "Watch Recordings"
+      link: "https://www.youtube.com/watch?v=gAiWzB0RuLs",
+      linkText: "Watch the Kaggle Talk"
     },
     {
       title: "Generative AI Workshop",
