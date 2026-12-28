@@ -81,7 +81,7 @@ const Projects = () => {
       techStack: ["Python", "Streamlit", "AI/ML", "Healthcare APIs"],
       links: {
         github: "https://github.com/muhammadibrahim313/dr_well",
-        demo: "https://drwell.streamlit.app/"
+        demo: "https://dr-well.streamlit.app/"
       },
       image: drWellImg,
       isGoldWinner: true
@@ -110,7 +110,7 @@ const Projects = () => {
       techStack: ["Python", "Space Tech", "Streamlit", "AI Agents"],
       links: {
         github: "https://github.com/muhammadibrahim313/Humans-to-Mars",
-        demo: "https://marsapp.streamlit.app/",
+        demo: "https://humans-to-mars.streamlit.app/",
         submission: "https://lablab.ai/event/aistronauts-space-agents-on-a-mission/default/humans-to-mars"
       },
       image: humansToMarsImg,
@@ -195,7 +195,7 @@ const Projects = () => {
       techStack: ["Python", "GPT-4", "Streamlit", "Healthcare APIs"],
       links: {
         github: "https://github.com/muhammadibrahim313/Sehat-Connect",
-        demo: "https://sehat-connect-b-taji.streamlit.app/",
+        demo: "https://sehat-connect.streamlit.app/",
         submission: "https://devpost.com/software/virtual-doctor-m6ajw0"
       },
       image: sehatConnectImg
@@ -209,7 +209,7 @@ const Projects = () => {
       techStack: ["Python", "OpenCV", "TensorFlow", "Streamlit", "CV"],
       links: {
         github: "https://github.com/muhammadibrahim313/My_Baby",
-        demo: "https://mybaby.streamlit.app/",
+        demo: "https://my-baby.streamlit.app/",
         submission: "https://devpost.com/software/my-baby-fqvpzw"
       },
       image: myBabyImg
