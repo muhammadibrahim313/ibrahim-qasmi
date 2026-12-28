@@ -118,7 +118,7 @@ const Achievements = () => {
     },
     {
       title: "Meta Hacker Cup 2024/2025",
-      result: "Advanced to Round 1",
+      result: "Advanced to Round 2",
       description: "Reached Round 2 in 2024 and Round 1 in 2025",
       image: metaHackerCupImage,
       icon: <Target className="h-5 w-5" />
