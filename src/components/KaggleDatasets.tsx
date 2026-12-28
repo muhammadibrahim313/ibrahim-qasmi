@@ -243,7 +243,7 @@ const KaggleDatasets = () => {
                   </div>
                   
                   <Button size="sm" variant="outline" asChild className="w-full h-10 hover:bg-primary/10 hover:scale-105 transition-all duration-300">
-                    <a href="https://www.kaggle.com/ibrahimqasimi/datasets" target="_blank" rel="noopener noreferrer">
+                    <a href="https://kaggle.ibrahimqasmi.com/datasets" target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="h-3 w-3 mr-1" />
                       View on Kaggle
                     </a>
@@ -256,7 +256,7 @@ const KaggleDatasets = () => {
           {/* View All Button */}
           <div className="text-center">
             <Button asChild size="lg" variant="outline" className="h-12 border-primary text-primary hover:bg-primary/10 hover:scale-105 transition-all duration-300">
-              <a href="https://www.kaggle.com/ibrahimqasimi/datasets" target="_blank" rel="noopener noreferrer">
+              <a href="https://kaggle.ibrahimqasmi.com/datasets" target="_blank" rel="noopener noreferrer">
                 <Database className="mr-2 h-5 w-5" />
                 View All Datasets on Kaggle
                 <ExternalLink className="ml-2 h-4 w-4" />
