@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button';
 import kaggleLogo from '@/assets/kaggle-logo.png';
 import topmateLogo from '@/assets/topmate-logo.jfif';
-import lablabLogo from '@/assets/lablab-logo.png';
 import scholarLogo from '@/assets/google-scholar-logo.png';
 
 const SocialLinks = () => {
@@ -19,7 +18,7 @@ const SocialLinks = () => {
     },
     {
       name: 'Kaggle',
-      url: 'https://www.kaggle.com/ibrahimqasimi',
+      url: 'https://kaggle.ibrahimqasmi.com/ibrahimqasimi',
       logo: (
         <img src={kaggleLogo} alt="Kaggle" className="h-5 w-5 object-contain" />
       ),
@@ -39,7 +38,7 @@ const SocialLinks = () => {
     },
     {
       name: 'Google Scholar',
-      url: 'https://scholar.google.com/citations?hl=en&user=vo4psiEAAAAJ&view_op=list_works&citft=1&email_for_op=oppoibrahim23%40gmail.com&gmla=AIqSsVvQRrIb8FF0d4FTOvdKDu25j6utWYlaODPAeo0eGZfJGkLJWmfAxbhbHitLHQtyrlPSQNf2ZdUcriGJOCvvW5fMdGBDouXfbAVuLljdfppb1TcBfR8mGzEIZpOjIgVZtOcwJud8yxfgfjdwBxFLezv1g5l_PZ_qnoFiIPa1yqo-W7CEm4asRF7CB9IhxH0CKuY-trvbTXGeA494fNQC0kJQbH0U3uFHajnzUZJNg6MoVKE',
+      url: 'https://scholar.google.com/citations?user=vo4psiEAAAAJ',
       logo: (
         <div className="h-6 w-6 rounded-full bg-white flex items-center justify-center p-0.5">
           <img src={scholarLogo} alt="Google Scholar" className="h-full w-full object-contain" />
@@ -90,15 +89,6 @@ const SocialLinks = () => {
       description: 'Hackathon projects',
       glowColor: 'rgba(0, 191, 255, 0.6)'
     },
-    {
-      name: 'LabLab AI',
-      url: 'https://lablab.ai/u/@qasmi92',
-      logo: (
-        <img src={lablabLogo} alt="LabLab AI" className="h-5 w-5 object-contain" />
-      ),
-      description: 'AI hackathons',
-      glowColor: 'rgba(0, 217, 255, 0.6)'
-    }
   ];
 
   return (

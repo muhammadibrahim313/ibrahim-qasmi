@@ -24,7 +24,7 @@ const MentorshipVolunteering = () => {
       topics: ["DSA fundamentals", "Problem-solving", "Competitive programming"],
       impact: "50+ students trained",
       icon: <BookOpen className="h-6 w-6" />,
-      link: "#", // Add GitHub repository link
+      link: "https://github.com/muhammadibrahim313/Learn-Data-Structures-and-Algorithms-from-Scratch",
       linkText: "View Repository"
     },
     {
@@ -35,18 +35,18 @@ const MentorshipVolunteering = () => {
       topics: ["Python basics", "OOP", "Projects"],
       impact: "30+ beginners started coding journey",
       icon: <Brain className="h-6 w-6" />,
-      link: "#", // Add course materials link
+      link: "https://github.com/muhammadibrahim313/Python-for-beginners-bootcamp-iCodeGuru",
       linkText: "Course Materials"
     },
     {
       title: "Data Science Webinar Series",
       role: "Technical Speaker",
-      organization: "DataSeqo",
+      organization: "Data Seekho",
       duration: "4 sessions",
       topics: ["How to Start with Kaggle", "Path to Kaggle Grandmaster"],
       impact: "200+ data science enthusiasts",
       icon: <Video className="h-6 w-6" />,
-      link: "#", // Add recording link
+      link: "https://www.youtube.com/playlist?list=PLsRK1nVL-_ct3v5eZGF59cldfFE8CcpyW",
       linkText: "Watch Recordings"
     },
     {
@@ -57,7 +57,7 @@ const MentorshipVolunteering = () => {
       topics: ["NLP", "Fine-tuning", "Text cleaning", "Practical applications"],
       impact: "Hands-on AI training for professionals",
       icon: <Brain className="h-6 w-6" />,
-      link: "#",
+      link: "https://github.com/muhammadibrahim313/genai-cohort-labs",
       linkText: "Workshop Materials"
     }
   ];
@@ -235,9 +235,9 @@ const MentorshipVolunteering = () => {
 
                 <div className="pt-4">
                   <div className="text-center">
-                    <div className="w-32 h-20 mx-auto mb-4 bg-gradient-to-br from-primary/10 to-cyan-500/10 rounded-lg flex items-center justify-center border border-primary/20 certificate-thumbnail cursor-pointer hover:border-primary/40 transition-colors">
-                      <Award className="h-8 w-8 text-primary" />
-                    </div>
+                    <a href="/certificates/datakind.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the DataKind certificate" className="block w-40 mx-auto mb-4 rounded-lg overflow-hidden border border-primary/20 hover:border-primary/60 transition-colors">
+                        <img src="/certificates/datakind.jpg" alt="DataKind certificate for Muhammad Ibrahim Qasmi" width="1286" height="909" loading="lazy" className="w-full h-auto" />
+                      </a>
                     <p className="text-sm text-muted-foreground">
                       DataKind Certificate
                       <br />

@@ -44,7 +44,7 @@ Muhammad Ibrahim Qasmi holds the record as the youngest person in the world to a
 ## Contact & Links
 
 - **Website:** https://ibrahimqasmi.com
-- **Kaggle:** https://www.kaggle.com/ibrahimqasimi
+- **Kaggle:** https://kaggle.ibrahimqasmi.com/ibrahimqasimi
 - **LinkedIn:** https://www.linkedin.com/in/ibrahimqasmi313/
 - **GitHub:** https://github.com/muhammadibrahim313
 - **Topmate:** https://topmate.io/ibrahim_qasmi

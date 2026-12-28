@@ -463,7 +463,7 @@ const Achievements = () => {
           </div>
           <div className="flex justify-center mt-8">
             <a
-              href="https://www.kaggle.com/ibrahimqasimi/competitions"
+              href="https://kaggle.ibrahimqasmi.com/competitions"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 hover:shadow-[0_0_15px_rgba(0,188,212,0.3)] transition-all duration-300 font-medium"

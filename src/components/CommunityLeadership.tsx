@@ -72,8 +72,8 @@ const CommunityLeadership = () => {
                 </p>
 
                 <Button asChild variant="outline" size="sm" className="w-full border-primary/20 hover:bg-primary/10">
-                  <a href="#" target="_blank" rel="noopener noreferrer">
-                    Learn More
+                  <a href="/certificates/pec.jpg" target="_blank" rel="noopener noreferrer">
+                    View Certificate
                     <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>

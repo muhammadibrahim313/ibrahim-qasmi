@@ -47,7 +47,7 @@ const Publications = () => {
     },
     {
       title: "LoRA Rank as a Plasticity-Stability Lever: A Systematic Study of Catastrophic Forgetting in Sequential Fine-Tuning of Llama-3.1-8B",
-      authors: "Muhammad Ibrahim Qasmi Ibrahim",
+      authors: "Muhammad Ibrahim Qasmi",
       date: "August 26, 2026",
       publisher: "SSRN",
       tags: ["LoRA", "LLMs", "Continual Learning", "Catastrophic Forgetting"],
@@ -134,7 +134,7 @@ const Publications = () => {
                     rel="noopener noreferrer"
                     aria-label={`Read publication: ${pub.title}`}
                   >
-                    Read on Preprints.org
+                    Read on {pub.publisher}
                     <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>

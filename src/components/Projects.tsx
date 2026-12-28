@@ -95,8 +95,7 @@ const Projects = () => {
       description: "Global e-commerce buyer discovery platform connecting businesses with international buyers using AI",
       techStack: ["Python", "E-commerce APIs", "React", "AI"],
       links: {
-        github: "https://github.com/muhammadibrahim313/Global_Buyer_Scout",
-        demo: "https://github.com/muhammadibrahim313/Global_Buyer_Scout"
+        github: "https://github.com/muhammadibrahim313/Global_Buyer_Scout"
       },
       image: globalBuyerScoutImg,
       isSilverWinner: true
@@ -126,9 +125,7 @@ const Projects = () => {
       description: "WordPress plugin for streamlined development workflows with automated code generation and optimization features",
       techStack: ["PHP", "WordPress", "JavaScript", "Plugin Development", "Web APIs"],
       links: {
-        github: "https://github.com/muhammadibrahim313/wordsprint-plugin",
-        demo: "https://wordpress.org/plugins",
-        submission: "https://wordpress.org/plugins"
+        github: "https://github.com/muhammadibrahim313/WP-Maintenance-Pro"
       },
       image: wordsprintImg,
       isSilverWinner: true
@@ -142,8 +139,7 @@ const Projects = () => {
       description: "AI-powered short-form video creator for TikTok/YouTube Shorts with automated editing and effects",
       techStack: ["Aria AI", "Allegro", "Python", "React", "Video Processing"],
       links: {
-        github: "https://github.com/bilal77511/aria-and-allegro-hackathon",
-        demo: "https://pulse-and-prism.streamlit.app/"
+        github: "https://github.com/bilal77511/aria-and-allegro-hackathon"
       },
       image: pulsePrismImg,
       isSilverWinner: true
@@ -226,7 +222,6 @@ const Projects = () => {
       techStack: ["DeepSeek", "React", "Node.js", "AI Psychology"],
       links: {
         github: "https://github.com/muhammadibrahim313/Deep-Love",
-        demo: "https://deep-love.vercel.app/",
         submission: "https://lablab.ai/event/fall-in-love-with-deepseek/gen-r1/deeplove-ai"
       },
       image: deepLoveImg
@@ -295,8 +290,7 @@ const Projects = () => {
       description: "Business productivity agent - 'Your next 100M dollar agent'",
       techStack: ["Python", "IBM Granite", "AI Agents", "Business Intelligence"],
       links: {
-        github: "https://github.com/muhammadibrahim313/OmniBoost",
-        demo: "https://github.com/muhammadibrahim313/OmniBoost"
+        github: "https://github.com/muhammadibrahim313/OmniBoost"
       },
       image: omniboostImg
     },
@@ -378,8 +372,7 @@ const Projects = () => {
       description: "LLM fine-tuning using NVIDIA NeMo Framework for custom model optimization and deployment",
       techStack: ["Python", "NVIDIA NeMo", "LLM", "Fine-tuning"],
       links: {
-        github: "https://github.com/muhammadibrahim313/Nvidia-ODSC-Hackathon",
-        demo: "https://github.com/muhammadibrahim313/Nvidia-ODSC-Hackathon"
+        github: "https://github.com/muhammadibrahim313/Nvidia-ODSC-Hackathon"
       },
       image: nemotronImg
     },
@@ -391,30 +384,29 @@ const Projects = () => {
       description: "Multi-agent system on Solana blockchain for decentralized AI agent coordination",
       techStack: ["Python", "Solana", "Multi-Agent Systems", "Blockchain"],
       links: {
-        github: "https://github.com/muhammadibrahim313/Agent-Force-",
-        demo: "https://github.com/muhammadibrahim313/Agent-Force-"
+        github: "https://github.com/muhammadibrahim313/Agent-Force-"
       },
       image: agentForceImg
     }
   ];
 
   const kagglePlaceholders = [
-    { title: "March Machine Learning Mania 2026 — NCAA Tournament Forecasting", categories: ["Kaggle Competition", "ML", "Data Analysis"], metric: "0.10995 Brier · GBM Ensemble", image: ncaaMarchMadness, link: "https://www.kaggle.com/code/ibrahimqasimi/ncaa-2026-eda-elo-ratings-and-gradient-esemble" },
-    { title: "WiDS 2026 Complete EDA + CatBoost/LGBM/XGBoost Ensemble", categories: ["Data Analysis", "ML", "Kaggle Competition"], metric: "Ensemble · Wildfire Risk", image: widsWildfire, link: "https://www.kaggle.com/code/ibrahimqasimi/wids-2026-complete-eda-cat-lgbm-xgb-ensemble" },
-    { title: "Biological Function of a Protein", categories: ["ML", "DL", "Kaggle Competition"], metric: "Score 0.375", image: proteinFunction, link: "https://www.kaggle.com/code/ibrahimqasimi/0-375-biological-function-of-a-protein" },
-    { title: "Steering an LLM at Inference with SAE Feature Vectors", categories: ["LLM", "Agentic AI"], metric: "LLM Steering", image: llmSaeSteering, link: "https://www.kaggle.com/code/ibrahimqasimi/steering-an-llm-at-inference-sae-feature-vectors" },
-    { title: "Polyp Segmentation with U-Net + ResNet", categories: ["CV", "DL"], metric: "Medical AI", image: medicalAnalysis, link: "https://www.kaggle.com/code/ibrahimqasimi/polyp-segmentation-unet-resnet-custom" },
-    { title: "Social Media Extremism Detection — Top 5% Solution", categories: ["NLP", "ML", "Kaggle Competition"], metric: "Top 5%", image: sentimentAnalysis, link: "https://www.kaggle.com/code/ibrahimqasimi/social-media-extremism-detection-top-5-sol" },
-    { title: "NVIDIA Multi-Timeframe Stock Analysis 1999–2025", categories: ["Time Series", "Data Analysis"], metric: "1999–2025", image: financialPrediction, link: "https://www.kaggle.com/code/ibrahimqasimi/nvidia-multi-timeframe-stock-analysis-1999-2025" },
-    { title: "Amazon Sales 2025 Complete EDA + ML Models", categories: ["Data Analysis", "ML"], metric: "95% Acc", image: marketAnalysis, link: "https://www.kaggle.com/code/ibrahimqasimi/amazon-sales-2025-complete-eda-ml-models-95-acc" },
-    { title: "BirdCLEF'26 Acoustic Species Identification", categories: ["Data Analysis", "DL", "Kaggle Competition"], metric: "Audio AI", image: speechRecognition, link: "https://www.kaggle.com/code/ibrahimqasimi/birdclef-26-acoustic-species-identification-eda" },
-    { title: "Advanced Potato Disease Detection with EfficientNetB3", categories: ["CV", "DL"], metric: "EfficientNetB3", image: potatoDisease, link: "https://www.kaggle.com/code/ibrahimqasimi/advanced-potato-disease-detection-efficientnetb3" },
-    { title: "DistilBERT Fine-Tuning on IMDb 50K", categories: ["NLP", "LLM", "DL"], metric: "Transformer NLP", image: bertFinetuning, link: "https://www.kaggle.com/code/ibrahimqasimi/distilbert-fine-tuning-on-imdb-50k-nlp-tutorial" },
-    { title: "Telco Customer Churn Prediction", categories: ["ML"], metric: "Churn ML", image: customerBehavior, link: "https://www.kaggle.com/code/ibrahimqasimi/telco-customer-churn-97-acc" },
-    { title: "Santa 2025 Optimal Polygon Packing Solution", categories: ["ML", "Kaggle Competition"], metric: "Optimization", image: santaPolygon, link: "https://www.kaggle.com/code/ibrahimqasimi/santa-2025-optimal-polygon-packing-solution" },
-    { title: "PS4E11 Mental Health Data with CatBoost", categories: ["ML", "Kaggle Competition"], metric: "CatBoost", image: mentalHealthCatboost, link: "https://www.kaggle.com/code/ibrahimqasimi/ps4e11-mental-health-data-catboost" },
-    { title: "Fruits 360 Classified by ResNet", categories: ["CV", "DL"], metric: "99.99% Acc", image: fruitsResnet, link: "https://www.kaggle.com/code/ibrahimqasimi/fruits-360-classified-by-resnet-acc-99-99" },
-    { title: "Kaggle Mastery: Summarize Kaggle Solution Write-Up", categories: ["LLM", "Agentic AI"], metric: "LLM Workflow", image: textGeneration, link: "https://www.kaggle.com/code/ibrahimqasimi/kaggle-mastery-summarize-kaggle-solution-write-up" }
+    { title: "March Machine Learning Mania 2026 — NCAA Tournament Forecasting", categories: ["Kaggle Competition", "ML", "Data Analysis"], metric: "0.10995 Brier · GBM Ensemble", image: ncaaMarchMadness, link: "https://kaggle.ibrahimqasmi.com/code/ncaa-2026-eda-elo-ratings-and-gradient-esemble" },
+    { title: "WiDS 2026 Complete EDA + CatBoost/LGBM/XGBoost Ensemble", categories: ["Data Analysis", "ML", "Kaggle Competition"], metric: "Ensemble · Wildfire Risk", image: widsWildfire, link: "https://kaggle.ibrahimqasmi.com/code/wids-2026-complete-eda-cat-lgbm-xgb-ensemble" },
+    { title: "Biological Function of a Protein", categories: ["ML", "DL", "Kaggle Competition"], metric: "Score 0.375", image: proteinFunction, link: "https://kaggle.ibrahimqasmi.com/code/biological-protein-function-prediction-cafa-6" },
+    { title: "Steering an LLM at Inference with SAE Feature Vectors", categories: ["LLM", "Agentic AI"], metric: "LLM Steering", image: llmSaeSteering, link: "https://kaggle.ibrahimqasmi.com/code/steering-an-llm-at-inference-sae-feature-vectors" },
+    { title: "Polyp Segmentation with U-Net + ResNet", categories: ["CV", "DL"], metric: "Medical AI", image: medicalAnalysis, link: "https://kaggle.ibrahimqasmi.com/code/polyp-segmentation-unet-resnet-custom" },
+    { title: "Social Media Extremism Detection — Top 5% Solution", categories: ["NLP", "ML", "Kaggle Competition"], metric: "Top 5%", image: sentimentAnalysis, link: "https://kaggle.ibrahimqasmi.com/code/social-media-extremism-detection-top-5-sol" },
+    { title: "NVIDIA Multi-Timeframe Stock Analysis 1999–2025", categories: ["Time Series", "Data Analysis"], metric: "1999–2025", image: financialPrediction, link: "https://kaggle.ibrahimqasmi.com/code/nvidia-multi-timeframe-stock-analysis-1999-2025" },
+    { title: "Amazon Sales 2025 Complete EDA + ML Models", categories: ["Data Analysis", "ML"], metric: "95% Acc", image: marketAnalysis, link: "https://kaggle.ibrahimqasmi.com/code/amazon-sales-2025-complete-eda-ml-models-95-acc" },
+    { title: "BirdCLEF'26 Acoustic Species Identification", categories: ["Data Analysis", "DL", "Kaggle Competition"], metric: "Audio AI", image: speechRecognition, link: "https://kaggle.ibrahimqasmi.com/code/birdclef-26-acoustic-species-identification-eda" },
+    { title: "Advanced Potato Disease Detection with EfficientNetB3", categories: ["CV", "DL"], metric: "EfficientNetB3", image: potatoDisease, link: "https://kaggle.ibrahimqasmi.com/code/advanced-potato-disease-detection-efficientnetb3" },
+    { title: "DistilBERT Fine-Tuning on IMDb 50K", categories: ["NLP", "LLM", "DL"], metric: "Transformer NLP", image: bertFinetuning, link: "https://kaggle.ibrahimqasmi.com/code/distilbert-fine-tuning-on-imdb-50k-nlp-tutorial" },
+    { title: "Telco Customer Churn Prediction", categories: ["ML"], metric: "Churn ML", image: customerBehavior, link: "https://kaggle.ibrahimqasmi.com/code/telco-customer-churn-97-acc" },
+    { title: "Santa 2025 Optimal Polygon Packing Solution", categories: ["ML", "Kaggle Competition"], metric: "Optimization", image: santaPolygon, link: "https://kaggle.ibrahimqasmi.com/code/santa-2025-optimal-polygon-packing-solution" },
+    { title: "PS4E11 Mental Health Data with CatBoost", categories: ["ML", "Kaggle Competition"], metric: "CatBoost", image: mentalHealthCatboost, link: "https://kaggle.ibrahimqasmi.com/code/ps4e11-mental-health-data-catboost" },
+    { title: "Fruits 360 Classified by ResNet", categories: ["CV", "DL"], metric: "99.99% Acc", image: fruitsResnet, link: "https://kaggle.ibrahimqasmi.com/code/fruits-360-classified-by-resnet-acc-99-99" },
+    { title: "Kaggle Mastery: Summarize Kaggle Solution Write-Up", categories: ["LLM", "Agentic AI"], metric: "LLM Workflow", image: textGeneration, link: "https://kaggle.ibrahimqasmi.com/code/kaggle-mastery-summarize-kaggle-solution-write-up" }
   ];
 
   // Show first 8 projects or all
@@ -713,9 +705,9 @@ const Projects = () => {
                       {/* Button pinned to bottom */}
                       <div className="mt-auto pt-1">
                         <Button size="sm" variant="outline" asChild className="w-full text-[11px] h-7 hover:bg-primary/10 hover:scale-105 transition-all duration-300">
-                          <a href={(project as any).link || "https://www.kaggle.com/ibrahimqasimi/code"} target="_blank" rel="noopener noreferrer">
+                          <a href={(project as any).link || "https://kaggle.ibrahimqasmi.com/code"} target="_blank" rel="noopener noreferrer">
                             <BarChart3 className="h-3 w-3 mr-1" />
-                            View on Kaggle
+                            View Notebook
                           </a>
                         </Button>
                       </div>
@@ -761,9 +753,9 @@ const Projects = () => {
                   asChild
                   className="bg-primary hover:bg-primary/90 shadow-[0_0_20px_rgba(0,206,209,0.3)]"
                 >
-                  <a href="https://www.kaggle.com/ibrahimqasimi/code" target="_blank" rel="noopener noreferrer">
+                  <a href="https://kaggle.ibrahimqasmi.com/code" target="_blank" rel="noopener noreferrer">
                     <BarChart3 className="h-4 w-4 mr-2" />
-                    View All on Kaggle
+                    View All Notebooks
                   </a>
                 </Button>
               )}
