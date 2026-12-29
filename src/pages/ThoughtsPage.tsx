@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { ArrowLeft, Linkedin } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, Linkedin, Reply } from 'lucide-react';
 import CardLink from '@/components/CardLink';
 import ModeSwitch from '@/components/ModeSwitch';
 import portrait from '@/assets/profile-image.png';
@@ -7,6 +7,7 @@ import AskBox from '@/components/AskBox';
 import { ANSWERS, THOUGHTS } from '@/data/thoughts';
 
 const ThoughtsPage = () => {
+  const [about, setAbout] = useState('');
   useEffect(() => { document.title = 'Thoughts | Ibrahim Qasmi'; }, []);
   return (
     <div className="min-h-screen bg-background">
@@ -20,8 +21,8 @@ const ThoughtsPage = () => {
           {/* Questions: first on a phone, at the right on a laptop */}
           <section aria-labelledby="ask" className="lg:order-last lg:sticky lg:top-24 rounded-xl border border-primary/50 bg-card/50 p-4 sm:p-5">
             <h2 id="ask" className="text-xl text-foreground">Questions</h2>
-            <p className="text-sm text-muted-foreground mt-1">Kaggle, research, studies, anything. With your name or without.</p>
-            <AskBox />
+            <p className="text-sm text-muted-foreground mt-1">Kaggle, research, studies, anything. If you want an answer by email, add your address.</p>
+            <AskBox about={about} onClear={() => setAbout('')} />
             {ANSWERS.map(n => (
               <article key={n.q} className="mt-3 rounded-lg border border-border bg-background/60 p-4 hover:border-primary">
                 <p className="text-xs text-muted-foreground">{n.d}</p>
@@ -39,7 +40,10 @@ const ThoughtsPage = () => {
                   <p className="text-xs text-muted-foreground">{n.d}</p>
                   {/* The newest one is written while you look at it */}
                   <p aria-label={n.t} className="hand mt-1 text-[1.6rem] text-foreground">{i ? n.t : n.t.split(' ').map((w, k) => <span key={k} aria-hidden="true" className="written" style={{ animationDelay: `${0.35 + k * 0.16}s` }}>{w} </span>)}</p>
-                  {n.u && <p className="mt-1"><CardLink href={n.u}><span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground group-hover:text-primary transition-colors duration-500"><Linkedin className="h-3.5 w-3.5" aria-hidden="true" /> From my LinkedIn</span></CardLink></p>}
+                  <p className="-mb-3 flex items-center gap-6 text-xs font-semibold text-muted-foreground">
+                    <button type="button" onClick={() => setAbout(n.t)} className="relative z-10 inline-flex items-center gap-1.5 min-h-[44px] hover:text-primary transition-colors duration-300"><Reply className="h-3.5 w-3.5" aria-hidden="true" /> Reply</button>
+                    {n.u && <CardLink href={n.u}><span className="inline-flex items-center gap-1.5 group-hover:text-primary transition-colors duration-500"><Linkedin className="h-3.5 w-3.5" aria-hidden="true" /> From my LinkedIn</span></CardLink>}
+                  </p>
                 </article>
               ))}
             </div>
