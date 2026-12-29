@@ -19,7 +19,7 @@ const NewsPage = () => {
       setExtra(list.filter(n => [n?.y, n?.t, n?.u].every(v => typeof v === 'string') && /^https:\/\//.test(n.u) && /^\w+ \d{4}$/.test(n.y) && !known.has(n.u)).reverse().map(n => ({ d: n.y.split(' ')[0], year: n.y.split(' ')[1], t: n.t, u: n.u })));
     }).catch(() => undefined);
   }, []);
-  const years = [...YEARS, ...[...new Set(extra.map(n => n.year))].filter(y => !YEARS.some(o => o.year === y)).map(year => ({ year, title: '', list: [] }))]
+  const years = [...YEARS, ...[...new Set(extra.map(n => n.year))].filter(y => !YEARS.some(o => o.year === y)).map(year => ({ year, title: '', story: '', list: [] }))]
     .map(y => ({ ...y, list: [...y.list, ...extra.filter(n => n.year === y.year)] }));
   const order = <T,>(list: T[]) => (newest ? [...list].reverse() : list);
 
@@ -46,6 +46,7 @@ const NewsPage = () => {
           return (
             <section key={y.year} aria-labelledby={`y${y.year}`} className="mt-16 sm:mt-24">
               <h2 id={`y${y.year}`} className="flex flex-wrap items-baseline gap-x-5 text-foreground"><span className="text-5xl sm:text-6xl text-primary">{y.year}</span><span className="text-2xl sm:text-3xl">{y.title}</span></h2>
+              {y.story && <p className="max-w-3xl mt-4 text-lg leading-relaxed text-muted-foreground">{y.story}</p>}
               {big.length > 0 && (
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-7">
                   {big.map(n => (
@@ -61,10 +62,10 @@ const NewsPage = () => {
                 </div>
               )}
               <ul className="mt-6 border-b border-border">
-                {small.map(n => (
+                {small.map((n, i) => (
                   <li key={n.t} className="border-t border-border">
                     <a href={n.u} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_auto] items-center gap-x-4 py-3.5 px-2 hover:bg-primary/5 transition-colors duration-300">
-                      <span className="text-sm text-muted-foreground max-sm:col-span-2">{n.d}</span>
+                      <span className="text-sm text-muted-foreground max-sm:col-span-2 max-sm:empty:hidden">{n.d === small[i - 1]?.d ? '' : n.d}</span>
                       <span className="text-foreground group-hover:text-primary transition-colors duration-300">{n.t}</span>
                       <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors duration-300" aria-hidden="true" />
                     </a>
