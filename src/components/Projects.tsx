@@ -31,6 +31,7 @@ import spotConnectImg from '@/assets/projects/spot-connect.jpg';
 import nemotronImg from '@/assets/projects/nemotron.jpg';
 import agentForceImg from '@/assets/projects/agent-force.jpg';
 import techflowImg from '@/assets/projects/techflow-ai.jpg';
+import autoShipImg from '@/assets/projects/auto-ship.jpg';
 import vibeArchitectImg from '@/assets/projects/vibe-architect.jpg';
 import clinicQueImg from '@/assets/projects/clinic-que.jpg';
 
@@ -414,6 +415,19 @@ const Projects = () => {
         github: "https://github.com/HassanMehmood413/VibeArchitect-CLI"
       },
       image: vibeArchitectImg
+    },
+    {
+      title: "AutoShip",
+      domain: "E-commerce",
+      platform: "Devpost",
+      event: "Devpost hackathon",
+      description: "Moves products from Amazon to eBay in one click, with the title and description written by AI",
+      techStack: ["JavaScript", "Gemini API", "E-commerce APIs"],
+      links: {
+        github: "https://github.com/HassanMehmood413/AutoShip",
+        demo: "https://auto-ship-frontend.vercel.app/"
+      },
+      image: autoShipImg
     },
     {
       title: "Agent Force",
