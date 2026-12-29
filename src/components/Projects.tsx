@@ -1,10 +1,10 @@
 import { ArrowUpRight, Github } from 'lucide-react';
-import ProjectPicture, { PictureName } from './ProjectPicture';
 import CardLink from './CardLink';
 
+const drawings = import.meta.glob('../assets/drawings/*.webp', { eager: true, import: 'default' }) as Record<string, string>;
 const GITHUB = 'https://github.com/muhammadibrahim313';
 // The best six, one line each. The hackathon winners are in Achievements, all the others are listed on GitHub.
-const PROJECTS: { name: string; line: string; picture: PictureName; code: string; demo?: string; demoText?: string }[] = [
+const PROJECTS: { name: string; line: string; picture: string; code: string; demo?: string; demoText?: string }[] = [
   { name: 'Legal Buddy', line: 'Reads a contract, scores the risk and answers your questions about it.', picture: 'legal-buddy', code: `${GITHUB}/legalbuddy-black-ponds-hack`, demo: 'https://legal-buddy-v3-frontend-deployed.vercel.app/' },
   { name: 'dsbro', line: 'My Python package: the usual start of a data notebook in one import.', picture: 'dsbro', code: `${GITHUB}/dsbro`, demo: 'https://pypi.org/project/dsbro/', demoText: 'PyPI' },
   { name: 'Nano Banana Studio', line: 'One product photo becomes a post, a story and a banner.', picture: 'nano-banana', code: `${GITHUB}/Nano-Banana-Product-Marketing`, demo: 'https://nano-banana-appuct-marketing.streamlit.app/' },
@@ -19,13 +19,13 @@ const Projects = () => (
     <div className="container-custom max-w-7xl mx-auto">
       <div className="text-center mb-10 fade-in">
         <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mb-3">Featured <span className="text-primary">Projects</span></h2>
-        <p className="font-playfair text-muted-foreground text-lg">What goes in and what comes out, with a small example.</p>
+        <p className="font-playfair text-muted-foreground text-lg">Each picture shows the idea of the app.</p>
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9">
         {PROJECTS.map(p => (
           <article key={p.name} className="group relative">
-            <div className="transition-transform duration-300 group-hover:-translate-y-1"><ProjectPicture name={p.picture} /></div>
+            <div className="rounded-xl border border-border bg-card px-6 py-4 transition-colors duration-300 group-hover:border-primary/60"><img src={drawings[`../assets/drawings/${p.picture}.webp`]} alt="" width="800" height="629" loading="lazy" className="w-full h-auto transition-transform duration-300 group-hover:scale-105" /></div>
             <h3 className="font-playfair text-xl font-semibold text-foreground mt-4 group-hover:text-primary transition-colors"><CardLink href={p.demo ?? p.code} label={`${p.name}, ${p.demo ? (p.demoText ?? 'demo') : 'code'}`}>{p.name}</CardLink></h3>
             <p className="font-playfair text-muted-foreground mt-1">{p.line}</p>
             <div className="flex gap-5">
