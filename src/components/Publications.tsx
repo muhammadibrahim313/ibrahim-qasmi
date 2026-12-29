@@ -1,8 +1,5 @@
 import CardLink from '@/components/CardLink';
-import { ExternalLink, FileText, Calendar, Users, BookOpen } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { BookOpen } from 'lucide-react';
 
 type Publication = { title: string; authors: string; date: string; publisher: string; tags: string[]; description: string; link: string; reviewed?: boolean; also?: { text: string; link: string } };
 
@@ -14,7 +11,7 @@ const Publications = () => {
       date: "November 2026",
       publisher: "Scientific Reports",
       reviewed: true,
-      tags: ["NLP", "Transformers", "Calibration", "Online Safety"],
+      tags: ["Natural Language Processing", "Transformers", "Calibration", "Online Safety"],
       description:
         "When can you trust a model that flags extremist posts? Ten BERTweet models vote together, and on held-out posts their calibration error drops to 0.030, against 0.064 for a single model. It began as our first-place entry among 164 teams on Kaggle.",
       link: "https://doi.org/10.1038/s41598-026-80011-4",
@@ -77,7 +74,7 @@ const Publications = () => {
       <div className="container-custom">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-12 fade-in">
+          <div className="text-center mb-8 fade-in">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 mb-4">
               <BookOpen className="h-4 w-4 text-primary" />
               <span className="text-sm font-semibold text-primary">Research</span>
@@ -91,77 +88,22 @@ const Publications = () => {
             <a href="https://research.ibrahimqasmi.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] mt-6 px-6 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10">See more of my research on my research site →</a>
           </div>
 
-          {/* Publications Grid */}
-          <div className="grid md:grid-cols-2 gap-6 slide-up">
-            {publications.map((pub, idx) => (
-              <Card
-                key={idx}
-                className="relative p-6 neon-border card-hover flex flex-col h-full group"
-              >
-                <div className="flex items-start gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
-                    <FileText className="h-5 w-5" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-2">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="h-3 w-3" />
-                        {pub.date}
-                      </span>
-                      <span>•</span>
-                      <span className="text-primary font-medium">{pub.publisher}</span>
-                      {pub.reviewed && <Badge className="bg-primary text-primary-foreground">Published, peer reviewed</Badge>}
-                    </div>
-                    <h3 className="font-playfair text-lg md:text-xl font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">
-                      <CardLink href={pub.link}>{pub.title}</CardLink>
-                    </h3>
-                  </div>
+          {/* One small box below the other, so the list reads from top to bottom */}
+          <div className="space-y-3">
+            {publications.map(pub => (
+              <article key={pub.title} className="group relative rounded-lg border border-border bg-card/50 px-4 py-3.5 sm:px-5 hover:border-primary hover:bg-card transition-colors duration-300">
+                <div className="grid lg:grid-cols-[minmax(0,1fr)_12rem] gap-x-8 gap-y-1">
+                  <h3 className="text-lg text-foreground leading-snug"><CardLink href={pub.link}>{pub.title}</CardLink></h3>
+                  <p className="text-sm lg:text-right"><span className="text-primary font-semibold">{pub.publisher}</span><span className="lg:block text-muted-foreground max-lg:before:content-['_·_']">{pub.date}</span></p>
                 </div>
-
-                <div className="flex items-start gap-2 text-sm text-muted-foreground mb-3">
-                  <Users className="h-4 w-4 mt-0.5 shrink-0 text-primary/70" />
+                <p className="text-sm text-muted-foreground mt-1.5 line-clamp-2 max-w-4xl">{pub.description}</p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-muted-foreground">
+                  {pub.reviewed && <span className="rounded bg-primary px-2 py-0.5 font-semibold text-primary-foreground">Peer reviewed</span>}
                   <span>{pub.authors}</span>
+                  <span className="text-primary">{pub.tags.slice(0, 3).join(' · ')}</span>
+                  {pub.also && <a href={pub.also.link} target="_blank" rel="noopener noreferrer" className="relative z-10 py-1 font-semibold text-primary hover:underline underline-offset-4">{pub.also.text}</a>}
                 </div>
-
-                <p className="text-sm text-muted-foreground/90 leading-relaxed mb-4 flex-1">
-                  {pub.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {pub.tags.map((tag) => (
-                    <Badge
-                      key={tag}
-                      variant="outline"
-                      className="border-primary/30 text-primary text-xs"
-                    >
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-
-                {pub.also && (
-                  <a href={pub.also.link} target="_blank" rel="noopener noreferrer" className="relative z-10 self-start inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline mb-4">
-                    {pub.also.text}
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                )}
-
-                <Button
-                  asChild
-                  variant="outline"
-                  className="border-primary text-primary hover:bg-primary/10 w-full mt-auto"
-                >
-                  <a
-                    href={pub.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Read publication: ${pub.title}`}
-                  >
-                    Read on {pub.publisher}
-                    <ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              </Card>
+              </article>
             ))}
           </div>
 
