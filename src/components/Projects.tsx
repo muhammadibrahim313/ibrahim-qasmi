@@ -27,22 +27,22 @@ const Projects = () => {
   const count = (name: string) => name === 'All' ? MORE_PROJECTS.length : MORE_PROJECTS.filter(p => p.field === name).length;
   return (
   <section id="projects" className="section-padding bg-card/30 overflow-x-clip">
-    <div className="container-custom max-w-7xl mx-auto">
+    <div className="container-custom max-w-6xl mx-auto">
       <div className="text-center mb-10 fade-in">
         <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mb-3">Featured <span className="text-primary">Projects</span></h2>
         <p className="font-playfair text-muted-foreground text-lg">Apps and tools I built, alone or with a team.</p>
       </div>
 
       {/* The same card as the hackathon wins: a picture that fills the top, the text below */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {PROJECTS.map(p => (
-          <Card key={p.name} className="group relative flex flex-col border-0 bg-card/50 hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+          <Card key={p.name} className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
             <div className="aspect-video overflow-hidden rounded-t-lg">
-              <img src={p.image} alt="" loading="lazy" className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" />
+              <img src={p.image} alt="" loading="lazy" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
             </div>
-            <div className="flex flex-1 flex-col p-6 pb-4">
+            <div className="flex flex-1 flex-col p-4 pb-2">
               <h3 className="text-lg text-foreground"><CardLink href={p.demo ?? p.code} label={`${p.name}, ${p.demo ? (p.demoText ?? 'demo') : 'code'}`}>{p.name}</CardLink></h3>
-              <p className="text-sm text-muted-foreground mt-2">{p.line}</p>
+              <p className="text-sm text-muted-foreground mt-1">{p.line}</p>
               <div className="flex gap-5 mt-auto pt-2">
                 {p.demo && <a className={link} href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.demoText ?? 'Demo'} of ${p.name}`}>{p.demoText ?? 'Demo'} <ArrowUpRight className="h-4 w-4" /></a>}
                 <a className={link} href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on GitHub`}>GitHub <ArrowUpRight className="h-4 w-4" /></a>
