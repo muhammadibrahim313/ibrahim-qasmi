@@ -112,7 +112,7 @@ const Achievements = () => {
       icon: <Medal className="h-5 w-5" />
     },
     {
-      title: "Harvard CS50x Puzzle Day 2025",
+      title: "Harvard CS50x Puzzle Day 2025/2026",
       result: "Certificate of Completion",
       description: "Harvard's computer science puzzle challenge",
       image: harvardCertImage,
