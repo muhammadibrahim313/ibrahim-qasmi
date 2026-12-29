@@ -22,8 +22,6 @@ const Testimonials = () => {
       quote: "Thanks Ibrahim for tell me a very good solution , I ace my interview few days ago thank to his advice ✨👍" },
     { name: "Moses Opaleye", date: "Oct 8, 2025", rating: 5,
       quote: "This call cleared all my confusion and gave me a direct road map as to how I should navigate my path. It was very insightful." },
-    { name: "Nuth Lovely", date: "Sep 10, 2025", rating: 5,
-      quote: "i had a conversation with him about ML , his explanation is clear and easy to understand . it was a wonderful experience to have a conversation with Ai engineer like him" },
     { name: "Mohammad Hassan", date: "Sep 6, 2025", rating: 5,
       quote: "I had a very insightful conversation with Ibrahim he is an amazing mentor the way he elaborated strategies to achieve my goals was awesome I really enjoyed my session with him." },
     { name: "Shahbaz Akbar", date: "Aug 30, 2025", rating: 5,
