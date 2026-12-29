@@ -18,7 +18,7 @@ const NOTEBOOKS: [string, string, string, string, string][] = [
   ['Sports', 'NCAA 2026 Basketball', 'Ratings and models that forecast the college tournaments.', ncaa, 'ncaa-2026-eda-elo-ratings-and-gradient-esemble'],
   ['Medical images', 'Polyp Segmentation', 'UNet and ResNet mark polyps in pictures from a colonoscopy.', polyp, 'polyp-segmentation-unet-resnet-custom'],
   ['Computer vision', 'DINOv2 Features', 'What a vision model sees before anyone tells it the labels.', dinov2, 'dinov2-visual-features-end-to-end-feature-extract'],
-  ['NLP', 'Fine-tuning DistilBERT', '50,000 film reviews, from the first step to your own model.', imdb, 'distilbert-fine-tuning-on-imdb-50k-nlp-tutorial'],
+  ['Natural language processing', 'Fine-tuning DistilBERT', '50,000 film reviews, from the first step to your own model.', imdb, 'distilbert-fine-tuning-on-imdb-50k-nlp-tutorial'],
   ['Recommendation', 'Film Recommender', 'Four ways to suggest a film, joined into one.', films, 'enterprise-recommendation-engine'],
   ['Reinforcement learning', 'Deep RL Guide', 'Step by step from Q-learning on a frozen lake to PPO.', rl, 'deep-rl-complete-guide'],
   ['Biology', 'Retroviral Wall', 'Which enzymes work for editing genes? 75 features give a hint.', protein, 'phase-1-retroviral-wall-challenge'],
@@ -26,20 +26,20 @@ const NOTEBOOKS: [string, string, string, string, string][] = [
 
 const KaggleGallery = () => (
   <section id="kaggle-site" className="section-padding">
-    <div className="container-custom max-w-7xl mx-auto">
+    <div className="container-custom max-w-6xl mx-auto">
       <div className="text-center mb-10">
         <h2 className="text-3xl md:text-4xl text-foreground mb-3">Kaggle <span className="text-primary">Gallery</span></h2>
         <p className="text-muted-foreground text-lg">Some of my Kaggle work that you can check out.</p>
       </div>
       {/* The same card as the projects: a photo on top, the words below */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {NOTEBOOKS.map(([field, name, line, image, page]) => (
-          <article key={page} className="group relative rounded-lg bg-card/50 hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
-            <div className="aspect-video overflow-hidden rounded-t-lg"><img src={image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" /></div>
-            <div className="p-6">
+          <article key={page} className="group relative overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
+            <div className="aspect-[2/1] overflow-hidden"><img src={image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
+            <div className="p-4">
               <p className="text-sm font-semibold text-primary">{field}</p>
-              <h3 className="text-lg text-foreground mt-1"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink></h3>
-              <p className="text-sm text-muted-foreground mt-2">{line}</p>
+              <h3 className="text-lg text-foreground"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink></h3>
+              <p className="text-sm text-muted-foreground mt-1">{line}</p>
             </div>
           </article>
         ))}
