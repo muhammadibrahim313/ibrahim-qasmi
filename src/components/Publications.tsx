@@ -1,3 +1,4 @@
+import CardLink from '@/components/CardLink';
 import { ExternalLink, FileText, Calendar, Users, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -95,7 +96,7 @@ const Publications = () => {
             {publications.map((pub, idx) => (
               <Card
                 key={idx}
-                className="p-6 neon-border card-hover flex flex-col h-full group"
+                className="relative p-6 neon-border card-hover flex flex-col h-full group"
               >
                 <div className="flex items-start gap-3 mb-4">
                   <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
@@ -112,7 +113,7 @@ const Publications = () => {
                       {pub.reviewed && <Badge className="bg-primary text-primary-foreground">Published, peer reviewed</Badge>}
                     </div>
                     <h3 className="font-playfair text-lg md:text-xl font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">
-                      {pub.title}
+                      <CardLink href={pub.link}>{pub.title}</CardLink>
                     </h3>
                   </div>
                 </div>
@@ -139,7 +140,7 @@ const Publications = () => {
                 </div>
 
                 {pub.also && (
-                  <a href={pub.also.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline mb-4">
+                  <a href={pub.also.link} target="_blank" rel="noopener noreferrer" className="relative z-10 self-start inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline mb-4">
                     {pub.also.text}
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
