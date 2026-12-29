@@ -1,10 +1,10 @@
-
+import SiteLink from '@/components/SiteLink';
 const Education = () => {
   const education: { degree: string; institution: string; location: string; period: string; status: string; focus: string; description: string; coursework?: string[]; achievements?: string[]; link?: [string, string] }[] = [
     {
       degree: "BS Information Technology",
-      institution: "Bahauddin Zakariya University",
-      location: "Multan, Pakistan",
+      institution: "Government Graduate College Sahiwal, Bahauddin Zakariya University",
+      location: "Pakistan",
       period: "2022 – 2027",
       status: "Four-year degree, expected in 2027",
       focus: "Artificial Intelligence, Data Science & Software Engineering",
@@ -13,7 +13,7 @@ const Education = () => {
         "Machine Learning & Deep Learning",
         "Data Structures & Algorithms", 
         "Database Management Systems",
-        "Software Engineering Principles",
+        "Computer Networks & Cybersecurity",
         "Computer Vision & Natural Language Processing",
         "Statistical Analysis & Data Mining"
       ],
@@ -21,7 +21,8 @@ const Education = () => {
         "Academic excellence in AI-related courses",
         "Active participant in university tech competitions",
         "Research focus on healthcare AI applications"
-      ]
+      ],
+      link: ["", "https://www.bzu.edu.pk/"]
     },
     {
       degree: "Data Science with Bioengineering Applications",
@@ -73,6 +74,7 @@ const Education = () => {
                   <h3 className="text-3xl lg:text-[2.4rem] text-foreground mt-2 leading-tight">{edu.degree}</h3>
                   <p className="text-lg text-foreground mt-2">{edu.institution}, {edu.location}</p>
                   <p className="text-muted-foreground mt-3">{edu.focus}</p>
+                  {edu.link && <SiteLink href={edu.link[1]} />}
                 </div>
                 <ul className="flex flex-wrap content-center gap-2">{edu.coursework?.map(c => <li key={c} className="rounded bg-muted/60 px-3 py-1.5 text-sm text-foreground">{c}</li>)}</ul>
               </article>
