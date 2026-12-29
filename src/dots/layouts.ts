@@ -5,7 +5,7 @@ import { RINGS, SALAAM } from './shapes';
 import { PLACES } from './world';
 
 export type Spot = { x: number; y: number; r: number } | null;
-export type Picture = { spots: Spot[]; lines?: [number, number][][]; from?: { x: number; y: number } };
+export type Picture = { spots: Spot[]; lines?: [number, number][][] };
 export type Layout = (el: HTMLElement, w: number, h: number) => Picture;
 
 const N = THINGS.length, big = (t: Thing) => (t.w === 3 ? 1.75 : t.w === 2 ? 1.34 : 1), wild = (i: number) => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
@@ -34,7 +34,7 @@ const rings: Layout = (el, w, h) => {
   // every line of text keeps its own free space, so the rings can come close to the short ones
   const keep = [...el.querySelectorAll('[data-keep]')].flatMap(k => { const g = document.createRange(); g.selectNodeContents(k); return k.matches('.cta') ? [k.getBoundingClientRect()] : [...g.getClientRects()]; }).map(b => ({ x: b.left - root.left, y: b.top - root.top, w: b.width, h: b.height })), px = under ? 12 : 34, py = under ? 8 : 12;
   const bar = document.querySelector<HTMLElement>('.bar')?.offsetHeight || 0, roof = under ? keep[keep.length - 1].y : bar + 8; // where I stand below the words, the rings do too
-  const free = (x: number, y: number) => x > edge && x < w - edge && y > roof && !keep.some(k => x > k.x - px && x < k.x + k.w + px && y > k.y - py && y < k.y + k.h + py);
+  const free = (x: number, y: number) => x > edge && x < w - edge && y > roof && (under || x > words.x + words.w * 0.8 || y < words.y + words.h * 0.7) && !keep.some(k => x > k.x - px && x < k.x + k.w + px && y > k.y - py && y < k.y + k.h + py);
   let runs: { p: [number, number][]; len: number }[] = [];
   for (const ring of RINGS) {
     let run: [number, number][] = [], len = 0; const end = () => { if (len > r * 9) runs.push({ p: run, len }); run = []; len = 0; };
@@ -58,7 +58,7 @@ const rings: Layout = (el, w, h) => {
     carry -= run.len;
   }
   while (n < N) { const p = runs[runs.length - 1].p; spots[n] = { x: p[p.length - 1][0], y: p[p.length - 1][1], r: r * k }; n++; }
-  return { spots, lines: runs.map(q => q.p.filter((_, i) => i % 3 === 0 || i === q.p.length - 1)), from: { x: me.x + me.w * 0.47, y: me.y + me.w * 0.5 } };
+  return { spots, lines: runs.map(q => q.p.filter((_, i) => i % 3 === 0 || i === q.p.length - 1)) };
 };
 
 /** Six discs, one for each kind, grown like the seeds of a sunflower. The big ones are in the middle. */
