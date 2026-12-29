@@ -1,4 +1,5 @@
-import { ArrowUpRight, BrainCircuit, Eye, Footprints, HeartPulse, Merge, ScanSearch, SlidersHorizontal, type LucideIcon } from 'lucide-react';
+import Go from '@/components/Go';
+import { ArrowRight, BrainCircuit, Eye, Footprints, HeartPulse, Merge, ScanSearch, SlidersHorizontal, type LucideIcon } from 'lucide-react';
 import CardLink from '@/components/CardLink';
 import phone from '@/assets/kaggle/unsplash/06-extremism.jpg';
 
@@ -44,14 +45,14 @@ const Publications = () => (
                 <span className="sm:hidden block text-sm text-primary mt-1">{at}, {date}</span>
               </span>
               <span className="hidden sm:block text-sm text-right shrink-0"><span className="block text-primary font-semibold">{at}</span><span className="text-muted-foreground">{date}</span></span>
-              <ArrowUpRight className="hidden sm:block h-5 w-5 shrink-0 text-muted-foreground group-hover:text-primary transition-colors" aria-hidden="true" />
+              <Go className="max-sm:hidden" />
             </li>
           ))}
         </ul>
 
         <div className="flex flex-wrap items-center justify-between gap-4 mt-6">
           <p className="text-muted-foreground">Four more papers are in review.</p>
-          <a href="https://research.ibrahimqasmi.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90">See all my research <ArrowUpRight className="h-5 w-5" /></a>
+          <a href="https://research.ibrahimqasmi.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90">See all my research <ArrowRight className="h-5 w-5" /></a>
         </div>
       </div>
     </div>
