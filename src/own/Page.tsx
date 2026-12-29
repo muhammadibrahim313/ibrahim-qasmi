@@ -1,4 +1,5 @@
 import { CSSProperties, ReactNode, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import * as C from './content';
 import { Icon, IconName, Mark, Out } from './icons';
 import { NAME, SIGN } from './sign';
@@ -23,6 +24,9 @@ const Sign = ({ id }: { id: string }) => {
   );
 };
 
+const bar = (light: boolean) => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f7f5f0' : '#131926');
+/** Sections of the earlier page, and where their content is now */
+const OLD: Record<string, string> = { home: 'top', about: 'story', skills: 'studies', experience: 'work', mentorship: 'teaching', 'community-leadership': 'teaching', publications: 'research', blogs: 'articles', testimonials: 'words', achievements: 'kaggle', 'kaggle-competitions': 'kaggle', 'kaggle-site': 'kaggle', 'competitive-programming': 'hackathons' };
 const TABS: [string, string, IconName, number][] = [
   ['story', 'My story', 'story', 5], ['kaggle', 'Kaggle', 'kaggle', 1], ['hackathons', 'Hackathons', 'hackathons', 1], ['projects', 'Projects', 'projects', 2], ['work', 'Work', 'work', 2],
   ['teaching', 'Teaching', 'teaching', 3], ['mentoring', 'Mentoring', 'mentoring', 3], ['crew', 'BTAJI Crew', 'crew', 3], ['research', 'Papers', 'research', 4], ['articles', 'Articles', 'articles', 4], ['studies', 'Studies', 'studies', 5], ['words', 'Words', 'words', 5], ['contact', 'Contact', 'contact', 5],
@@ -80,9 +84,18 @@ const Story = () => {
   );
 };
 
-const Page = () => {
-  const [at, setAt] = useState(''), [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light');
-  useEffect(() => { document.documentElement.dataset.theme = light ? 'light' : 'dark'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f7f5f0' : '#131926'); try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch { /* private window */ } }, [light]);
+/** The tabs. They change while you scroll, the page beside them does not have to. */
+const Rail = () => {
+  const [at, setAt] = useState(''), [light, setLight] = useState(false);
+  // the script in index.html has set the colours already, the button only has to know which
+  useEffect(() => { const is = document.documentElement.dataset.theme === 'light'; setLight(is); bar(is); }, []);
+  const turn = () => {
+    const go = () => { document.documentElement.dataset.theme = light ? 'dark' : 'light'; bar(!light); flushSync(() => setLight(!light)); };
+    try { localStorage.setItem('theme', light ? 'dark' : 'light'); } catch { /* private window */ }
+    if ('startViewTransition' in document && !matchMedia('(prefers-reduced-motion: reduce)').matches) (document as Document & { startViewTransition: (f: () => void) => void }).startViewTransition(go); else go();
+  };
+  // links from other sites to the sections of the earlier page
+  useEffect(() => { const now = OLD[location.hash.slice(1)]; if (now) document.getElementById(now)?.scrollIntoView(); }, []);
   // the tabs show where you are
   useEffect(() => {
     const all = [...document.querySelectorAll<HTMLElement>('main .sec')];
@@ -93,17 +106,21 @@ const Page = () => {
   useEffect(() => { const nav = document.querySelector<HTMLElement>('.rail nav'), a = nav?.querySelector<HTMLElement>('[aria-current]'); if (nav && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a ? a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2 : 0, behavior: 'smooth' }); }, [at]);
 
   return (
+    <aside className="rail">
+      <a className="home" href="#top" aria-label="Ibrahim Qasmi, back to the top"><Sign id="r" /></a>
+      <nav aria-label="Sections">{TABS.map(([id, name, icon, n], i) => <a key={id} href={'#' + id} className={`c${n}${i && TABS[i - 1][3] !== n ? ' next' : ''}`} aria-current={at === id || undefined}><Icon name={icon} /><span>{name}</span></a>)}</nav>
+      <div className="low">
+        <a className="book" href={C.L.book} {...out(C.L.book)}>Book a session</a>
+        <button type="button" className="theme" onClick={turn} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}><Icon name={light ? 'moon' : 'sun'} size={20} /><span>{light ? 'Dark mode' : 'Light mode'}</span></button>
+      </div>
+    </aside>
+  );
+};
+
+const Page = () => (
     <div className="own">
       <a className="skip" href="#main">Skip to content</a>
-      <aside className="rail">
-        <a className="home" href="#top" aria-label="Ibrahim Qasmi, back to the top"><Sign id="r" /></a>
-        <nav aria-label="Sections">{TABS.map(([id, name, icon, n], i) => <a key={id} href={'#' + id} className={`c${n}${i && TABS[i - 1][3] !== n ? ' next' : ''}`} aria-current={at === id || undefined}><Icon name={icon} /><span>{name}</span></a>)}</nav>
-        <div className="low">
-          <a className="book" href={C.L.book} {...out(C.L.book)}>Book a session</a>
-          <button type="button" className="theme" onClick={() => setLight(!light)} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}><Icon name={light ? 'moon' : 'sun'} size={20} /><span>{light ? 'Dark mode' : 'Light mode'}</span></button>
-        </div>
-      </aside>
-
+      <Rail />
       <main id="main">
         <News />
         <div className="hero" id="top">
@@ -122,7 +139,6 @@ const Page = () => {
               <p>From 392nd to first in the world</p>
               <ol>{C.JOURNEY.map(([day, title, place, post, where], i) => <li key={day} style={vars({ '--i': i })}>{i === C.JOURNEY.length - 1 && <Art n="cup" />}<a href={post} {...out(post)}><strong>{place}</strong><b>{title}</b><span>{where ?? 'in Datasets'}</span><time>{day}</time></a></li>)}</ol>
             </div>
-            <div className="prints two">{C.DAYS.map(d => <figure key={d.p}><div className="print"><img src={C.pic(d.p)} alt={d.alt} width={d.w} height={d.h} loading="lazy" /></div><figcaption><h5><Big to={d.to}>{d.t}</Big></h5><p>{d.text}</p></figcaption></figure>)}</div>
             <h4 className="sub">Six competitions</h4>
             <Cards of={C.KAGGLE} compact />
             <h4 className="sub">Four of my notebooks</h4>
@@ -216,6 +232,5 @@ const Page = () => {
         </Chapter>
       </main>
     </div>
-  );
-};
+);
 export default Page;
