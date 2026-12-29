@@ -296,3 +296,17 @@ h1 { text-wrap: balance; }
 .image-viewer img{display:block;max-width:94vw;max-height:84vh;border-radius:.6rem}
 .image-viewer button{display:block;margin:.8rem auto 0;padding:.6rem 1.4rem;border-radius:.5rem;background:hsl(var(--primary));color:hsl(var(--primary-foreground));font-weight:600}
 @media (prefers-reduced-motion:reduce){.image-viewer{transition:none}}
+
+/* First screen: large flared letters with a bold name, thin small text (Philosopher and Lato, both under the Open Font License) */
+@font-face{font-family:Philosopher;font-weight:400;font-display:swap;src:url(./assets/philosopher-400.woff2) format('woff2')}
+@font-face{font-family:Philosopher;font-weight:700;font-display:swap;src:url(./assets/philosopher-700.woff2) format('woff2')}
+@font-face{font-family:Lato;font-weight:300;font-display:swap;src:url(./assets/lato-300.woff2) format('woff2')}
+@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(./assets/lato-400.woff2) format('woff2')}
+#home h1.hero-line{font-family:Philosopher,Georgia,serif!important;font-weight:400!important;font-size:clamp(2.5rem,5.3vw,5.1rem);line-height:1.1;letter-spacing:-.005em;text-wrap:balance}
+.hero-line b{font-weight:700;letter-spacing:.015em}
+.hero-thin,.hero-thin :is(p,a){font-family:Lato,sans-serif!important}
+.hero-thin{font-weight:300;font-size:clamp(1.15rem,1.75vw,1.65rem);line-height:1.6}
+.hero-thin a{font-weight:400;color:hsl(var(--primary));transition:color .18s}
+.hero-thin a:hover{color:#fff}
+.hero-thin a svg{display:inline;transition:translate .25s}
+.hero-thin a:hover svg{translate:.3rem 0}
