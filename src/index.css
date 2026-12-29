@@ -95,6 +95,12 @@ section { position: relative; padding: clamp(60px, 6.4vw, 104px) var(--side); }
 .lines a, .lines strong { font-weight: 600; }
 .lines span { color: var(--soft); font-size: 16.5px; }
 
+/* the whole line is the link, not only its name */
+.lines li, .medals li, .news li, .reading li { position: relative; }
+.lines a::after, .medals a::after, .news a::after, .reading li a::after { content: ''; position: absolute; inset: 0; border-radius: 3px; }
+.lines a:focus-visible, .medals a:focus-visible, .news a:focus-visible, .reading li a:focus-visible { outline: none; }
+.lines a:focus-visible::after, .medals a:focus-visible::after, .news a:focus-visible::after, .reading li a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: 2px; }
+
 /* the empty place where a dot lands */
 .dot { flex: none; display: inline-block; width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
 
