@@ -78,7 +78,7 @@ const CommunityLeadership = () => {
             <CardContent className="relative">
               <div className="space-y-4">
                 <p className="text-muted-foreground">
-                  Judged 100+ projects in Cohort 1. Trained and mentored in Cohort 3, a six-week course of the Pakistan Engineering Council with 2,000+ engineering professionals and a 48-hour hackathon of 65 teams.
+                  National AI training of the Pakistan Engineering Council. Cohort 1: judge of 100+ projects. Cohort 3: trainer and mentor for 2,000+ engineers, with a 48-hour hackathon of 65 teams.
                 </p>
 
                 <Button asChild variant="outline" size="sm" className="w-full border-primary/20 hover:bg-primary/10">
@@ -113,17 +113,17 @@ const CommunityLeadership = () => {
             <CardContent className="relative">
               <div className="space-y-4">
                 <p className="text-muted-foreground">
-                  Taught, mentored teams and judged in the national training of the Higher Education Commission. Its three cohorts, 2025 to 2026, brought in 900+ projects from engineering, healthcare, education and more.
+                  National AI training of the Higher Education Commission, 2025 to 2026. Projects handed in: 330+ in Cohort 1, 170+ in Cohort 2 and 400+ in Cohort 3.
                 </p>
 
                 <Button asChild variant="outline" size="sm" className="w-full border-primary/20 hover:bg-primary/10">
                   <a href="/certificates/hec.jpg" target="_blank" rel="noopener noreferrer">
-                    View Certificate
+                    Certificate of Cohort 3
                     <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary">
-                  <a href="/certificates/hec-cohort-1.jpg" target="_blank" rel="noopener noreferrer" className="hover:underline">Cohort 1 certificate</a>
+                  <a href="/certificates/hec-cohort-1.jpg" target="_blank" rel="noopener noreferrer" className="hover:underline">Certificate of Cohort 1</a>
                   <a href="https://quiz.ideagist.com/ideagist-certificate/?cert_hash=215c0ff5a37accd3" target="_blank" rel="noopener noreferrer" className="hover:underline">Check it with the issuer</a>
                   <a href="https://www.linkedin.com/posts/ibrahimqasmi313_generative-ai-instructor-mentor-4x-judge-activity-7471519139463921664--U_O/" target="_blank" rel="noopener noreferrer" className="hover:underline">Read my post</a>
                 </div>
