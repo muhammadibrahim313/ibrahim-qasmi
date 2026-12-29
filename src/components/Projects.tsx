@@ -24,7 +24,7 @@ const Projects = () => (
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9">
         {PROJECTS.map(p => (
-          <article key={p.name} className="group relative">
+          <article key={p.name} className="group relative lg:[&:nth-child(3n+2)]:translate-y-10 lg:[&:nth-child(3n)]:translate-y-20">
             <div className="rounded-xl border border-border bg-card px-6 py-4 transition-colors duration-300 group-hover:border-primary/60"><img src={drawings[`../assets/drawings/${p.picture}.webp`]} alt="" width="800" height="629" loading="lazy" className="w-full h-auto transition-transform duration-300 group-hover:scale-105" /></div>
             <h3 className="font-playfair text-xl font-semibold text-foreground mt-4 group-hover:text-primary transition-colors"><CardLink href={p.demo ?? p.code} label={`${p.name}, ${p.demo ? (p.demoText ?? 'demo') : 'code'}`}>{p.name}</CardLink></h3>
             <p className="font-playfair text-muted-foreground mt-1">{p.line}</p>
@@ -36,7 +36,7 @@ const Projects = () => (
         ))}
       </div>
 
-      <div className="text-center mt-8">
+      <div className="text-center mt-8 lg:mt-28">
         <a href={`${GITHUB}/ai-builder-evidence/blob/main/projects.md`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-colors">
           <Github className="h-5 w-5" /> All my projects on GitHub
         </a>
