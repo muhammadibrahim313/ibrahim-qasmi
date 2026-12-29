@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 const MentorshipVolunteering = () => {
-  const mentorshipActivities = [
+  const mentorshipActivities: { title: string; role: string; organization: string; duration: string; topics: string[]; impact: string; icon: JSX.Element; link: string; linkText: string; seal?: { src: string; alt: string } }[] = [
     {
       title: "Data Structures & Algorithms Bootcamp",
       role: "Moderator & Trainer",
@@ -41,14 +41,15 @@ const MentorshipVolunteering = () => {
     },
     {
       title: "Data Science Webinar Series",
-      role: "Technical Speaker",
+      role: "Keynote Speaker, Data Fest 2024,",
       organization: "Data Seekho",
       duration: "4 sessions",
       topics: ["How to Start with Kaggle", "Path to Kaggle Grandmaster"],
       impact: "200+ data science enthusiasts",
       icon: <Video className="h-6 w-6" />,
       link: "https://www.youtube.com/watch?v=gAiWzB0RuLs",
-      linkText: "Watch the Kaggle Talk"
+      linkText: "Watch the Kaggle Talk",
+      seal: { src: "/events/data-seekho-badge.png", alt: "Data Seekho badge: keynote speaker, Data Fest 2024" }
     },
     {
       title: "Generative AI Workshop",
@@ -102,6 +103,9 @@ const MentorshipVolunteering = () => {
                       {activity.duration}
                     </Badge>
                   </div>
+                  {activity.seal && (
+                    <img src={activity.seal.src} alt={activity.seal.alt} loading="lazy" className="w-16 sm:w-20 rounded-md bg-white p-1 flex-shrink-0" />
+                  )}
                 </div>
               </CardHeader>
               <CardContent className="relative flex-1 flex flex-col">
