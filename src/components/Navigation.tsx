@@ -22,11 +22,8 @@ const Navigation = () => {
     id: 'kaggle-journey',
     label: 'Kaggle Journey'
   }, {
-    id: 'kaggle-gallery',
-    label: 'Kaggle Gallery'
-  }, {
-    id: 'kaggle-datasets',
-    label: 'Kaggle Datasets'
+    id: 'kaggle-site',
+    label: 'My Kaggle Site'
   }, {
     id: 'blogs',
     label: 'Blog & Articles'
