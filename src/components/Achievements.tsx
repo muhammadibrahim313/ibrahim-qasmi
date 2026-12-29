@@ -145,7 +145,7 @@ const Achievements = () => {
   const kaggleCompetitions = [
     {
       title: "Social Media Extremism Detection Challenge",
-      result: "🥇 1st Place",
+      result: "🥇",
       description: "Machine Learning model to classify social media text as extremist or non-extremist. Won $100 prize!",
       teams: "164 teams",
       rank: "1st",
@@ -413,64 +413,20 @@ const Achievements = () => {
               I am a 3× Kaggle Grandmaster, and in June 2026 my datasets ranked <span className="text-primary font-semibold">#1 in the world</span>. In competitions I have four silver medals, two bronze and a first place.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {kaggleCompetitions.map((competition, index) => (
-              <Card key={index} className={`group relative flex h-full flex-col overflow-hidden border-2 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-background ${competition.medalColor}`}>
-                <a
-                  href={competition.resources[0].href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute inset-0 z-10 rounded-lg"
-                  aria-label={`Open ${competition.resources[0].label} for ${competition.title}`}
-                >
-                  <span className="sr-only">
-                    Open {competition.resources[0].label} for {competition.title}
-                  </span>
-                </a>
-                <div className="aspect-video relative overflow-hidden rounded-t-lg">
-                  <img
-                    src={competition.image}
-                    alt={competition.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <Badge variant="secondary" className="text-xs">
-                      {competition.rank ? `${competition.rank} / ${competition.teams}` : competition.teams}
-                    </Badge>
-                  </div>
-                </div>
-                <CardHeader className="pb-3">
-                  <div className="flex items-start gap-3">
-                    <div className="text-primary mt-1">{competition.icon}</div>
-                    <div>
-                      <CardTitle className="text-lg leading-tight">{competition.title}</CardTitle>
-                      <Badge variant="default" className="mt-2 text-xs bg-primary/20 text-primary border-0">
-                        {competition.result}
-                      </Badge>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="flex flex-1 flex-col">
-                  <p className="text-sm text-muted-foreground">{competition.description}</p>
-                  <div className="relative z-20 mt-4 flex flex-wrap gap-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {kaggleCompetitions.map((competition) => (
+              <article key={competition.title} className="flex gap-4 rounded-lg border border-border bg-card/50 p-3">
+                <img src={competition.image} alt="" className="w-24 h-24 flex-shrink-0 rounded-md object-cover" loading="lazy" />
+                <div className="min-w-0">
+                  <h4 className="font-semibold leading-tight">{competition.title}</h4>
+                  <p className="mt-1 text-sm text-foreground">{competition.result} <span className="text-muted-foreground">{competition.rank ? `${competition.rank} of ${competition.teams}` : competition.teams}</span></p>
+                  <p className="mt-1 flex flex-wrap gap-x-4">
                     {competition.resources.map((resource) => (
-                      <a
-                        key={resource.href}
-                        href={resource.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                        aria-label={`${resource.label} for ${competition.title}`}
-                      >
-                        {resource.label}
-                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                      </a>
+                      <a key={resource.href} href={resource.href} target="_blank" rel="noopener noreferrer" aria-label={`${resource.label} for ${competition.title}`} className="text-sm font-medium text-primary py-1 hover:underline underline-offset-4">{resource.label}</a>
                     ))}
-                  </div>
-                </CardContent>
-              </Card>
+                  </p>
+                </div>
+              </article>
             ))}
           </div>
           <div className="flex justify-center mt-8">
