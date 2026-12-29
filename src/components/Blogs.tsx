@@ -1,5 +1,6 @@
+import Go from '@/components/Go';
+import { ArrowRight } from 'lucide-react';
 import CardLink from '@/components/CardLink';
-import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 import deployMlApi from '@/assets/blogs/deploy-ml-api.webp';
@@ -95,7 +96,7 @@ const Blogs = () => {
               <article key={blog.title} className="group relative flex items-center gap-4 rounded-lg border border-border bg-card/50 p-3 hover:border-primary hover:bg-card transition-colors duration-300">
                 <span className="w-32 sm:w-48 shrink-0 aspect-video overflow-hidden rounded-md"><img src={blog.image} alt="" loading="lazy" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" /></span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="flex items-start justify-between gap-3 text-base sm:text-lg text-foreground leading-snug"><CardLink href={blog.link}>{blog.title}</CardLink><ArrowUpRight className="h-4 w-4 mt-1 shrink-0 text-muted-foreground group-hover:text-primary transition-colors duration-300" aria-hidden="true" /></h3>
+                  <h3 className="flex items-start justify-between gap-3 text-base sm:text-lg text-foreground leading-snug"><CardLink href={blog.link}>{blog.title}</CardLink><Go /></h3>
                   <p className="hidden sm:block text-sm text-muted-foreground mt-1 line-clamp-1">{blog.description}</p>
                   <p className="text-xs text-muted-foreground mt-1.5"><span className="text-primary font-semibold">{blog.tags[0]}</span> · {blog.readTime} · {blog.date}</p>
                 </div>
@@ -110,7 +111,7 @@ const Blogs = () => {
               className="bg-primary hover:bg-primary/90 shadow-[0_0_20px_rgba(0,206,209,0.3)]"
             >
               <a href="https://medium.com/@ibrahim313" target="_blank" rel="noopener noreferrer">
-                <ArrowUpRight className="h-4 w-4 mr-2" />
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 View All on Medium
               </a>
             </Button>
