@@ -1,4 +1,6 @@
 import SiteLink from '@/components/SiteLink';
+import bzu from '@/assets/companies/bzu.webp';
+import cohere from '@/assets/companies/cohere.webp';
 const Education = () => {
   const education: { degree: string; institution: string; location: string; period: string; status: string; focus: string; description: string; coursework?: string[]; achievements?: string[]; link?: [string, string] }[] = [
     {
@@ -72,7 +74,7 @@ const Education = () => {
                 <div>
                   <p className="text-primary font-semibold">{edu.period} · {edu.status}</p>
                   <h3 className="text-3xl lg:text-[2.4rem] text-foreground mt-2 leading-tight">{edu.degree}</h3>
-                  <p className="text-lg text-foreground mt-2">{edu.institution}, {edu.location}</p>
+                  <p className="flex items-center gap-3 text-lg text-foreground mt-4"><img src={bzu} alt="" className="h-14 w-14 shrink-0 rounded-lg" /><span>{edu.institution}, {edu.location}</span></p>
                   <p className="text-muted-foreground mt-3">{edu.focus}</p>
                   {edu.link && <SiteLink href={edu.link[1]} />}
                 </div>
@@ -84,7 +86,7 @@ const Education = () => {
                 <article key={edu.degree} className="flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary transition-colors duration-500">
                   <p className="text-sm text-primary font-semibold">{edu.period} · {edu.status}</p>
                   <h3 className="text-xl text-foreground mt-1">{edu.degree}</h3>
-                  <p className="text-foreground">{edu.institution}</p>
+                  <p className="flex items-center gap-2.5 min-h-[2rem] text-foreground">{edu.institution.startsWith('Cohere') && <img src={cohere} alt="" loading="lazy" className="h-7 w-7 rounded" />}{edu.institution}</p>
                   <p className="text-sm text-muted-foreground mt-2">{edu.description}</p>
                   {edu.link && <a href={edu.link[1]} target="_blank" rel="noopener noreferrer" className="self-start inline-flex items-center min-h-[44px] mt-auto text-sm font-semibold text-primary hover:underline underline-offset-4">{edu.link[0]}</a>}
                 </article>
