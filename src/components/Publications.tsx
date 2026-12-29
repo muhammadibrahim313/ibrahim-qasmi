@@ -87,8 +87,8 @@ const Publications = () => {
             </h2>
             <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
               One paper in Scientific Reports, seven preprints, and four more papers in review.
-              All of them are on <a href="https://research.ibrahimqasmi.com/#research" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">my research site</a>.
             </p>
+            <a href="https://research.ibrahimqasmi.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] mt-6 px-6 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10">See more of my research on my research site →</a>
           </div>
 
           {/* Publications Grid */}
