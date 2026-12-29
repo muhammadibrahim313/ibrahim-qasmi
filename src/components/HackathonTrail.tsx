@@ -93,7 +93,7 @@ const elsewhere: Entry[] = [
   { event: 'United Hacks V4', certUrl: 'https://certificate.givemycertificate.com/c/46e9687a-ef97-4fc7-97a7-6d939bb40b1a', built: 'My Baby', repo: 'My_Baby' },
   { event: 'GPT-4o: Code & Conquer', certUrl: 'https://credsverse.com/credentials/9ed5f954-60dd-4f7c-8058-acced29764c1', built: 'Sehat Connect', repo: 'Sehat-Connect' },
   { event: 'AI Demos x VideoDB', built: 'Video RAG', repo: 'Video-Rag-VideoDB' },
-  { event: 'Gen AI Works hackathon', built: 'AI Post Creator', repo: 'AI-Post-Creator2' },
+  { event: 'Generative AI Community Hackathon', built: 'AI Post Creator', repo: 'AI-Post-Creator2' },
   { event: 'Build with AI Hackathon 2024', certUrl: 'https://api.badgr.io/public/assertions/0On2iImIR3C6-X9bC_almQ' },
   { event: 'AI Innovation Challenge', built: 'TechFlow AI', repo: 'Tech-Flow-ai' },
 ];
