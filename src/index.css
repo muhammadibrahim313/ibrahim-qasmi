@@ -346,3 +346,6 @@ main div[id]{scroll-margin-top:7rem}
 /* Every box moves the same way under the mouse: it rises a little, softly */
 main article{transition-property:transform,background-color,border-color,box-shadow!important;transition-duration:.6s!important;transition-timing-function:cubic-bezier(.22,1,.36,1)!important}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){main article:hover{transform:translateY(-4px)}}
+
+/* Chrome paints a field white when it fills it in by itself. Keep our colours */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-text-fill-color:hsl(var(--foreground));caret-color:hsl(var(--foreground));transition:background-color 99999s 99999s}
