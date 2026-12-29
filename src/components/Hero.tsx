@@ -1,4 +1,4 @@
-import { ExternalLink, Calendar } from 'lucide-react';
+import { ExternalLink, Calendar, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AnimatedGridBackground from './AnimatedGridBackground';
 import profileImage from '@/assets/profile-image.png';
@@ -34,17 +34,18 @@ const Hero = () => {
                   <span className="text-primary text-lg">7×</span> <span className="text-foreground">Hackathon Winner</span>
                 </span>
                 <span className="text-muted-foreground">•</span>
-                <span className="text-base font-semibold">
-                  <span className="text-primary text-lg">Rank #1</span> <span className="text-foreground">Globally in Kaggle Datasets</span>
-                </span>
+                <a href="#kaggle-journey" className="text-base font-semibold hover:underline underline-offset-4">
+                  <span className="text-primary text-lg">Rank #1</span> <span className="text-foreground">Globally on Kaggle</span>
+                </a>
                 <span className="text-muted-foreground">•</span>
                 <span className="text-base font-semibold">
                   <span className="text-primary text-lg">Top 0.1%</span> <span className="text-foreground">Topmate Mentor</span>
                 </span>
               </div>
               
-              <p className="text-sm text-muted-foreground/70 text-left lg:text-left">
-                📍 Sahiwal, Pakistan
+              <p className="flex items-center gap-2.5 text-base text-foreground">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-primary"><MapPin className="h-4 w-4" aria-hidden="true" /></span>
+                Sahiwal, Pakistan
               </p>
             </div>
 
