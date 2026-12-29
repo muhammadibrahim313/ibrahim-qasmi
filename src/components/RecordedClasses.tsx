@@ -2,7 +2,17 @@ import { Play, Github, Video } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 
-const classes = [
+const classes: {
+  title: string;
+  course: string;
+  who: string;
+  steps: string[];
+  text: string;
+  videos: { label: string; length: string; href: string }[];
+  code: string;
+  codeLabel?: string;
+  slides?: string;
+}[] = [
   {
     title: 'Building with advanced AI models',
     course: 'Pakistan Engineering Council, Cohort 3, week 3',
@@ -24,6 +34,17 @@ const classes = [
     videos: [{ label: 'Watch the class', length: '1:59', href: 'https://www.youtube.com/watch?v=k9wvxjB7Y-I' }],
     code: 'https://github.com/muhammadibrahim313/genai-cohort-labs',
   },
+  {
+    title: 'AI agents that read your email',
+    course: 'Higher Education Commission, module 5, November 2025',
+    who: 'I led the practical, with n8n and CrewAI.',
+    steps: ['Get your emails', 'An agent reads them', 'It writes a summary', 'A clean report'],
+    text: 'What an agent is, then building one without code: it goes through a Gmail inbox and writes the report for you.',
+    videos: [],
+    code: 'https://github.com/muhammadibrahim313/Genai-Class-n8n',
+    codeLabel: 'Get the workflow',
+    slides: 'https://github.com/HassanMehmood413/GenAI-Session-AgenticAI',
+  },
 ];
 
 const RecordedClasses = () => (
@@ -35,13 +56,13 @@ const RecordedClasses = () => (
     <p className="text-muted-foreground mb-8 max-w-3xl">
       Classes I gave in Pakistan's national Generative AI courses. Open one and build along.
     </p>
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
       {classes.map((c) => (
         <Card key={c.title} className="p-6 neon-border flex flex-col">
           <h4 className="text-xl font-semibold">{c.title}</h4>
           <p className="text-sm text-muted-foreground mt-1">{c.course}</p>
           <p className="text-primary font-medium mt-2">{c.who}</p>
-          <ol className="grid grid-cols-2 xl:grid-cols-4 gap-2 mt-5" aria-label="What we built, step by step">
+          <ol className="grid grid-cols-2 gap-2 mt-5" aria-label="What we built, step by step">
             {c.steps.map((step, i) => (
               <li key={step} className="rounded-md bg-primary/10 px-3 py-2 text-sm leading-snug">
                 <span className="block text-xs text-primary font-semibold">{i + 1}</span>
@@ -71,8 +92,13 @@ const RecordedClasses = () => (
               className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
             >
               <Github className="h-4 w-4" />
-              Notebooks
+              {c.codeLabel ?? 'Notebooks'}
             </a>
+            {c.slides && (
+              <a href={c.slides} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline">
+                Slides and notes
+              </a>
+            )}
           </div>
         </Card>
       ))}
