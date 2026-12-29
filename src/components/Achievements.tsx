@@ -42,7 +42,7 @@ const Achievements = () => {
     {
       title: "3× Kaggle Grandmaster",
       subtitle: "Notebooks • Discussions • Datasets",
-      description: "Elite status in machine learning competitions and knowledge sharing",
+      description: "First Pakistani and 88th person in the world to reach it. From Datasets Expert to 3× Grandmaster in 50 days, April to May 2024.",
       image: kaggleGMImage,
       icon: <Trophy className="h-6 w-6" />,
       badge: "Kaggle Elite",
