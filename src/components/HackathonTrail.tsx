@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Award, Baby, Banana, Clapperboard, ExternalLink, Github, GraduationCap, HeartHandshake, HeartPulse, Landmark, Megaphone, MessageCircle, MapPin, Network, PenLine, RadioTower, Rocket, Satellite, ScanLine, Scale, SlidersHorizontal, Target, Trophy, Users, Video, Waves, ChartColumn, type LucideIcon } from 'lucide-react';
+import { Award, Baby, Banana, Clapperboard, ArrowUpRight, Github, GraduationCap, HeartHandshake, HeartPulse, Landmark, Megaphone, MessageCircle, MapPin, Network, PenLine, RadioTower, Rocket, Satellite, ScanLine, Scale, SlidersHorizontal, Target, Trophy, Users, Video, Waves, ChartColumn, type LucideIcon } from 'lucide-react';
+import lablabLogo from '@/assets/lablab-logo.png';
+import { BRAND, LOGOS } from '@/data/logos';
 import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
 
 const REPO = 'https://github.com/muhammadibrahim313/';
 
@@ -11,7 +12,7 @@ const onSite = [
     title: 'LLM x Law Hackathon @ Stanford #5',
     place: 'Stanford Law School, California',
     result: 'VC Track, 6 April 2025',
-    text: 'We entered Legal Buddy, which reads legal documents, finds the risks and answers questions about them. Rosanna Mannan was there for the team, and three of us worked from Pakistan.',
+    text: 'Legal Buddy reads a contract, finds the risks and answers questions. Rosanna Mannan stood there for our team, three of us worked from Pakistan.',
     photos: [
       { src: '/events/stanford-1.jpg', alt: 'Poster: LLM x Law Hackathon #5, April 6, 2025, at Stanford Law School' },
       { src: '/events/stanford-2.jpg', alt: 'The prizes being announced in the hall at Stanford' },
@@ -29,7 +30,7 @@ const onSite = [
     title: 'Daira 2025, Google Developer Hackathon',
     place: 'FAST University, Chiniot-Faisalabad',
     result: 'Finalist',
-    text: 'My first hackathon on site. We built Global Buyer Scout, which finds buyers for a business in other countries.',
+    text: 'My first hackathon on site. Global Buyer Scout finds buyers for a business in other countries.',
     photos: [
       { src: '/events/daira-1.jpg', alt: 'The teams of the Google Developer Hackathon at Daira 2025, standing in the lecture hall' },
       { src: '/events/daira-2.jpg', alt: 'The teams sitting in the lecture hall at Daira 2025' },
@@ -44,7 +45,7 @@ const onSite = [
     title: 'Agentic Startup RAG-a-thon',
     place: '500 Global, Palo Alto, California',
     result: '16 to 18 May 2025',
-    text: 'One month after Stanford we took Legal Buddy to this event for AI startups. It had 215 participants, by application only, and we just missed the finals.',
+    text: 'One month after Stanford, with a better Legal Buddy. 215 people, by application only, and we just missed the finals.',
     photos: [
       { src: '/events/ragathon-1.jpg', alt: 'Poster of the Agentic Startup RAG-a-thon, May 16 to 18' },
       { src: '/events/ragathon-2.jpg', alt: 'Teams at work at the RAG-a-thon in Palo Alto' },
@@ -129,7 +130,7 @@ const HackathonTrail = () => {
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 mb-12">
         {onSite.map((event) => (
-          <Card key={event.title} className="border-0 bg-card/50 backdrop-blur-sm overflow-hidden flex flex-col">
+          <article key={event.title} className="border border-border rounded-lg bg-card/50 overflow-hidden flex flex-col hover:border-primary">
             <div className="grid grid-cols-3 grid-rows-2 gap-1 h-64 sm:h-80">
               {event.photos.map((photo, i) => (
                 <a
@@ -163,12 +164,12 @@ const HackathonTrail = () => {
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                   >
                     {link.label}
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 ))}
               </div>
             </div>
-          </Card>
+          </article>
         ))}
       </div>
 
@@ -180,23 +181,23 @@ const HackathonTrail = () => {
         I have entered more than 50 hackathons and competitions: 19 on LabLab.ai, 29 on Devpost, and others in person or on Kaggle. These are the ones with a certificate, a project or a photo to show: {CARDS_ABOVE} are in the cards above, the rest are in these two lists.
       </p>
       {[
-        { name: 'On LabLab.ai', link: LABLAB, linkText: 'My LabLab profile', list: lablab },
-        { name: 'On Devpost, Kaggle and others', link: 'https://devpost.com/oppoibrahim23', linkText: 'My Devpost profile', list: elsewhere },
+        { name: 'LabLab.ai', logo: <img src={lablabLogo} alt="" className="h-7 w-7 rounded" />, link: LABLAB, linkText: 'My LabLab profile', list: lablab },
+        { name: 'Devpost, Kaggle and others', logo: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-7 w-7" style={{ color: BRAND.Devpost }}><path d={LOGOS.Devpost} /></svg>, link: 'https://devpost.com/oppoibrahim23', linkText: 'My Devpost profile', list: elsewhere },
       ].map((group) => (
-      <div key={group.name} className="mb-10">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h4 className="text-lg font-semibold">{group.name}</h4>
+      <div key={group.name} className="mb-6 overflow-hidden rounded-xl border border-border bg-card/40">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border bg-primary/10 px-4 sm:px-5 py-3">
+        <h4 className="flex items-center gap-3 text-xl">{group.logo}{group.name}</h4>
         {group.link && (
           <a href={group.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
             {group.linkText}
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         )}
       </div>
-      <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 border-t border-border">
+      <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 px-2 sm:px-3">
         {group.list.slice(0, open.includes(group.name) ? undefined : FEW).map((h) => (
           <li key={h.event} className="flex items-start gap-3 py-3 px-2 border-b border-border hover:bg-primary/5 transition-colors duration-300">
-            {(() => { const Icon = ICONS[h.repo ?? ''] ?? Trophy; return <Icon className="h-5 w-5 mt-0.5 shrink-0 text-primary" aria-hidden="true" />; })()}
+            {(() => { const Icon = ICONS[h.repo ?? ''] ?? Trophy; return <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>; })()}
             <span className="flex-1 min-w-0 text-sm sm:text-base">
               {h.event}
               {(h.result || h.cert || h.certUrl) && (
@@ -224,7 +225,7 @@ const HackathonTrail = () => {
           </li>
         ))}
       </ul>
-      <button type="button" aria-expanded={open.includes(group.name)} aria-label={`${open.includes(group.name) ? 'Show less' : 'See all'}: ${group.name}`} onClick={() => setOpen(open.includes(group.name) ? open.filter((n) => n !== group.name) : [...open, group.name])} className="mt-3 min-h-[44px] text-primary font-medium hover:underline underline-offset-4">
+      <button type="button" aria-expanded={open.includes(group.name)} aria-label={`${open.includes(group.name) ? 'Show less' : 'See all'}: ${group.name}`} onClick={() => setOpen(open.includes(group.name) ? open.filter((n) => n !== group.name) : [...open, group.name])} className="mx-4 sm:mx-5 my-1 min-h-[48px] text-primary font-semibold hover:underline underline-offset-4">
         {open.includes(group.name) ? 'Show less' : `See all ${group.list.length}`}
       </button>
       </div>
