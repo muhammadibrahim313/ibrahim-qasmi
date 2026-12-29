@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, Linkedin } from 'lucide-react';
+import CardLink from '@/components/CardLink';
 import ModeSwitch from '@/components/ModeSwitch';
 import portrait from '@/assets/profile-image.png';
 import AskBox from '@/components/AskBox';
@@ -24,7 +25,7 @@ const ThoughtsPage = () => {
             {ANSWERS.map(n => (
               <article key={n.q} className="mt-3 rounded-lg border border-border bg-background/60 p-4 hover:border-primary">
                 <p className="text-xs text-muted-foreground">{n.d}</p>
-                <h3 className="mt-1 text-base text-foreground">{n.q}</h3>
+                <h3 className="hand mt-1 text-2xl text-foreground">{n.q}</h3>
                 <p className="mt-1.5 text-sm text-muted-foreground">{n.a}</p>
               </article>
             ))}
@@ -32,11 +33,13 @@ const ThoughtsPage = () => {
 
           <section aria-labelledby="now" className="rounded-xl border border-border bg-card/50 p-4 sm:p-5">
             <h2 id="now" className="text-xl text-foreground">Current thoughts</h2>
-            <div className="mt-3 space-y-3">
-              {THOUGHTS.map(n => (
-                <article key={n.d} className="rounded-lg border border-border bg-background/60 p-4 hover:border-primary">
-                  <p className="flex items-center justify-between gap-3 text-xs text-muted-foreground"><span>{n.d}</span>{n.u && <a href={n.u} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 -my-3 py-3 hover:text-primary">The post <ArrowUpRight className="h-3.5 w-3.5" /></a>}</p>
-                  <p className="mt-1.5 text-base leading-relaxed text-foreground whitespace-pre-line">{n.t}</p>
+            <div className="mt-4 space-y-5">
+              {THOUGHTS.map((n, i) => (
+                <article key={n.d} className="note group relative rounded-lg border border-border px-5 pb-4 pt-4 pl-12 hover:border-primary">
+                  <p className="text-xs text-muted-foreground">{n.d}</p>
+                  {/* The newest one is written while you look at it */}
+                  <p aria-label={n.t} className="hand mt-1 text-[1.6rem] text-foreground">{i ? n.t : n.t.split(' ').map((w, k) => <span key={k} aria-hidden="true" className="written" style={{ animationDelay: `${0.35 + k * 0.16}s` }}>{w} </span>)}</p>
+                  {n.u && <p className="mt-1"><CardLink href={n.u}><span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground group-hover:text-primary transition-colors duration-500"><Linkedin className="h-3.5 w-3.5" aria-hidden="true" /> From my LinkedIn</span></CardLink></p>}
                 </article>
               ))}
             </div>
