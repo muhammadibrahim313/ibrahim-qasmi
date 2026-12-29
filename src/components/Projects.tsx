@@ -133,7 +133,7 @@ const Projects = () => {
       title: "Pulse & Prism",
       domain: "Content Creation",
       platform: "LabLab.ai",
-      achievement: "🥈 Top 5",
+      achievement: "🥈 Top 6",
       event: "Aria & Allegro Multimodal Hackathon",
       description: "AI-powered short-form video creator for TikTok/YouTube Shorts with automated editing and effects",
       techStack: ["Aria AI", "Allegro", "Python", "React", "Video Processing"],
@@ -487,7 +487,7 @@ const Projects = () => {
                       className={`mb-2 w-fit ${
                         project.achievement.includes('#1') || project.achievement.includes('1st') 
                           ? "bg-[#FFD700] text-black font-bold border-[#FFC107] text-xs px-2 py-1" 
-                          : project.achievement.includes('Top 5') || project.achievement.includes('#2') || project.achievement.includes('2nd')
+                          : project.achievement.includes('Top 6') || project.achievement.includes('#2') || project.achievement.includes('2nd')
                           ? "bg-[#C0C0C0] text-black font-bold border-[#A8A8A8] text-xs px-2 py-1"
                           : project.achievement.includes('Runner Up') || project.achievement.includes('3rd')
                           ? "bg-[#CD7F32] text-white font-bold border-[#8B5A3C] text-xs px-2 py-1"
