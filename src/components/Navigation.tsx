@@ -132,7 +132,7 @@ const Navigation = () => {
           `} style={{
         transformStyle: 'preserve-3d',
         transform: isExpanded ? 'rotateY(0deg) scale(1)' : 'rotateY(-2deg) scale(1)',
-        boxShadow: isExpanded ? '0 25px 50px -12px rgba(8, 145, 178, 0.25), 0 0 40px rgba(8, 145, 178, 0.1)' : '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
+        boxShadow: isExpanded ? '0 25px 50px -12px hsl(var(--primary)/0.25), 0 0 40px hsl(var(--primary)/0.1)' : '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
         willChange: 'transform, width, border-radius'
       }}>
           {/* Collapsed State - Logo Only */}
@@ -183,7 +183,7 @@ const Navigation = () => {
                     </button>
                     
                     {isDropdownOpen && <div id="nav-dropdown" className="absolute right-0 top-12 w-56 bg-card/95 backdrop-blur-sm border border-border rounded-lg shadow-lg animate-in fade-in-0 zoom-in-95 duration-200" style={{
-                  boxShadow: '0 20px 25px -5px rgba(8, 145, 178, 0.1), 0 10px 10px -5px rgba(8, 145, 178, 0.04)'
+                  boxShadow: '0 20px 25px -5px hsl(var(--primary)/0.1), 0 10px 10px -5px hsl(var(--primary)/0.04)'
                 }}>
                         <div className="py-2 space-y-1">
                           {secondaryNavItems.map((item, index) => <button key={item.id} onClick={e => {

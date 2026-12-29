@@ -143,7 +143,7 @@ const MentorshipVolunteering = () => {
       <div className="container-custom">
         <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-primary to-cyan-400 bg-clip-text text-transparent">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-primary to-second bg-clip-text text-transparent">
             Mentorship & Volunteering
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -155,7 +155,7 @@ const MentorshipVolunteering = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-12 sm:mb-16">
           {mentorshipActivities.map((activity, index) => (
             <Card key={index} className="p-6 card-hover neon-border slide-up group transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 flex flex-col h-full">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-second/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
               <CardHeader className="relative">
                 <div className="flex items-start gap-4">
                   <div className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors">
@@ -284,7 +284,7 @@ const MentorshipVolunteering = () => {
           </h3>
           
           <Card className="p-6 card-hover neon-border slide-up group transition-all duration-500 hover:shadow-2xl hover:-translate-y-1">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-second/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
             <CardHeader className="relative">
               <div className="flex items-start gap-4">
                 <div className="p-3 rounded-lg bg-primary/10 text-primary">

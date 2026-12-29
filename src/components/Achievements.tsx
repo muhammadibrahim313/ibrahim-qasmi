@@ -38,7 +38,7 @@ const Achievements = () => {
       image: newyorkImage,
       icon: <Globe className="h-6 w-6" />,
       badge: "Global Recognition",
-      badgeColor: "bg-gradient-to-r from-purple-500 to-pink-500"
+      badgeColor: "bg-primary text-primary-foreground"
     },
     {
       title: "3× Kaggle Grandmaster",
@@ -47,7 +47,7 @@ const Achievements = () => {
       image: kaggleGMImage,
       icon: <Trophy className="h-6 w-6" />,
       badge: "Kaggle Elite",
-      badgeColor: "bg-gradient-to-r from-cyan-500 to-blue-500"
+      badgeColor: "bg-primary text-primary-foreground"
     }
   ];
 
@@ -266,7 +266,7 @@ const Achievements = () => {
     <section id="achievements" className="py-12 sm:py-16 md:py-20 px-3 sm:px-6 lg:px-8 relative">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="font-playfair text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-primary to-cyan-400 bg-clip-text text-transparent">
+          <h2 className="font-playfair text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-primary to-second bg-clip-text text-transparent">
             Achievements & Recognition
           </h2>
           <p className="font-playfair text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto px-2">
@@ -279,7 +279,7 @@ const Achievements = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-12 sm:mb-16">
           {majorAchievements.map((achievement, index) => (
             <Card key={index} className="group relative overflow-hidden border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-second/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative">
                 <div className="aspect-video relative overflow-hidden rounded-t-lg">
                   <img
@@ -290,7 +290,7 @@ const Achievements = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute top-4 left-4">
-                    <Badge className={`${achievement.badgeColor} text-white border-0`}>
+                    <Badge className={`${achievement.badgeColor} border-0`}>
                       {achievement.badge}
                     </Badge>
                   </div>
@@ -434,7 +434,7 @@ const Achievements = () => {
               href="https://kaggle.ibrahimqasmi.com/competitions"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 hover:shadow-[0_0_15px_rgba(0,188,212,0.3)] transition-all duration-300 font-medium"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 hover:shadow-[0_0_15px_hsl(var(--primary)/0.3)] transition-all duration-300 font-medium"
             >
               View All Competitions <ExternalLink className="h-4 w-4" />
             </a>

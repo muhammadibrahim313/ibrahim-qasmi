@@ -5,6 +5,15 @@
   font-display: swap;
 }
 
+@font-face { font-family: 'Onest'; src: url('./theme/onest.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Schibsted Grotesk'; src: url('./theme/schibsted-grotesk.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Gabarito'; src: url('./theme/gabarito.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Red Hat Display'; src: url('./theme/red-hat-display.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Funnel Display'; src: url('./theme/funnel-display.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Familjen Grotesk'; src: url('./theme/familjen-grotesk.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('./theme/figtree.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Rethink Sans'; src: url('./theme/rethink-sans.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -48,6 +57,11 @@ html {
     --input: 217 32% 17%;
     --ring: 187 100% 42%;
 
+    --second: 199 89% 70%;
+    --glow: 187 80% 68%;
+    --deep: 190 70% 25%;
+    --ink: 210 60% 8%;
+    --font: 'Bricolage Grotesque';
     --radius: 0.75rem;
 
     /* Portfolio-specific design tokens */
@@ -184,7 +198,7 @@ html {
   }
 
   .neon-border {
-    @apply border border-primary/30 shadow-[0_0_20px_rgba(0,188,212,0.15)];
+    @apply border border-primary/30 shadow-[0_0_20px_hsl(var(--primary)/0.12)];
   }
 }
 
@@ -254,26 +268,34 @@ button {
 }
 
 /* Pictures of the projects (ProjectPicture.tsx) */
-.flow { width: 100%; height: auto; border-radius: 10px; background: hsl(200 45% 16%); }
-.flow text { font: 500 11.6px 'Bricolage Grotesque', sans-serif; fill: #0b2030; }
+.flow { width: 100%; height: auto; border-radius: 10px; background: hsl(var(--secondary)); }
+.flow text { font: 500 11.6px var(--font), sans-serif; fill: #1b1b1b; }
 .flow .b { font-weight: 700; }
 .flow .big { font-size: 26px; font-weight: 700; }
 .flow .code { font: 500 13.4px ui-monospace, Menlo, Consolas, monospace; fill: #fff; }
 .flow .small { font-size: 10.6px; }
-.flow .hot { fill: #6fe0ee; }
+.flow .hot { fill: hsl(var(--glow)); }
 .flow .paper { fill: #fff; }
-.flow .ink { fill: #06131f; }
-.flow .key, .flow .chip { fill: #4fd0e0; }
-.flow .on { fill: #04212a; font-weight: 600; }
-.flow .mark { fill: #0b6779; font-weight: 700; }
-.flow .rule { fill: none; stroke: #cfdde3; stroke-width: 3; stroke-linecap: round; }
-.flow .track { fill: #cfdde3; }
-.flow .go { fill: none; stroke: #4fd0e0; stroke-width: 2.4; }
-.flow .tip { fill: #4fd0e0; }
-.flow .out { fill: #dff4f7; font-weight: 600; }
-.flow .pod { fill: #2563c9; }
+.flow .ink { fill: hsl(var(--ink)); }
+.flow .key, .flow .chip, .flow .tip { fill: hsl(var(--primary)); }
+.flow .on { fill: hsl(var(--primary-foreground)); font-weight: 600; }
+.flow .mark { fill: hsl(var(--deep)); font-weight: 700; }
+.flow .rule { fill: none; stroke: #d9d9d9; stroke-width: 3; stroke-linecap: round; }
+.flow .track { fill: #d9d9d9; }
+.flow .go { fill: none; stroke: hsl(var(--primary)); stroke-width: 2.4; }
+.flow .out { fill: hsl(var(--foreground)); font-weight: 600; }
+.flow .pod { fill: hsl(var(--deep)); }
 .flow .onpod { fill: #fff; }
 .flow .wash { fill: #efe7dc; }
 .flow .stone { fill: #cfc6bb; }
 .flow .glass { fill: #b9803f; }
 .flow .brand { fill: #20242a; font-weight: 700; }
+
+/* The bar for the theme preview (src/theme/Picker.tsx) */
+.picker label { display: flex; align-items: center; gap: 8px; }
+.picker { position: fixed; z-index: 60; left: 50%; bottom: 16px; translate: -50% 0; display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-radius: 14px; background: #fff; color: #111; font: 500 15px/1.2 system-ui, sans-serif; box-shadow: 0 8px 40px #0008; }
+.picker b { display: inline-block; min-width: 178px; text-align: center; font: 600 15px/1.2 system-ui, sans-serif; }
+.picker-now { display: flex; align-items: center; } .picker-now button { width: 40px; height: 40px; font-size: 26px; line-height: 1; border-radius: 8px; } .picker-now button:hover { background: #eee; }
+.picker-all { display: flex; gap: 5px; } .picker-all button { width: 28px; height: 28px; border-radius: 50%; font-size: 0; box-shadow: 0 0 0 1px #0003; } .picker-all [aria-pressed='true'] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #111; }
+.picker select { height: 36px; max-width: 190px; padding: 0 6px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #111; }
+@media (max-width: 1023px) { .picker { bottom: 66px; flex-wrap: wrap; justify-content: center; gap: 6px 12px; width: min(94vw, 420px); padding: 8px 10px; } .picker-all button { width: 24px; height: 24px; } .picker label { font-size: 14px; } }

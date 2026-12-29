@@ -160,7 +160,7 @@ const Blogs = () => {
             <Button 
               variant="default"
               asChild
-              className="bg-primary hover:bg-primary/90 shadow-[0_0_20px_rgba(0,206,209,0.3)]"
+              className="bg-primary hover:bg-primary/90 shadow-[0_0_20px_hsl(var(--primary)/0.3)]"
             >
               <a href="https://medium.com/@ibrahim313" target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="h-4 w-4 mr-2" />

@@ -7,7 +7,7 @@ const CommunityLeadership = () => {
     <section id="community-leadership" className="py-12 sm:py-16 md:py-20 px-3 sm:px-6 lg:px-8 bg-card/20">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-primary to-cyan-400 bg-clip-text text-transparent">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-primary to-second bg-clip-text text-transparent">
             Community Leadership
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -18,7 +18,7 @@ const CommunityLeadership = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mx-auto">
           {/* Card 1: WebMind Hackathon */}
           <Card className="group border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-second/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
             <CardHeader className="relative">
               <div className="flex items-start gap-4">
                 <div className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors">
@@ -54,7 +54,7 @@ const CommunityLeadership = () => {
 
           {/* Card 2: PEC Generative AI Cohort 3 */}
           <Card className="group border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-second/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
             <CardHeader className="relative">
               <div className="flex items-start gap-4">
                 <div className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors">
@@ -89,7 +89,7 @@ const CommunityLeadership = () => {
 
           {/* Card 3: HEC Generative AI Training */}
           <Card className="group border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-second/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
             <CardHeader className="relative">
               <div className="flex items-start gap-4">
                 <div className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors">
