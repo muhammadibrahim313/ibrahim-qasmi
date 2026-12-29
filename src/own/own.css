@@ -315,6 +315,7 @@ main { min-width: 0; padding: 0 clamp(18px, 4.4vw, 64px) 90px; max-width: 1300px
   .print img { height: auto; aspect-ratio: 4 / 3; } .shell { font-size: 14px; }
 }
 @media (max-width: 430px) { .path .art { width: 100%; } .own .path h5 { font-size: 18.5px; } .path, .books4 { gap: 30px 16px; } }
+@media (max-width: 370px) { .climb li a { grid-template-columns: 3.5em minmax(0, 1fr) auto; gap: 0 8px; font-size: 13px; } .climb strong { font-size: 21px; } .climb b { font-size: 14px; } .own .cover h4 { font-size: 17px; } .front { padding-left: 18px; padding-right: 9px; } .hero .mail { font-size: 15.5px; } .own .stub h4 { font-size: 20px; } .own .path h5, .own .nb h5 { font-size: 17px; } .path .foot { gap: 0 8px; } .plain p a { white-space: normal; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
