@@ -168,7 +168,7 @@ const HackathonTrail = () => {
         {lablab.length + elsewhere.length + CARDS_ABOVE} Hackathons You Can Check
       </h3>
       <p className="text-muted-foreground mb-6 max-w-3xl">
-        I have entered more than 50: 19 on LabLab.ai, 29 on Devpost, and others in person or on Kaggle. These are the ones with a certificate, a project or a photo to show: {CARDS_ABOVE} are in the cards above, the rest are here.
+        I have entered more than 50 hackathons and competitions: 19 on LabLab.ai, 29 on Devpost, and others in person or on Kaggle. These are the ones with a certificate, a project or a photo to show: {CARDS_ABOVE} are in the cards above, the rest are here.
       </p>
       {[
         { name: 'On LabLab.ai', link: LABLAB, linkText: 'My LabLab profile', list: lablab },
