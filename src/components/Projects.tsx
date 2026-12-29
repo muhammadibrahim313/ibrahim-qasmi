@@ -2,12 +2,12 @@ import { ArrowUpRight, Github } from 'lucide-react';
 import { useRef, useState } from 'react';
 import CardLink from './CardLink';
 import { FIELDS, MORE_PROJECTS } from '@/data/moreProjects';
-import legalBuddy from '@/assets/projects/legal-buddy.jpg';
+import legalBuddy from '@/assets/projects/legal-buddy-cover.webp';
 import dsbro from '@/assets/projects/dsbro-python.webp';
-import nanoBanana from '@/assets/projects/nano-banana.jpg';
-import eduNexus from '@/assets/projects/edunexus.jpg';
-import hydrology from '@/assets/projects/neural-hydrology.jpg';
-import dataVue from '@/assets/projects/datavue.jpg';
+import nanoBanana from '@/assets/projects/nano-banana-cover.webp';
+import eduNexus from '@/assets/projects/edunexus-cover.webp';
+import hydrology from '@/assets/projects/neural-hydrology-cover.webp';
+import dataVue from '@/assets/projects/datavue-cover.webp';
 import { Card } from '@/components/ui/card';
 
 const GITHUB = 'https://github.com/muhammadibrahim313';
