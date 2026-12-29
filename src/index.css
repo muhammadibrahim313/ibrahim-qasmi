@@ -1,9 +1,9 @@
 /* The look of the whole site. One idea: every dot is one thing I have done (src/data/everything.ts).
    The dots are drawn on one canvas (src/dots/engine.ts). Everything else is plain HTML and lives here. */
 @font-face {
-  font-family: Parkinsans;
-  src: url('./assets/parkinsans.woff2') format('woff2');
-  font-weight: 300 800;
+  font-family: 'Bricolage Grotesque';
+  src: url('./assets/bricolage.woff2') format('woff2');
+  font-weight: 200 800;
   font-display: swap;
 }
 
@@ -40,7 +40,7 @@ body {
   overflow-x: clip;
   background: var(--ground);
   color: var(--ink);
-  font: 400 18px/1.55 Parkinsans, system-ui, sans-serif;
+  font: 400 18px/1.55 'Bricolage Grotesque', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
@@ -73,7 +73,7 @@ h2 + .lead { margin-top: 22px; max-width: 30em; }
 
 /* the dot on the letter i: it covers the printed one exactly */
 .i { position: relative; }
-.i::after { content: ''; position: absolute; left: 0.1437em; top: 0.3338em; width: 0.236em; height: 0.236em; margin: -0.118em 0 0 -0.118em; border-radius: 50%; background: var(--c, var(--compete)); }
+.i::after { content: ''; position: absolute; left: 0.139em; top: 0.257em; width: 0.21em; height: 0.21em; margin: -0.105em 0 0 -0.105em; border-radius: 50%; background: var(--c, var(--compete)); }
 
 /* ---------- parts that come back in several sections */
 section { position: relative; padding: clamp(60px, 6.4vw, 104px) var(--side); }
@@ -161,7 +161,7 @@ section { position: relative; padding: clamp(60px, 6.4vw, 104px) var(--side); }
 .target svg, .people svg, .globe svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .target circle, .people circle, .globe circle { fill: none; stroke: var(--line); stroke-width: 1.6; }
 .target .far, .people .far { stroke-dasharray: 3 9; }
-.target text, .people text, .globe text { fill: var(--soft); font: 500 25px Parkinsans, sans-serif; paint-order: stroke; stroke: var(--ground); stroke-width: 9px; }
+.target text, .people text, .globe text { fill: var(--soft); font: 500 25px 'Bricolage Grotesque', sans-serif; paint-order: stroke; stroke: var(--ground); stroke-width: 9px; }
 .people text { stroke-width: 16px; }
 .target .bull { fill: var(--raise); stroke: none; }
 .target .mid, .people .mid { fill: var(--c); font-weight: 700; stroke: none; }
@@ -190,7 +190,7 @@ section { position: relative; padding: clamp(60px, 6.4vw, 104px) var(--side); }
 
 /* the pictures of the projects (ProjectPicture.tsx) */
 .flow { width: 100%; height: auto; border-radius: var(--round); background: var(--raise); }
-.flow text { font: 500 11.6px Parkinsans, sans-serif; fill: #0b2a30; }
+.flow text { font: 500 11.6px 'Bricolage Grotesque', sans-serif; fill: #0b2a30; }
 .flow .b { font-weight: 700; }
 .flow .big { font-size: 26px; font-weight: 700; }
 .flow .code { font: 500 13.2px ui-monospace, Menlo, Consolas, monospace; fill: var(--ink); }
@@ -398,6 +398,7 @@ section { position: relative; padding: clamp(60px, 6.4vw, 104px) var(--side); }
   .year b { grid-area: 1 / 1 / 2 / -1; align-self: center; margin: 0; }
   .flag, .flag:nth-of-type(2) { top: calc(var(--y) * 188px + var(--n) * 12px + 38px); bottom: auto; left: auto; right: 0; width: 212px; padding: 0; border: 0; translate: none; text-align: right; }
   .flag:nth-of-type(2) { top: calc(188px + 38px + 34px); }
+  .flag:nth-of-type(3) { width: 170px; }
   .flag a, .flag strong { font-size: 17.5px; }
   .flag span { font-size: 15px; }
   .jobs { gap: 26px; margin-top: 40px; }
