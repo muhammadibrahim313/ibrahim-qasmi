@@ -90,15 +90,14 @@ const Projects = () => {
       title: "Global Buyer Scout",
       domain: "E-commerce",
       platform: "Onsite",
-      achievement: "🥉 Runner Up",
-      event: "FAST University",
+      achievement: "🏅 Finalist",
+      event: "Daira 2025, FAST University",
       description: "Global e-commerce buyer discovery platform connecting businesses with international buyers using AI",
       techStack: ["Python", "E-commerce APIs", "React", "AI"],
       links: {
         github: "https://github.com/muhammadibrahim313/Global_Buyer_Scout"
       },
-      image: globalBuyerScoutImg,
-      isSilverWinner: true
+      image: globalBuyerScoutImg
     },
     {
       title: "Humans to Mars",
