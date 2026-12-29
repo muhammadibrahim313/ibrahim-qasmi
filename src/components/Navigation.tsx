@@ -19,6 +19,9 @@ const Navigation = () => {
     label: 'Projects'
   }];
   const secondaryNavItems = [{
+    id: 'kaggle-journey',
+    label: 'Kaggle Journey'
+  }, {
     id: 'kaggle-gallery',
     label: 'Kaggle Gallery'
   }, {
