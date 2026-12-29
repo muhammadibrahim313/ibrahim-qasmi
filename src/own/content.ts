@@ -160,7 +160,7 @@ export const BOOKS: [string, string, string, string, string][] = [
   ['Automating model deployments with GitHub Actions', 'actions', 'May 2026', '#20304f', M + 'automate-your-ml-deployments-with-github-actions-ci-cd-for-dockerized-apis-614e9ef28947'],
   ['The only Docker tutorial data scientists need', 'docker', 'April 2026', '#f3e3c3', M + 'the-only-docker-tutorial-data-scientists-actually-need-19e0a41a6c22'],
   ['Submit to Kaggle from a chat, with MCP', 'submit', 'April 2026', '#c2473b', M + 'how-to-submit-to-kaggle-competitions-using-mcp-vs-code-9003bbb5af63'],
-  ['Our silver medal in CSIRO Image2Biomass', 'biomass', 'January 2026', '#17404a', M + 'csiro-image2biomass-prediction-33rd-place-silver-medal-solution-b34f6c349e06'],
+  ['Silver at CSIRO: grass measured from photos', 'biomass', 'January 2026', '#17404a', M + 'csiro-image2biomass-prediction-33rd-place-silver-medal-solution-b34f6c349e06'],
   ['Your first model as a public API', 'api', 'January 2026', '#f7c65b', 'https://medium.com/python-in-plain-english/deploy-your-first-machine-learning-model-as-a-public-api-f992ac422f69'],
   ['NLP: where machines meet meaning', 'nlp', 'October 2024', '#3a2a52', M + 'nlp-where-machines-meet-meaning-1bc57b1d90d1'],
   ['Python packages, 100 times faster', 'uv', 'July 2024', '#bfe0ee', M + 'rev-up-your-python-installation-achieve-100x-faster-speeds-0cd3277352bd'],
