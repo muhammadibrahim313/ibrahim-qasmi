@@ -45,7 +45,7 @@ const Projects = () => (
       <a id="kaggle-site" href="https://kaggle.ibrahimqasmi.com/" target="_blank" rel="noopener noreferrer" className="group mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-5 rounded-xl bg-primary text-primary-foreground p-6 sm:p-8">
         <span>
           <strong className="block font-playfair text-2xl md:text-3xl">My Kaggle has its own site</strong>
-          <span className="block mt-2 max-w-2xl">Read 85 notebooks, open 17 datasets and see all 71 competitions, without a Kaggle account.</span>
+          <span className="block mt-2 max-w-2xl">Read 85 notebooks, open 17 datasets and see all 71 competitions.</span>
         </span>
         <span className="inline-flex items-center gap-1 font-semibold whitespace-nowrap group-hover:underline underline-offset-4">kaggle.ibrahimqasmi.com <ArrowUpRight className="h-5 w-5" /></span>
       </a>
