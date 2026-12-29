@@ -106,6 +106,28 @@ const MentorshipVolunteering = () => {
       icon: <Brain className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/Python-Deep-Dive-Course",
       linkText: "Course Materials"
+    },
+    {
+      title: "Start Your Data Science Journey",
+      role: "Trainer",
+      organization: "I Code Guru",
+      duration: "Four Sunday workshops, December 2024",
+      topics: ["Exploring data", "Charts", "A full analysis", "Preparing data for a model"],
+      impact: "Taught with Asim Khan, Tayyab Sajjad and Muhammad Bilal",
+      icon: <BookOpen className="h-6 w-6" />,
+      link: "https://github.com/muhammadibrahim313/Start-Your-Data-Science-Journey",
+      linkText: "Workshop Materials"
+    },
+    {
+      title: "Kickstart Your Machine Learning Journey",
+      role: "Trainer",
+      organization: "I Code Guru",
+      duration: "90 minutes, 30 November 2024",
+      topics: ["Classification", "Regression", "Live coding"],
+      impact: "Asim Khan taught the ideas, I led the hands-on part",
+      icon: <Brain className="h-6 w-6" />,
+      link: "https://github.com/muhammadibrahim313/Workshop-resources-November",
+      linkText: "Slides and Notebooks"
     }
   ];
 
