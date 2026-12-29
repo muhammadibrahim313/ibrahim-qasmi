@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import CardLink from './CardLink';
 import { FIELDS, MORE_PROJECTS } from '@/data/moreProjects';
 import legalBuddy from '@/assets/projects/legal-buddy.jpg';
-import dsbro from '@/assets/projects/dsbro.jpg';
+import dsbro from '@/assets/projects/dsbro-python.webp';
 import nanoBanana from '@/assets/projects/nano-banana.jpg';
 import eduNexus from '@/assets/projects/edunexus.jpg';
 import hydrology from '@/assets/projects/neural-hydrology.jpg';
