@@ -61,7 +61,7 @@ npm run lint      # ESLint
 
 Each section is a component in `src/components/` (for example `Achievements.tsx`, `Projects.tsx`, `Blogs.tsx`), and `src/pages/Index.tsx` decides which sections show and in what order. Images live in `src/assets/`.
 
-The site started on Lovable, and changes pushed to `main` sync back to the Lovable project.
+Every push to `main` goes live on [ibrahimqasmi.com](https://ibrahimqasmi.com) within a minute.
 
 ## Contact
 
