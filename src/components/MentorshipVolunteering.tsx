@@ -61,6 +61,28 @@ const MentorshipVolunteering = () => {
       icon: <Brain className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/genai-cohort-labs",
       linkText: "Workshop Materials"
+    },
+    {
+      title: "IELTS for Fully Funded Scholarships",
+      role: "Trainer",
+      organization: "an online evening course",
+      duration: "5 weeks, from April 2026",
+      topics: ["Listening", "Reading", "Writing"],
+      impact: "For students applying abroad",
+      icon: <BookOpen className="h-6 w-6" />,
+      link: "https://docs.google.com/spreadsheets/d/1yBLoG2HLaSK4049EbX3NKPrGURE1-tEoZ5X8R9HyLcg/edit?gid=1295405553#gid=1295405553",
+      linkText: "Course Plan and Lectures"
+    },
+    {
+      title: "Research from Zero, in Urdu",
+      role: "Founder & Trainer",
+      organization: "BTAJI Crew",
+      duration: "7 recorded sessions, 2026",
+      topics: ["Reading papers", "Finding a gap", "First experiment", "Publishing"],
+      impact: "Free and open to everyone",
+      icon: <Users className="h-6 w-6" />,
+      link: "https://github.com/muhammadibrahim313/btaji-crew-research-lab",
+      linkText: "Slides and Recordings"
     }
   ];
 
