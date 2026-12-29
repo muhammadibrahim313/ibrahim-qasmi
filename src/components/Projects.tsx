@@ -80,7 +80,7 @@ const Projects = () => {
       domain: "Healthcare & Wellness",
       platform: "Onsite",
       achievement: "🥇 1st Place",
-      event: "Jet Park Henders Hackathon",
+      event: "Pak Angels Generative AI Hackathon",
       description: "AI-powered health dashboard built with Streamlit. Track vital health metrics, schedule appointments, and get personalized advice",
       techStack: ["Python", "Streamlit", "AI/ML", "Healthcare APIs"],
       links: {

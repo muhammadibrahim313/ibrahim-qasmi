@@ -74,8 +74,8 @@ const Achievements = () => {
     },
     {
       title: "ULEFUSA Generative AI Training Hackathon",
-      result: "🏆 1st Place",
-      description: "🏆 1st Place - Developed Dr. Well AI healthcare platform among 100+ participants (Pak Angels, iCodeGuru, Aspire Pakistan)",
+      result: "🏆 1st at ULEFUSA, 2nd overall",
+      description: "Dr. Well, a health dashboard with AI advice, came 1st in the ULEFUSA group and 2nd in the joint ranking with Aptech. Run by Pak Angels, iCodeGuru and ASPIRE Pakistan.",
       image: nationalHackImage,
       icon: <Trophy className="h-5 w-5" />
     },
