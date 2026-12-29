@@ -237,3 +237,11 @@ button {
     transform: translateY(-10px);
   }
 }
+
+/* On laptops the social buttons float over the right edge, so the content leaves room for them. */
+@media (min-width: 1024px) and (max-width: 1459px) {
+  #main-content section:not(#home section) > .container-custom,
+  #main-content section:not(#home section) > .max-w-7xl {
+    padding-right: 3.75rem;
+  }
+}

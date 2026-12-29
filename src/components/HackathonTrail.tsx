@@ -108,7 +108,7 @@ const HackathonTrail = () => {
   }, []);
 
   return (
-    <div id="hackathons" className="mb-16 scroll-mt-24 lg:pr-14 2xl:pr-0">
+    <div id="hackathons" className="mb-16 scroll-mt-24">
       <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
         <MapPin className="h-6 w-6 text-primary flex-shrink-0" />
         In the Room
