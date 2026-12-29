@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import HackathonTrail from '@/components/HackathonTrail';
+import KaggleJourney from '@/components/KaggleJourney';
 import { Trophy, Award, Medal, Star, Target, Code, Users, Globe, ExternalLink } from 'lucide-react';
 
 // Import achievement images
@@ -313,6 +314,7 @@ const Achievements = () => {
           ))}
         </div>
 
+        <KaggleJourney />
 
         {/* Hackathon Victories */}
         <div className="mb-16">
