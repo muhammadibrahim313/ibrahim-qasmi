@@ -1,28 +1,34 @@
 import CardLink from '@/components/CardLink';
 
-type Box = { name: string; role: string; text: string; links: [string, string][] };
-const POST = 'https://www.linkedin.com/posts/', CHECK = 'https://quiz.ideagist.com/ideagist-certificate/?cert_hash=';
+type Box = { name: string; role: string; text: string; links?: [string, string][] };
+const CHECK = 'https://quiz.ideagist.com/ideagist-certificate/?cert_hash=';
 
-// One box for each time I judged or led. The first link also opens with a click on the box
-const LED: Box[] = [
-  { name: 'WebMind Innovation Hackathon', role: 'Lead organiser, host and judge, 2025', text: 'My own hackathon about AI ideas for the web, with 256 participants.', links: [['Hackathon', 'https://webmind-innovation-hackathon.devpost.com/'], ['Winners and judges', POST + 'ibrahimqasmi313_webmindhackathon-innovation-ai-ugcPost-7386143640701632512--K0F/']] },
-  { name: 'PEC Generative AI, Cohort 1', role: 'Judge', text: 'I judged 100+ projects in the national AI training of the Pakistan Engineering Council.', links: [['Read my post', POST + 'ibrahimqasmi313_generativeai-pec-aieducation-share-7400049963289788419-l-JQ/']] },
-  { name: 'PEC Generative AI, Cohort 3', role: 'Trainer and mentor, August and September 2025', text: 'Six weeks with 2,000+ engineers, and a 48-hour hackathon of 65 teams.', links: [['Certificate', '/certificates/pec.jpg'], ['Check it', CHECK + 'd481db6de913a5f9'], ['The mentors', POST + 'muhammmad-talha_growth-collaboration-vision-activity-7375776637398896641-qODW/']] },
-  { name: 'HEC Generative AI, Cohort 1', role: 'Instructor, mentor and judge, October and November 2025', text: 'National AI training of the Higher Education Commission. 330+ projects came in.', links: [['Certificate', '/certificates/hec-cohort-1.jpg'], ['Check it', CHECK + 'b3383151ca4c64a0'], ['My post', POST + 'ibrahimqasmi313_trainer-mentor-judge-this-one-feels-special-share-7417580867004383232-Acv6/']] },
-  { name: 'HEC Generative AI, Cohort 2', role: 'Judge', text: 'The second round of the same training. 170+ projects came in.', links: [['Read my post', POST + 'ibrahimqasmi313_generative-ai-instructor-mentor-4x-judge-share-7471519137865854976-I2HU/']] },
-  { name: 'HEC Generative AI, Cohort 3', role: 'Instructor, mentor and judge, March to May 2026', text: 'The largest round, with 400+ projects from engineers, teachers and researchers.', links: [['Certificate', '/certificates/hec.jpg'], ['Check it', CHECK + '215c0ff5a37accd3'], ['My post', POST + 'ibrahimqasmi313_generative-ai-instructor-mentor-4x-judge-share-7471519137865854976-I2HU/']] },
-];
-const JUDGED: Box[] = [
-  { name: 'NASA Space Apps Challenge', role: 'Local judge, 2026', text: 'The yearly hackathon of NASA, with teams in cities all over the world.', links: [['Certificate', '/certificates/nasa-judge.jpg'], ['Event', 'https://www.spaceappschallenge.org/']] },
-  { name: 'StormCost', role: 'Co-host and judge, 2026', text: 'A Kaggle competition that I hosted with others. 35 teams took part.', links: [['Competition', 'https://www.kaggle.com/competitions/storm-cost/overview']] },
-  { name: 'Teens in AI Global Challenge', role: 'Judge, 2026 to 2027', text: 'A challenge for young people who build with AI. Projects are due in February 2027.', links: [['Judges', 'https://teens-in-ai.devpost.com/']] },
+// The first link also opens with a click on the box. No link means there is no public page or certificate
+const GROUPS: { title: string; list: Box[] }[] = [
+  { title: 'Host', list: [
+    { name: 'WebMind Innovation Hackathon', role: 'Lead organiser, host and judge, 2025', text: 'My own hackathon about AI ideas for the web, with 256 participants.', links: [['Devpost', 'https://webmind-innovation-hackathon.devpost.com/'], ['Winners and judges', 'https://www.linkedin.com/posts/ibrahimqasmi313_webmindhackathon-innovation-ai-ugcPost-7386143640701632512--K0F/']] },
+    { name: 'OBSCURA', role: 'Host, 2026', text: 'A satellite AI competition, run on Kaggle and Devpost.', links: [['Kaggle', 'https://www.kaggle.com/competitions/obscura']] },
+    { name: 'StormCost', role: 'Co-host and judge, 2026', text: 'A language competition on Kaggle, with 35 teams.', links: [['Kaggle', 'https://www.kaggle.com/competitions/storm-cost/overview']] },
+  ] },
+  { title: 'Judge', list: [
+    { name: 'Teens in AI Global Challenge', role: 'Judge, 2026 to 2027', text: 'A challenge for young people who build with AI. Projects are due in February 2027.', links: [['Devpost', 'https://teens-in-ai.devpost.com/']] },
+    { name: 'NASA Space Apps Challenge', role: 'Local judge, 2026', text: 'The yearly hackathon of NASA, with teams in cities all over the world.', links: [['Certificate', '/certificates/nasa-judge.jpg'], ['Event', 'https://www.spaceappschallenge.org/']] },
+    { name: 'HEC Generative AI, Cohort 3', role: 'Judge, instructor and mentor, March to May 2026', text: 'The largest round, with 400+ projects from engineers, teachers and researchers.', links: [['Certificate', '/certificates/hec.jpg'], ['Check it', CHECK + '215c0ff5a37accd3']] },
+    { name: 'HEC Generative AI, Cohort 2', role: 'Judge', text: 'The second round of the same training. 170+ projects came in.' },
+    { name: 'HEC Generative AI, Cohort 1', role: 'Judge, instructor and mentor, October and November 2025', text: 'National AI training of the Higher Education Commission. 330+ projects came in.', links: [['Certificate', '/certificates/hec-cohort-1.jpg'], ['Check it', CHECK + 'b3383151ca4c64a0']] },
+    { name: 'PEC Generative AI, Cohort 1', role: 'Judge', text: 'I judged 100+ projects in the national AI training of the Pakistan Engineering Council.' },
+  ] },
+  { title: 'Founder and Trainer', list: [
+    { name: 'BTAJI Crew', role: 'Founder', text: 'My community. We learn together: Kaggle, research and shared projects. Seven research sessions in Urdu are free to watch.', links: [['Website', 'https://btaji-crew.ibrahimqasmi.com/'], ['Research sessions', 'https://github.com/muhammadibrahim313/btaji-crew-research-lab']] },
+    { name: 'PEC Generative AI, Cohort 3', role: 'Trainer and mentor, August and September 2025', text: 'Six weeks with 2,000+ engineers, and a 48-hour hackathon of 65 teams.', links: [['Certificate', '/certificates/pec.jpg'], ['Check it', CHECK + 'd481db6de913a5f9']] },
+  ] },
 ];
 
 const Boxes = ({ list }: { list: Box[] }) => (
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    {list.map(({ name, role, text, links }) => (
+  <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${list.length === 2 ? '' : 'lg:grid-cols-3'}`}>
+    {list.map(({ name, role, text, links = [] }) => (
       <article key={name} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card transition-colors duration-300">
-        <h4 className="text-lg text-foreground"><CardLink href={links[0][1]} label={`${name}, ${links[0][0]}`}>{name}</CardLink></h4>
+        <h4 className="text-lg text-foreground">{links[0] ? <CardLink href={links[0][1]} label={`${name}, ${links[0][0]}`}>{name}</CardLink> : name}</h4>
         <p className="text-sm text-primary mt-1">{role}</p>
         <p className="text-sm text-muted-foreground mt-2">{text}</p>
         <div className="mt-auto pt-2 flex flex-wrap gap-x-5">
@@ -46,9 +52,12 @@ const CommunityLeadership = () => {
           </p>
         </div>
 
-        <Boxes list={LED} />
-        <h3 className="text-2xl font-bold mt-12 mb-6">Also a Judge at</h3>
-        <Boxes list={JUDGED} />
+        {GROUPS.map(({ title, list }) => (
+          <div key={title} className="mb-10">
+            <h3 className="text-2xl font-bold mb-4">{title}</h3>
+            <Boxes list={list} />
+          </div>
+        ))}
       </div>
     </section>
   );
