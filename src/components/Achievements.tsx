@@ -325,7 +325,7 @@ const Achievements = () => {
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {hackathonWins.map((win, index) => (
-              <Card key={index} className="group border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+              <Card key={index} className="group relative border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
                 {win.image && (
                   <div className="aspect-video relative overflow-hidden rounded-t-lg">
                     <img
@@ -341,7 +341,7 @@ const Achievements = () => {
                   <div className="flex items-start gap-3">
                     <div className="text-primary mt-1">{win.icon}</div>
                     <div>
-                      <CardTitle className="text-lg leading-tight">{win.title}</CardTitle>
+                      <CardTitle className="text-lg leading-tight"><CardLink href={win.href ?? win.image} label={`${win.title}, open the picture`}>{win.title}</CardLink></CardTitle>
                       <Badge variant="secondary" className="mt-2 text-xs">
                         {win.result}
                       </Badge>
@@ -351,10 +351,10 @@ const Achievements = () => {
                 <CardContent>
                   <p className="text-sm text-muted-foreground">{win.description}</p>
                   {win.href && (
-                    <a href={win.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-primary hover:underline">
+                    <p className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-primary group-hover:underline">
                       See the announcement
                       <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
+                    </p>
                   )}
                 </CardContent>
               </Card>
@@ -372,7 +372,7 @@ const Achievements = () => {
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {competitiveProgramming.map((contest, index) => (
-              <Card key={index} className="group border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+              <Card key={index} className="group relative border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
                 {contest.image && (
                   <div className="aspect-video relative overflow-hidden rounded-t-lg">
                     <img
