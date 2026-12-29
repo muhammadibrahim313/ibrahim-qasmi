@@ -11,30 +11,28 @@ The source code of my personal website.
 
 </div>
 
-## About
+## The idea
 
-This is where I keep everything in one place: my Kaggle work as Pakistan's youngest 3x Kaggle Grandmaster, the hackathons I've won, my research, the people I mentor, and what I write about along the way.
+Every dot on this site is one thing I've done: a contest, a notebook, a project, a class, an article, a paper. All of them stand in rings around me on the first screen, the oldest closest to me. When you scroll, the same dots fly into the next picture:
 
-My research and academic pages live on their own subdomains, linked above.
+| Section | What the dots show |
+|---|---|
+| What the dots are | six kinds, six colours |
+| How close to first | a target: the closer to the middle, the better the place |
+| Things I've built | each dot lands next to its project |
+| I teach what I learn | circles of people, as big as the number of people |
+| Home is Sahiwal | a world map with my city in the middle |
+| Three years, month by month | a column for every month |
+| Say salaam | all of them write سلام |
 
-## What's on the site
-
-- **Home and About:** who I am and what I'm working on now
-- **Achievements:** Kaggle competition results, hackathon wins and competitive programming
-- **Skills and Projects:** what I work with and things I've built, with links to code and demos
-- **Experience and Education:** where I've worked and my degree at BZU
-- **Mentorship and community:** Topmate, teaching, BTAJI Crew and the events I've hosted or judged
-- **Publications:** preprints and papers under review
-- **Blogs:** competition write-ups and notes, including my CSIRO solution
-- **Recommendations and testimonials:** what people I've worked with say
-- **Contact:** how to reach me
+Point at a dot and it tells you what it is. A click opens the proof. [ibrahimqasmi.com/everything](https://ibrahimqasmi.com/everything) has all of them as a list, with search and filters.
 
 ## Built with
 
-- Vite, React and TypeScript
-- Tailwind CSS and shadcn/ui
-- React Router for pages
-- `public/llms.txt` and `public/robots.txt` so search engines and AI assistants read the site correctly
+- Vite, React and TypeScript. The dots are plain canvas, without a library
+- `scripts/prerender.mjs` puts the text into the HTML, so the pages can be read before any script runs
+- Parkinsans, a typeface by Red Stone, served from the site itself
+- `public/llms.txt` and `public/robots.txt`, so search engines and AI assistants read the site correctly
 
 ## Run it locally
 
@@ -59,7 +57,16 @@ npm run lint      # ESLint
 
 ## Editing
 
-Each section is a component in `src/components/` (for example `Achievements.tsx`, `Projects.tsx`, `Blogs.tsx`), and `src/pages/Index.tsx` decides which sections show and in what order. Images live in `src/assets/`.
+**A new thing:** add one line to [`src/data/everything.ts`](src/data/everything.ts) and a new dot appears, in every picture and in the list. The top of that file explains the letters.
+
+| What | Where |
+|---|---|
+| Texts of a section | `src/site/`, one file for each section |
+| Links, profiles, quotes | `src/site/texts.ts` |
+| Colours, sizes, spacing | `src/index.css` |
+| Where the dots stand | `src/dots/layouts.ts` |
+| How they move | `src/dots/engine.ts` |
+| News | the research site has the list, this site shows the newest three |
 
 Every push to `main` goes live on [ibrahimqasmi.com](https://ibrahimqasmi.com) within a minute.
 
