@@ -2,6 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import HackathonTrail from '@/components/HackathonTrail';
 import KaggleJourney from '@/components/KaggleJourney';
+import CardLink from '@/components/CardLink';
 import { Trophy, Award, Medal, Star, Target, Code, Users, Globe, ExternalLink } from 'lucide-react';
 
 // Import achievement images
@@ -415,14 +416,14 @@ const Achievements = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {kaggleCompetitions.map((competition) => (
-              <article key={competition.title} className="flex gap-4 rounded-lg border border-border bg-card/50 p-3">
-                <img src={competition.image} alt="" className="w-24 h-24 flex-shrink-0 rounded-md object-cover" loading="lazy" />
+              <article key={competition.title} className="group relative flex gap-4 rounded-lg border border-border bg-card/50 p-3 hover:border-primary hover:bg-card transition-colors">
+                <span className="w-24 h-24 flex-shrink-0 rounded-md overflow-hidden"><img src={competition.image} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" /></span>
                 <div className="min-w-0">
-                  <h4 className="font-semibold leading-tight">{competition.title}</h4>
+                  <h4 className="font-semibold leading-tight group-hover:text-primary transition-colors"><CardLink href={competition.resources[0].href} label={`${competition.title}, ${competition.resources[0].label}`}>{competition.title}</CardLink></h4>
                   <p className="mt-1 text-sm text-foreground">{competition.result} <span className="text-muted-foreground">{competition.rank ? `${competition.rank} of ${competition.teams}` : competition.teams}</span></p>
                   <p className="mt-1 flex flex-wrap gap-x-4">
                     {competition.resources.map((resource) => (
-                      <a key={resource.href} href={resource.href} target="_blank" rel="noopener noreferrer" aria-label={`${resource.label} for ${competition.title}`} className="text-sm font-medium text-primary py-1 hover:underline underline-offset-4">{resource.label}</a>
+                      <a key={resource.href} href={resource.href} target="_blank" rel="noopener noreferrer" aria-label={`${resource.label} for ${competition.title}`} className="relative z-10 text-sm font-medium text-primary py-1 hover:underline underline-offset-4">{resource.label}</a>
                     ))}
                   </p>
                 </div>
