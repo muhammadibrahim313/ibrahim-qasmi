@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import CardLink from '@/components/CardLink';
+import { ArrowLeft } from 'lucide-react';
 import ImageViewer from '@/components/ImageViewer';
 import ModeSwitch from '@/components/ModeSwitch';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -28,7 +27,7 @@ const NewsPage = () => {
       <ModeSwitch />
       <ImageViewer />
       <ScrollToTop />
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-24">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-7 pb-24">
         <a href="/" className="inline-flex items-center gap-3 min-h-[48px] font-semibold text-foreground hover:text-primary transition-colors"><ArrowLeft className="h-5 w-5" /><img src={portrait} alt="" className="h-10 w-10 rounded-full object-cover object-top" />Ibrahim Qasmi</a>
 
         <header className="mt-14 sm:mt-20 flex flex-wrap items-end justify-between gap-6">
@@ -42,36 +41,26 @@ const NewsPage = () => {
         </header>
 
         {order(years).map(y => {
-          const big = order(y.list.filter(n => n.pic)), small = order(y.list.filter(n => !n.pic));
+          const list = order(y.list);
           return (
-            <section key={y.year} aria-labelledby={`y${y.year}`} className="mt-16 sm:mt-24">
-              <h2 id={`y${y.year}`} className="flex flex-wrap items-baseline gap-x-5 text-foreground"><span className="text-5xl sm:text-6xl text-primary">{y.year}</span><span className="text-2xl sm:text-3xl">{y.title}</span></h2>
-              {y.story && <p className="max-w-3xl mt-4 text-lg leading-relaxed text-muted-foreground">{y.story}</p>}
-              {big.length > 0 && (
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-7">
-                  {big.map(n => (
-                    <article key={n.t} className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
-                      <div className="aspect-[16/10] overflow-hidden bg-muted"><img src={n.pic} alt={n.alt} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
-                      <div className="p-5">
-                        <p className="text-sm font-semibold text-primary">{n.d}</p>
-                        <h3 className="text-xl text-foreground mt-1"><CardLink href={n.u}>{n.t}</CardLink></h3>
-                        <p className="text-sm text-muted-foreground mt-2">{n.text}</p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
-              <ul className="mt-6 border-b border-border">
-                {small.map((n, i) => (
-                  <li key={n.t} className="border-t border-border">
-                    <a href={n.u} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_auto] items-center gap-x-4 py-3.5 px-2 hover:bg-primary/5 transition-colors duration-300">
-                      <span className="text-sm text-muted-foreground max-sm:col-span-2 max-sm:empty:hidden">{n.d === small[i - 1]?.d ? '' : n.d}</span>
-                      <span className="text-foreground group-hover:text-primary transition-colors duration-300">{n.t}</span>
-                      <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors duration-300" aria-hidden="true" />
+            <section key={y.year} aria-labelledby={`y${y.year}`} className="mt-16 sm:mt-20">
+              <h2 id={`y${y.year}`} className="flex flex-wrap items-baseline gap-x-5 text-foreground"><span className="text-5xl sm:text-6xl">{y.year}</span><span className="text-2xl sm:text-3xl">{y.title}</span></h2>
+              {y.story && <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{y.story}</p>}
+              {/* One line from month to month. The big moments have a full dot and larger letters */}
+              <ol className="relative mt-8 ml-[7px] border-l border-border">
+                {list.map((n, i) => (
+                  <li key={n.t}>
+                    <a href={n.u} target="_blank" rel="noopener noreferrer" className={`group relative grid sm:grid-cols-[7rem_1fr] gap-x-4 pl-7 rounded-r-lg hover:bg-primary/5 transition-colors duration-500 ${n.text ? 'py-5' : 'py-2.5'}`}>
+                      <span aria-hidden="true" className={`absolute rounded-full border-2 border-primary transition-transform duration-500 ease-out group-hover:scale-125 ${n.text ? '-left-[8px] top-[1.7rem] h-[15px] w-[15px] bg-primary' : '-left-[5.5px] top-[1.05rem] h-2.5 w-2.5 bg-background'}`} />
+                      <span className={`text-sm text-muted-foreground max-sm:empty:hidden ${n.text ? 'sm:pt-1.5' : 'sm:pt-0.5'}`}>{n.d === list[i - 1]?.d ? '' : n.d}</span>
+                      <span className="min-w-0">
+                        {n.text ? <h3 className="text-2xl leading-snug text-foreground group-hover:text-primary transition-colors duration-500">{n.t}</h3> : <span className="text-foreground group-hover:text-primary transition-colors duration-500">{n.t}</span>}
+                        {n.text && <span className="block mt-1 text-muted-foreground">{n.text}</span>}
+                      </span>
                     </a>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </section>
           );
         })}
