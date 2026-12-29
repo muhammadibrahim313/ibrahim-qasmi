@@ -45,6 +45,9 @@ const CommunityLeadership = () => {
                     <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
+                <div className="text-sm font-medium text-primary">
+                  <a href="https://www.linkedin.com/posts/ibrahimqasmi313_webmindhackathon-innovation-ai-ugcPost-7386143640701632512--K0F/" target="_blank" rel="noopener noreferrer" className="hover:underline">The winners and the judges</a>
+                </div>
               </div>
             </CardContent>
           </Card>
