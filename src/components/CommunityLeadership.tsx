@@ -58,7 +58,7 @@ const CommunityLeadership = () => {
                   <Target className="h-6 w-6" />
                 </div>
                 <div className="flex-1">
-                  <CardTitle className="text-xl mb-2">PEC Generative AI Cohort 3</CardTitle>
+                  <CardTitle className="text-xl mb-2">PEC Generative AI Training</CardTitle>
                   <CardDescription className="text-primary font-medium text-base">
                     Trainer, Mentor & Judge
                   </CardDescription>
@@ -68,7 +68,7 @@ const CommunityLeadership = () => {
             <CardContent className="relative">
               <div className="space-y-4">
                 <p className="text-muted-foreground">
-                  Trained 2,000+ engineering professionals in Generative AI. Judged 48-hour hackathon with 65 teams. 6-week program sponsored by Pakistan Engineering Council.
+                  Judged 100+ projects in Cohort 1. Trained and mentored in Cohort 3, a six-week course of the Pakistan Engineering Council with 2,000+ engineering professionals and a 48-hour hackathon of 65 teams.
                 </p>
 
                 <Button asChild variant="outline" size="sm" className="w-full border-primary/20 hover:bg-primary/10">
