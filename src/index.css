@@ -349,19 +349,25 @@ section { position: relative; padding: clamp(60px, 6.4vw, 104px) var(--side); }
   .jobs span { min-height: 0; }
 }
 
+/* upright tablets and phones: first the words, then me in the middle */
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+  .hero { --me: min(84vw, 540px); display: block; height: auto; min-height: 0; padding-bottom: calc(var(--me) * 1.27); }
+  .hero h1 { font-size: clamp(47px, 10.4vw, 96px); }
+  .say { width: auto; padding: clamp(78px, 13vw, 120px) 0 0; }
+  .say .lead { margin-top: clamp(14px, 2.6vw, 24px); font-size: clamp(18px, 2.7vw, 23px); line-height: 1.45; }
+  .say .cta { margin-top: clamp(18px, 2.8vw, 28px); }
+  .key { margin-top: clamp(16px, 2.4vw, 24px); font-size: clamp(16px, 2.1vw, 18px); line-height: 1.45; }
+  .me { left: calc(50% - var(--me) / 2 + 8px); }
+}
+
 /* ---------- phones */
 @media (max-width: 760px) {
   body { font-size: 17.5px; }
   .bar { height: 62px; margin-bottom: -62px; }
 
-  .hero { --me: min(84vw, 380px); display: block; height: auto; min-height: 0; padding-bottom: calc(var(--me) * 0.93 + 112px); }
   .hero .btn { min-height: 50px; padding: 0 17px 0 34px; font-size: 16.5px; }
   .hero .btn::before { left: 16px; }
-  .say { width: auto; padding: 78px 0 0; }
-  .say .lead { margin-top: 14px; font-size: 18px; line-height: 1.45; }
-  .say .cta { margin-top: 18px; gap: 8px; }
-  .key { margin-top: 16px; font-size: 16px; line-height: 1.45; }
-  .me { left: calc(50% - var(--me) / 2 + 8px); }
+  .say .cta { gap: 8px; }
 
   .news { padding-top: 34px; }
   .news ul, .three, .jobs { grid-template-columns: minmax(0, 1fr); }

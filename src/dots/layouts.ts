@@ -30,10 +30,11 @@ function settle(c: { x: number; y: number; r: number }[], gap: number, hold: (i:
 
 /** The hero: rings around my outline, the oldest thing closest to me. The rings leave out the text (data-keep). */
 const rings: Layout = (el, w, h) => {
-  const root = el.getBoundingClientRect(), me = box(root, el.querySelector('.me')!), phone = w < 760, r = Math.max(3.5, Math.min(8.4, me.w * 0.0108)), edge = r * 1.9;
+  const root = el.getBoundingClientRect(), me = box(root, el.querySelector('.me')!), words = box(root, el.querySelector('.say')!), under = me.y + me.h * 0.05 > words.y + words.h, r = Math.max(3.5, Math.min(8.4, me.w * 0.0108)), edge = r * 1.9;
   // every line of text keeps its own free space, so the rings can come close to the short ones
-  const keep = [...el.querySelectorAll('[data-keep]')].flatMap(k => { const g = document.createRange(); g.selectNodeContents(k); return k.matches('.cta') ? [k.getBoundingClientRect()] : [...g.getClientRects()]; }).map(b => ({ x: b.left - root.left, y: b.top - root.top, w: b.width, h: b.height })), px = phone ? 12 : 34, py = phone ? 8 : 12;
-  const free = (x: number, y: number) => x > edge && x < w - edge && y > (phone ? 62 : 80) && !keep.some(k => x > k.x - px && x < k.x + k.w + px && y > k.y - py && y < k.y + k.h + py);
+  const keep = [...el.querySelectorAll('[data-keep]')].flatMap(k => { const g = document.createRange(); g.selectNodeContents(k); return k.matches('.cta') ? [k.getBoundingClientRect()] : [...g.getClientRects()]; }).map(b => ({ x: b.left - root.left, y: b.top - root.top, w: b.width, h: b.height })), px = under ? 12 : 34, py = under ? 8 : 12;
+  const bar = document.querySelector<HTMLElement>('.bar')?.offsetHeight || 0, roof = under ? keep[keep.length - 1].y : bar + 8; // where I stand below the words, the rings do too
+  const free = (x: number, y: number) => x > edge && x < w - edge && y > roof && !keep.some(k => x > k.x - px && x < k.x + k.w + px && y > k.y - py && y < k.y + k.h + py);
   let runs: { p: [number, number][]; len: number }[] = [];
   for (const ring of RINGS) {
     let run: [number, number][] = [], len = 0; const end = () => { if (len > r * 9) runs.push({ p: run, len }); run = []; len = 0; };
