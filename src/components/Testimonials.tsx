@@ -61,7 +61,7 @@ const Testimonials = () => {
     <section id="testimonials" className="section-padding bg-card/30">
       <div className="container-custom">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16 fade-in">
+          <div className="text-center mb-8 fade-in">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               What <span className="text-primary">Mentees Say</span>
             </h2>
@@ -72,11 +72,11 @@ const Testimonials = () => {
 
           {/* Testimonial Slider */}
           <div className="relative">
-            <Card className="p-5 sm:p-8 md:p-12 card-hover neon-border bg-gradient-to-br from-card/80 to-card/60 backdrop-blur-sm hover:shadow-xl transition-all duration-300">
-              <div className="space-y-6">
+            <Card className="p-5 sm:p-7 md:px-12 card-hover neon-border bg-gradient-to-br from-card/80 to-card/60 backdrop-blur-sm hover:shadow-xl transition-all duration-300">
+              <div className="space-y-4">
                 {/* Large Quote Icon */}
                 <div className="flex justify-center">
-                  <Quote className="h-12 w-12 text-primary/30" />
+                  <Quote className="h-8 w-8 text-primary/40" />
                 </div>
 
                 {/* Star Rating */}
@@ -86,7 +86,7 @@ const Testimonials = () => {
 
                 {/* Quote Text */}
                 <blockquote className="text-center">
-                  <p className="text-base sm:text-lg md:text-2xl text-foreground italic leading-relaxed">
+                  <p className="text-base sm:text-lg md:text-xl text-foreground italic leading-relaxed">
                     "{testimonials[currentIndex].quote}"
                   </p>
                 </blockquote>
@@ -123,7 +123,7 @@ const Testimonials = () => {
           </div>
 
           {/* Navigation Dots */}
-          <div className="flex justify-center gap-2 mt-8">
+          <div className="flex justify-center gap-2 mt-5">
             {testimonials.map((_, index) => (
               <button
                 key={index}
@@ -139,13 +139,16 @@ const Testimonials = () => {
           </div>
 
           {/* CTA Button */}
-          <div className="text-center mt-12">
+          <div className="text-center mt-7">
             <Button asChild size="lg" className="h-12 bg-primary hover:bg-primary/90 text-primary-foreground neon-glow hover:scale-105 transition-all duration-300">
               <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer">
                 <CalendarIcon className="mr-2 h-5 w-5" />
                 Book Your Session
               </a>
             </Button>
+            <p className="mt-5 text-muted-foreground">
+              My teammates wrote about me too: <a href="https://www.linkedin.com/in/ibrahimqasmi313/details/recommendations/" target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:underline underline-offset-4">recommendations on LinkedIn</a>
+            </p>
           </div>
         </div>
       </div>
