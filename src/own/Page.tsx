@@ -27,9 +27,9 @@ const TABS: [string, string, IconName, number][] = [
   ['story', 'My story', 'story', 5], ['kaggle', 'Kaggle', 'kaggle', 1], ['hackathons', 'Hackathons', 'hackathons', 1], ['projects', 'Projects', 'projects', 2], ['work', 'Work', 'work', 2],
   ['teaching', 'Teaching', 'teaching', 3], ['mentoring', 'Mentoring', 'mentoring', 3], ['crew', 'BTAJI Crew', 'crew', 3], ['research', 'Papers', 'research', 4], ['articles', 'Articles', 'articles', 4], ['studies', 'Studies', 'studies', 5], ['words', 'Words', 'words', 5], ['contact', 'Contact', 'contact', 5],
 ];
-const Section = ({ id, title, line, side, children }: { id: string; title: string; line?: ReactNode; side?: ReactNode; children: ReactNode }) => (
+const Section = ({ id, title, line, side, first, children }: { id: string; title: string; line?: ReactNode; side?: ReactNode; first?: boolean; children: ReactNode }) => (
   <section id={id} className={`sec ${id}`} aria-labelledby={id + '-t'}>
-    <header><Icon name={TABS.find(t => t[0] === id)![2]} size={38} /><div><h3 id={id + '-t'}>{title}</h3>{line && <p>{line}</p>}</div>{side}</header>
+    <header><Icon name={TABS.find(t => t[0] === id)![2]} size={38} /><div>{first ? <h2 id={id + '-t'}>{title}</h2> : <h3 id={id + '-t'}>{title}</h3>}{line && <p>{line}</p>}</div>{side}</header>
     {children}
   </section>
 );
@@ -67,7 +67,7 @@ const News = () => {
 const Story = () => {
   const [long, setLong] = useState(false);
   return (
-    <Section id="story" title="My story" side={<div className="switch" role="group" aria-label="How long should the story be?"><button type="button" aria-pressed={!long} onClick={() => setLong(false)}>Short</button><button type="button" aria-pressed={long} onClick={() => setLong(true)}>Long</button></div>}>
+    <Section id="story" title="My story" first side={<div className="switch" role="group" aria-label="How long should the story be?"><button type="button" aria-pressed={!long} onClick={() => setLong(false)}>Short</button><button type="button" aria-pressed={long} onClick={() => setLong(true)}>Long</button></div>}>
       <div className="tell">
         <div className="page">
           {long ? C.LONG.map(([h, t]) => <p key={h}><b>{h}.</b> {t}</p>) : C.SHORT.map(t => <p key={t}>{t}</p>)}

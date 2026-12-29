@@ -87,7 +87,7 @@ main { min-width: 0; padding: 0 clamp(18px, 4.4vw, 64px) 90px; max-width: 1300px
 .verb + .sec { padding-top: clamp(38px, 4vw, 56px); }
 .sec > header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 30px; }
 .sec > header > .ico { margin-top: 5px; } .sec > header > div:not(.switch) { min-width: 0; }
-.own .sec > header h3 { font-size: clamp(30px, 3vw, 41px); font-weight: 550; letter-spacing: -.012em; }
+.own .sec > header :is(h2, h3) { font-size: clamp(30px, 3vw, 41px); font-weight: 550; letter-spacing: -.012em; }
 .sec > header p { color: var(--soft); margin-top: 2px; }
 .own .sub { font-size: 24px; margin: 54px 0 20px; }
 .meta { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; line-height: 1.4; color: var(--soft); font-variant-numeric: tabular-nums; }
