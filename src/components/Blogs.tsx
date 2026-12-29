@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import CardLink from '@/components/CardLink';
 import { ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -94,8 +95,8 @@ const Blogs = () => {
             {blogs.map(blog => (
               <article key={blog.title} className="group relative flex items-center gap-4 rounded-lg border border-border bg-card/50 p-3 hover:border-primary hover:bg-card transition-colors duration-300">
                 <span className="w-32 sm:w-48 shrink-0 aspect-video overflow-hidden rounded-md"><img src={blog.image} alt="" loading="lazy" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" /></span>
-                <div className="min-w-0">
-                  <h3 className="text-base sm:text-lg text-foreground leading-snug"><CardLink href={blog.link}>{blog.title}</CardLink></h3>
+                <div className="min-w-0 flex-1">
+                  <h3 className="flex items-start justify-between gap-3 text-base sm:text-lg text-foreground leading-snug"><CardLink href={blog.link}>{blog.title}</CardLink><ArrowUpRight className="h-4 w-4 mt-1 shrink-0 text-muted-foreground group-hover:text-primary transition-colors duration-300" aria-hidden="true" /></h3>
                   <p className="hidden sm:block text-sm text-muted-foreground mt-1 line-clamp-1">{blog.description}</p>
                   <p className="text-xs text-muted-foreground mt-1.5"><span className="text-primary font-semibold">{blog.tags[0]}</span> · {blog.readTime} · {blog.date}</p>
                 </div>
