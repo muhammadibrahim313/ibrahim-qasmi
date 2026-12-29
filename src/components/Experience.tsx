@@ -1,4 +1,5 @@
-
+import MoreList from '@/components/MoreList';
+import SiteLink from '@/components/SiteLink';
 const Experience = () => {
   const experiences = [
     {
@@ -36,6 +37,7 @@ const Experience = () => {
     {
       title: "AI Engineer",
       company: "Grinda.ai",
+      website: "https://grinda.ai/",
       location: "South Korea (Remote)",
       period: "October 2024 – March 2025",
       type: "Full-time",
@@ -86,8 +88,9 @@ const Experience = () => {
                 <div>
                   <p className="text-primary font-semibold">{job.period}</p>
                   <h3 className="text-3xl lg:text-[2.4rem] text-foreground mt-2 leading-tight">{job.title}</h3>
-                  <p className="text-lg text-foreground mt-2"><a href={job.website} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline underline-offset-4">{job.company}</a>, {job.location}</p>
+                  <p className="text-lg text-foreground mt-2">{job.company}, {job.location}</p>
                   <p className="text-muted-foreground mt-3">{job.description}</p>
+                  {job.website && <SiteLink href={job.website} />}
                 </div>
                 <div>
                   <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground marker:text-primary">{job.responsibilities.map(r => <li key={r}>{r}</li>)}</ul>
@@ -95,14 +98,17 @@ const Experience = () => {
                 </div>
               </article>
             ))}
-            <div className="grid md:grid-cols-3 gap-4">
+            <div className="grid md:grid-cols-3 gap-4 items-start">
               {experiences.slice(1).map(job => (
                 <article key={job.company} className="flex flex-col rounded-lg border border-border bg-card/50 p-5 hover:border-primary transition-colors duration-500">
                   <p className="text-sm text-primary font-semibold">{job.period}</p>
                   <h3 className="text-xl text-foreground mt-1">{job.title}</h3>
                   <p className="text-foreground">{job.company}</p>
-                  <p className="text-sm text-muted-foreground mt-2">{job.description}</p>
-                  <details className="mt-3 text-sm text-muted-foreground"><summary className="cursor-pointer py-2 font-semibold text-primary">What I did</summary><ul className="list-disc pl-5 space-y-1 marker:text-primary">{job.responsibilities.map(r => <li key={r}>{r}</li>)}</ul></details>
+                  <p className="text-sm text-muted-foreground mt-2 md:min-h-[8.75rem] lg:min-h-[6.25rem] xl:min-h-[5rem]">{job.description}</p>
+                  <div className="pt-2">
+                    {job.website ? <SiteLink href={job.website} /> : <span className="hidden md:block h-11" />}
+                    <MoreList label="What I did" items={job.responsibilities} />
+                  </div>
                 </article>
               ))}
             </div>
