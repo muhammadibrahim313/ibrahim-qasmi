@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Award, ExternalLink, Github, MapPin } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
@@ -64,10 +64,6 @@ const LABLAB = 'https://lablab.build/u/@qasmi92';
 
 /** LabLab.ai hackathons. `cert` is the name of the event on the public certificate page. */
 const lablab: Entry[] = [
-  { event: 'Build Fast, Ship Fast with Replit & Cursor', cert: 'replit-and-cursor-hackathon', result: '1st place' },
-  { event: 'AIstronauts: Space Agents on a Mission', cert: 'aistronauts-space-agents-on-a-mission', built: 'Humans to Mars', repo: 'Humans-to-Mars', result: '2nd place' },
-  { event: 'Co-Creating with GPT-5', cert: 'co-creating-with-gpt-5', built: 'Aurora AI', repo: 'aurora-ai', result: 'Most liked post' },
-  { event: 'Aria & Allegro Multimodal Hackathon', cert: 'aria-multimodal-hackathon', built: 'Pulse & Prism', repo: 'aria-and-allegro-hackathon', result: 'Top 6' },
   { event: 'Internet of Agents @ Solana Skyline', cert: 'internet-of-agents', built: 'Agent Force', repo: 'Agent-Force-', result: 'Pitched at the AI/ML API Shark Tank' },
   { event: 'Trae AI IDE: Zero Limits', cert: 'code-craft-ai-x-dev-hackathon', built: 'Third Chair', repo: 'Third-Chair' },
   { event: 'Fall in Love with DeepSeek', cert: 'fall-in-love-with-deepseek', built: 'Deep Love', repo: 'Deep-Love' },
@@ -80,6 +76,11 @@ const lablab: Entry[] = [
   { event: 'Reasoning with o1', cert: 'strawberry-reasoning-with-o1', built: 'Legal Buddy', repo: 'LegalBuddy_o1' },
   { event: 'Generative AI Hackathon with IBM watsonx', cert: 'ibm-watsonx-challenge' },
   { event: 'Llama Impact Hackathon', built: 'GovEase', repo: 'Llama_impact-3.2' },
+  // The four below also have a card of their own above, so they come last
+  { event: 'Build Fast, Ship Fast with Replit & Cursor', cert: 'replit-and-cursor-hackathon', result: '1st place' },
+  { event: 'AIstronauts: Space Agents on a Mission', cert: 'aistronauts-space-agents-on-a-mission', built: 'Humans to Mars', repo: 'Humans-to-Mars', result: '2nd place' },
+  { event: 'Co-Creating with GPT-5', cert: 'co-creating-with-gpt-5', built: 'Aurora AI', repo: 'aurora-ai', result: 'Most liked post' },
+  { event: 'Aria & Allegro Multimodal Hackathon', cert: 'aria-multimodal-hackathon', built: 'Pulse & Prism', repo: 'aria-and-allegro-hackathon', result: 'Top 6' },
 ];
 
 /** Hackathons on other platforms that left a project. */
@@ -101,7 +102,10 @@ const elsewhere: Entry[] = [
 /** Shown as cards above: Women's Health, WordSprint, ULEFUSA and the three on-site ones. */
 const CARDS_ABOVE = 6;
 
+const FEW = 6;
+
 const HackathonTrail = () => {
+  const [open, setOpen] = useState<string[]>([]);
   // The page is drawn by React, so a link to #hackathons has to be followed once the section exists.
   useEffect(() => {
     if (window.location.hash === '#hackathons') {
@@ -168,7 +172,7 @@ const HackathonTrail = () => {
         {lablab.length + elsewhere.length + CARDS_ABOVE} Hackathons You Can Check
       </h3>
       <p className="text-muted-foreground mb-6 max-w-3xl">
-        I have entered more than 50 hackathons and competitions: 19 on LabLab.ai, 29 on Devpost, and others in person or on Kaggle. These are the ones with a certificate, a project or a photo to show: {CARDS_ABOVE} are in the cards above, the rest are here.
+        I have entered more than 50 hackathons and competitions: 19 on LabLab.ai, 29 on Devpost, and others in person or on Kaggle. These are the ones with a certificate, a project or a photo to show: {CARDS_ABOVE} are in the cards above, the rest are in these two lists.
       </p>
       {[
         { name: 'On LabLab.ai', link: LABLAB, linkText: 'My LabLab profile', list: lablab },
@@ -185,7 +189,7 @@ const HackathonTrail = () => {
         )}
       </div>
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 border-t border-border">
-        {group.list.map((h) => (
+        {group.list.slice(0, open.includes(group.name) ? undefined : FEW).map((h) => (
           <li key={h.event} className="flex items-baseline justify-between gap-4 py-3 border-b border-border">
             <span className="text-sm sm:text-base">
               {h.event}
@@ -214,6 +218,9 @@ const HackathonTrail = () => {
           </li>
         ))}
       </ul>
+      <button type="button" aria-expanded={open.includes(group.name)} aria-label={`${open.includes(group.name) ? 'Show less' : 'See all'}: ${group.name}`} onClick={() => setOpen(open.includes(group.name) ? open.filter((n) => n !== group.name) : [...open, group.name])} className="mt-3 min-h-[44px] text-primary font-medium hover:underline underline-offset-4">
+        {open.includes(group.name) ? 'Show less' : `See all ${group.list.length}`}
+      </button>
       </div>
       ))}
       <p className="text-sm text-muted-foreground">
