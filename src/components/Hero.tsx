@@ -99,9 +99,9 @@ const Hero = () => {
                 animationDelay: '1s'
               }} />
                 {/* The newest thought */}
-                <a href="/thoughts" className="absolute z-10 -bottom-12 sm:-bottom-10 -right-2 sm:-right-6 w-56 sm:w-72 rounded-2xl rounded-tr-sm border border-primary/60 bg-card p-4 text-left shadow-xl transition-transform duration-500 ease-out hover:-translate-y-1">
+                <a href="/thoughts" className="group/mind absolute z-10 -bottom-12 sm:-bottom-10 -right-2 sm:-right-6 w-56 sm:w-72 rounded-2xl rounded-tr-sm border border-primary/60 bg-card p-4 text-left shadow-xl transition-transform duration-500 ease-out hover:-translate-y-1">
                   <span className="block text-xs font-semibold text-primary">On my mind</span>
-                  <span className="mt-1 text-sm leading-snug text-foreground line-clamp-2">{THOUGHTS[0].t}</span>
+                  <span className="mt-1 text-sm leading-snug text-foreground line-clamp-2 group-hover/mind:line-clamp-none">{THOUGHTS[0].t}</span>
                 </a>
               </div>
             </div>
