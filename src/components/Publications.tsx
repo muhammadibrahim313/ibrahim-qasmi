@@ -109,8 +109,8 @@ const Publications = () => {
                       </span>
                       <span>•</span>
                       <span className="text-primary font-medium">{pub.publisher}</span>
-                    </div>
                       {pub.reviewed && <Badge className="bg-primary text-primary-foreground">Published, peer reviewed</Badge>}
+                    </div>
                     <h3 className="font-playfair text-lg md:text-xl font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">
                       {pub.title}
                     </h3>
@@ -138,6 +138,13 @@ const Publications = () => {
                   ))}
                 </div>
 
+                {pub.also && (
+                  <a href={pub.also.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline mb-4">
+                    {pub.also.text}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+
                 <Button
                   asChild
                   variant="outline"
@@ -150,13 +157,6 @@ const Publications = () => {
                     aria-label={`Read publication: ${pub.title}`}
                   >
                     Read on {pub.publisher}
-                {pub.also && (
-                  <a href={pub.also.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline mb-4">
-                    {pub.also.text}
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                )}
-
                     <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
