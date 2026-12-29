@@ -1,9 +1,15 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import HackathonTrail from '@/components/HackathonTrail';
 import KaggleJourney from '@/components/KaggleJourney';
 import CardLink from '@/components/CardLink';
-import { Trophy, Award, Medal, Star, Target, Code, Users, Globe, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, Trophy, Award, Medal, Code, Globe } from 'lucide-react';
+
+import periodCare from '@/assets/projects/periodcare.jpg';
+import humansToMars from '@/assets/projects/humans-to-mars.jpg';
+import wordSprint from '@/assets/projects/wordsprint.jpg';
+import drWell from '@/assets/projects/dr-well.jpg';
+import aurora from '@/assets/projects/aurora-ai.jpg';
+import pulsePrism from '@/assets/projects/pulse-prism.jpg';
 
 // Import achievement images
 import newyorkImage from '@/assets/newyork.jpg';
@@ -48,95 +54,23 @@ const Achievements = () => {
     }
   ];
 
-  const hackathonWins: { title: string; result: string; description: string; image: string; icon: JSX.Element; href?: string }[] = [
-    {
-      title: "Cursor × Replit Hackathon",
-      result: "🥇 Gold Medal (1st of 109 teams)",
-      description: "836 people in 109 teams, all building with AI coding tools",
-      image: hackathonGoldImage,
-      icon: <Medal className="h-5 w-5" />
-    },
-    {
-      title: "AI Astronauts: Space Agents",
-      result: "🥈 Silver Medal",
-      description: "1,056 people in 126 teams. We built Humans to Mars, with AI agents that plan a life on Mars",
-      image: aiAstronatImage,
-      icon: <Star className="h-5 w-5" />
-    },
-    {
-      title: "WordSprint Hackathon",
-      result: "🥈 2nd Place",
-      description: "WordPress plugin innovation competition with streamlined development workflow tools",
-      image: wordSprintImage,
-      icon: <Code className="h-5 w-5" />
-    },
-    {
-      title: "ULEFUSA Generative AI Training Hackathon",
-      result: "🏆 1st at ULEFUSA, 2nd overall",
-      description: "Dr. Well, a health dashboard with AI advice, came 1st in the ULEFUSA group and 2nd in the joint ranking with Aptech. Run by Pak Angels, iCodeGuru and ASPIRE Pakistan.",
-      image: nationalHackImage,
-      icon: <Trophy className="h-5 w-5" />
-    },
-    {
-      title: "Women's Health Hackathon",
-      result: "🥈 2nd Place",
-      description: "With Team B-taji at the first Women's Health Hackathon, run by Auvra and Project Hysterica. We built HerPeriod, which tracks the cycle and mood and helps to find a doctor or pharmacy. The organisers wrote: “Impressed us with their understanding and efforts of breaking period stigma.”",
-      href: "/certificates/womens-health-result.jpg",
-      image: womensHealthImage,
-      icon: <Award className="h-5 w-5" />
-    },
-    {
-      title: "Co-Creating with GPT-5",
-      result: "🏆 Most Liked Post Winner",
-      description: "Competed against 3,736 participants across 785 teams in this cutting-edge GPT-5 innovation challenge",
-      image: gpt5HackImage,
-      icon: <Target className="h-5 w-5" />
-    },
-    {
-      title: "Aria & Allegro Multimodal Hackathon",
-      result: "🏅 Top 6 Finalist",
-      description: "Selected from 511 participants and 63 teams, building cutting-edge multimodal AI applications",
-      image: top6HackImage,
-      icon: <Users className="h-5 w-5" />
-    }
+  // The picture shows what we built. A click opens the proof: the certificate or the announcement
+  const hackathonWins: { title: string; result: string; built: string; text: string; image: string; proof: string; big?: boolean }[] = [
+    { title: 'Cursor × Replit Hackathon', result: '1st of 109 teams', built: 'PeriodCare', text: '836 people took part. We built a tracker for the cycle that gives personal health advice.', image: periodCare, proof: hackathonGoldImage, big: true },
+    { title: 'AIstronauts: Space Agents', result: '2nd of 126 teams', built: 'Humans to Mars', text: 'AI agents that plan a life on Mars. 1,056 people took part.', image: humansToMars, proof: aiAstronatImage },
+    { title: 'WordSprint', result: '2nd place', built: 'WordSprint plugin', text: 'A WordPress plugin that shows a maintenance notice, page by page.', image: wordSprint, proof: wordSprintImage },
+    { title: 'Women’s Health Hackathon', result: '2nd place', built: 'HerPeriod', text: 'The organisers wrote: “Impressed us with their understanding and efforts of breaking period stigma.”', image: womensHealthImage, proof: '/certificates/womens-health-result.jpg' },
+    { title: 'Co-Creating with GPT-5', result: 'Most liked post', built: 'Aurora AI', text: '785 teams and 3,736 people took part.', image: aurora, proof: gpt5HackImage },
+    { title: 'Aria & Allegro Hackathon', result: 'Top 6 of 63 teams', built: 'Pulse & Prism', text: 'It turns a few words into a video: a poem, a voice and the pictures.', image: pulsePrism, proof: top6HackImage },
+    { title: 'Generative AI Hackathon, Pak Angels', result: '1st at ULEFUSA, 2nd overall', built: 'Dr. Well', text: 'A health dashboard with AI advice. Run by Pak Angels, iCodeGuru and ASPIRE Pakistan.', image: drWell, proof: nationalHackImage, big: true },
   ];
 
-  const competitiveProgramming = [
-    {
-      title: "UC Berkeley Calico Fall",
-      result: "Bronze Tier (Team BeTa Force)",
-      description: "Berkeley's competitive programming contest",
-      image: calcioCertImage,
-      icon: <Medal className="h-5 w-5" />
-    },
-    {
-      title: "Harvard CS50x Puzzle Day 2025/2026",
-      result: "Certificate of Completion",
-      description: "Harvard's computer science puzzle challenge",
-      image: harvardCertImage,
-      icon: <Award className="h-5 w-5" />
-    },
-    {
-      title: "Meta Hacker Cup 2024/2025",
-      result: "Advanced to Round 2",
-      description: "Reached Round 2 in 2024 and Round 1 in 2025",
-      image: metaHackerCupImage,
-      icon: <Target className="h-5 w-5" />
-    },
-    {
-      title: "MIT Winter Informatics",
-      result: "65th/500+ (Team BeTa Degree)",
-      description: "Prestigious MIT programming competition",
-      image: mitInfornaticsImage,
-      icon: <Trophy className="h-5 w-5" />
-    },
-    {
-      title: "Advent of Code 2024",
-      result: "22nd Global | 2nd Pakistan",
-      description: "Annual programming puzzle competition",
-      image: adventImage,
-      icon: <Code className="h-5 w-5" />
-    }
+  const contests = [
+    { title: 'Advent of Code 2024', result: '2nd', detail: 'in Pakistan', image: adventImage },
+    { title: 'MIT Winter Informatics', result: '65th', detail: 'of 500+ teams, with BeTa Degree', image: mitInfornaticsImage },
+    { title: 'Meta Hacker Cup', result: 'Round 2', detail: 'in 2024, and Round 1 in 2025', image: metaHackerCupImage },
+    { title: 'UC Berkeley CALICO', result: 'Bronze', detail: 'Fall 2024, with BeTa Force', image: calcioCertImage },
+    { title: 'Harvard CS50x Puzzle Day', result: '9 of 9', detail: 'puzzles solved in 2025, and back in 2026', image: harvardCertImage },
   ];
 
   const kaggleCompetitions = [
@@ -314,45 +248,23 @@ const Achievements = () => {
 
         {/* Hackathon Victories */}
         <div id="hackathon-wins" className="mb-16">
-          <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
+          <h3 className="text-2xl mb-2 flex items-center gap-3">
             <Trophy className="h-6 w-6 text-primary" />
             Hackathon Victories (7× International Winner)
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {hackathonWins.map((win, index) => (
-              <Card key={index} className="group relative border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                {win.image && (
-                  <div className="aspect-video relative overflow-hidden rounded-t-lg">
-                    <img
-                      src={win.image}
-                      alt={win.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                  </div>
-                )}
-                <CardHeader className="pb-3">
-                  <div className="flex items-start gap-3">
-                    <div className="text-primary mt-1">{win.icon}</div>
-                    <div>
-                      <CardTitle className="text-lg leading-tight"><CardLink href={win.href ?? win.image} label={`${win.title}, open the picture`}>{win.title}</CardLink></CardTitle>
-                      <Badge variant="secondary" className="mt-2 text-xs">
-                        {win.result}
-                      </Badge>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">{win.description}</p>
-                  {win.href && (
-                    <p className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-primary group-hover:underline">
-                      See the announcement
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
+          <p className="mb-7 text-muted-foreground">What we built to win. A click opens the certificate or the announcement.</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {hackathonWins.map(win => (
+              <article key={win.title} className={`group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card ${win.big ? 'sm:col-span-2' : ''}`}>
+                <div className={`relative overflow-hidden ${win.big ? 'aspect-[16/9] sm:aspect-auto sm:h-56' : 'aspect-[16/9] sm:aspect-auto sm:h-56'}`}>
+                  <img src={win.image} alt="" loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <span className="absolute left-3 top-3 rounded-full bg-background/90 px-3.5 py-1.5 text-sm font-bold text-primary">{win.result}</span>
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h4 className="flex items-start justify-between gap-3 text-xl leading-snug text-foreground"><CardLink href={win.proof} label={`${win.title}, open the proof`}>{win.title}</CardLink><ArrowUpRight className="h-4 w-4 mt-1.5 shrink-0 text-muted-foreground group-hover:text-primary transition-colors duration-300" aria-hidden="true" /></h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">{win.built}.</span> {win.text}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -361,39 +273,19 @@ const Achievements = () => {
 
         {/* Competitive Programming */}
         <div id="competitive-programming">
-          <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
+          <h3 className="text-2xl mb-7 flex items-center gap-3">
             <Code className="h-6 w-6 text-primary" />
             Competitive Programming & Contests
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {competitiveProgramming.map((contest, index) => (
-              <Card key={index} className="group relative border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                {contest.image && (
-                  <div className="aspect-video relative overflow-hidden rounded-t-lg">
-                    <img
-                      src={contest.image}
-                      alt={contest.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                  </div>
-                )}
-                <CardHeader className="pb-3">
-                  <div className="flex items-start gap-3">
-                    <div className="text-primary mt-1">{contest.icon}</div>
-                    <div>
-                      <CardTitle className="text-lg leading-tight"><CardLink href={contest.image} label={`${contest.title}, open the picture`}>{contest.title}</CardLink></CardTitle>
-                      <Badge variant="outline" className="mt-2 text-xs border-primary/20">
-                        {contest.result}
-                      </Badge>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">{contest.description}</p>
-                </CardContent>
-              </Card>
+          {/* The result is the picture. The certificate opens with a click */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {contests.map(c => (
+              <article key={c.title} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card">
+                <p className="text-3xl font-bold text-primary">{c.result}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{c.detail}</p>
+                <h4 className="mt-4 text-lg leading-snug text-foreground"><CardLink href={c.image} label={`${c.title}, open the certificate`}>{c.title}</CardLink></h4>
+                <p className="mt-auto pt-3 pb-2 inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground group-hover:text-primary transition-colors duration-300">Certificate <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></p>
+              </article>
             ))}
           </div>
         </div>
@@ -432,7 +324,7 @@ const Achievements = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 hover:shadow-[0_0_15px_rgba(0,188,212,0.3)] transition-all duration-300 font-medium"
             >
-              View All Competitions <ExternalLink className="h-4 w-4" />
+              View All Competitions <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
         </div>
