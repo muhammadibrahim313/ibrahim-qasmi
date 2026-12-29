@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Calendar, Check, Copy, Send } from 'lucide-react';
+import Thanks from '@/components/Thanks';
 
 const EMAIL = 'ibrahimqasmi00@gmail.com';
 const TOPICS = ['Research', 'Work or a project', 'Consultation', 'Judging or a talk', 'Mentoring', 'A question'];
@@ -8,6 +9,7 @@ const field = 'w-full rounded-lg border border-border bg-background px-4 min-h-[
 const Contact = () => {
   const [copied, setCopied] = useState(false);
   const [state, setState] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready');
+  const [name, setName] = useState('');
   const copy = async () => {
     try { await navigator.clipboard.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { /* the address can be marked by hand */ }
   };
@@ -16,7 +18,7 @@ const Contact = () => {
     const form = e.currentTarget, data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setState('sending');
     const ok = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).then(r => r.ok && r.json()).then(r => r?.ok === true).catch(() => false);
-    if (ok) { form.reset(); setState('sent'); return; }
+    if (ok) { setName(data.name.trim().split(/\s+/)[0].slice(0, 30)); form.reset(); setState('sent'); return; }
     // The text stays in the form, so nothing is lost
     setState('failed');
   };
@@ -38,12 +40,7 @@ const Contact = () => {
         </div>
 
         {state === 'sent' ? (
-          <div role="status" className="flex flex-col items-center justify-center text-center gap-3 py-12">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-primary"><Check className="h-7 w-7" /></span>
-            <p className="text-2xl text-foreground">Message sent. Thank you!</p>
-            <p className="text-muted-foreground">I read it and answer you by email.</p>
-            <button type="button" onClick={() => setState('ready')} className="min-h-[44px] text-primary font-semibold hover:underline underline-offset-4">Write another one</button>
-          </div>
+          <Thanks title={name ? `Thank you, ${name}.` : 'Thank you.'} text="Your message has reached Ibrahim. You will hear back personally, by email." again="Write another message" onAgain={() => setState('ready')} />
         ) : (
           <form onSubmit={send} className="grid sm:grid-cols-2 gap-4">
             <label className="text-sm text-foreground">Your name<input name="name" required maxLength={100} autoComplete="name" className={`${field} mt-1.5`} /></label>
