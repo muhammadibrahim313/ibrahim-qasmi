@@ -1,6 +1,3 @@
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 
 const Experience = () => {
   const experiences = [
@@ -74,77 +71,41 @@ const Experience = () => {
     <section id="experience" className="section-padding">
       <div className="container-custom">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 fade-in">
+          <div className="text-center mb-10 fade-in">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               Professional <span className="text-primary">Experience</span>
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Building impactful AI solutions in the healthcare industry
+              Where I have worked, and what I built there
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto">
-            {experiences.map((experience, index) => (
-              <Card 
-                key={experience.title} 
-                className="p-6 card-hover neon-border slide-up relative"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {/* Timeline indicator */}
-                <div className="absolute left-0 top-6 w-1 h-16 bg-primary rounded-full"></div>
-                
-                <div className="ml-8 space-y-4">
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                    <div>
-                      <h3 className="text-xl font-semibold text-foreground">
-                        {experience.title}
-                      </h3>
-                      <p className="text-lg text-primary font-medium">
-                        {experience.website ? <a href={experience.website} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">{experience.company}</a> : experience.company}
-                      </p>
-                    </div>
-                    <Badge className="bg-primary/10 text-primary self-start">
-                      {experience.type}
-                    </Badge>
-                  </div>
-                  
-                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="h-4 w-4" />
-                      {experience.period}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <MapPin className="h-4 w-4" />
-                      {experience.location}
-                    </div>
-                  </div>
-                  
-                  <p className="text-muted-foreground">
-                    {experience.description}
-                  </p>
-                  
-                  <div>
-                    <h4 className="text-sm font-semibold text-foreground mb-2">Key Responsibilities:</h4>
-                    <ul className="space-y-1">
-                      {experience.responsibilities.map((responsibility, idx) => (
-                        <li key={idx} className="text-sm text-muted-foreground flex items-start">
-                          <span className="text-primary mr-2">•</span>
-                          {responsibility}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  
-                  <div className="flex flex-wrap gap-2">
-                    {experience.skills.map((skill) => (
-                      <span key={skill} className="skill-chip text-xs px-2 py-1 rounded">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+          <div className="max-w-6xl mx-auto space-y-4">
+            {experiences.slice(0, 1).map(job => (
+              <article key={job.company} className="grid lg:grid-cols-[1fr_1.15fr] gap-x-12 gap-y-6 rounded-xl border border-border bg-card/50 p-6 sm:p-9 hover:border-primary transition-colors duration-500">
+                <div>
+                  <p className="text-primary font-semibold">{job.period}</p>
+                  <h3 className="text-3xl lg:text-[2.4rem] text-foreground mt-2 leading-tight">{job.title}</h3>
+                  <p className="text-lg text-foreground mt-2"><a href={job.website} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline underline-offset-4">{job.company}</a>, {job.location}</p>
+                  <p className="text-muted-foreground mt-3">{job.description}</p>
                 </div>
-              </Card>
+                <div>
+                  <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground marker:text-primary">{job.responsibilities.map(r => <li key={r}>{r}</li>)}</ul>
+                  <ul className="flex flex-wrap gap-2 mt-5">{job.skills.map(k => <li key={k} className="rounded bg-muted/60 px-2 py-0.5 text-sm text-foreground">{k}</li>)}</ul>
+                </div>
+              </article>
             ))}
+            <div className="grid md:grid-cols-3 gap-4">
+              {experiences.slice(1).map(job => (
+                <article key={job.company} className="flex flex-col rounded-lg border border-border bg-card/50 p-5 hover:border-primary transition-colors duration-500">
+                  <p className="text-sm text-primary font-semibold">{job.period}</p>
+                  <h3 className="text-xl text-foreground mt-1">{job.title}</h3>
+                  <p className="text-foreground">{job.company}</p>
+                  <p className="text-sm text-muted-foreground mt-2">{job.description}</p>
+                  <details className="mt-3 text-sm text-muted-foreground"><summary className="cursor-pointer py-2 font-semibold text-primary">What I did</summary><ul className="list-disc pl-5 space-y-1 marker:text-primary">{job.responsibilities.map(r => <li key={r}>{r}</li>)}</ul></details>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>
