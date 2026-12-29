@@ -162,7 +162,7 @@ const Testimonials = () => {
             {/* Navigation Arrows */}
             <button
               onClick={prevTestimonial}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 sm:-translate-x-4 md:-translate-x-12 p-1.5 sm:p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 sm:-translate-x-4 lg:-translate-x-12 p-1.5 sm:p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="h-6 w-6" />
@@ -170,7 +170,7 @@ const Testimonials = () => {
             
             <button
               onClick={nextTestimonial}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 sm:translate-x-4 md:translate-x-12 p-1.5 sm:p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 sm:translate-x-4 lg:translate-x-12 p-1.5 sm:p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
               aria-label="Next testimonial"
             >
               <ChevronRight className="h-6 w-6" />
