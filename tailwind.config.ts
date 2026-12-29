@@ -20,7 +20,8 @@ export default {
 		extend: {
 			fontFamily: {
 				inter: ['Inter', 'sans-serif'],
-				playfair: ['Playfair Display', 'serif'],
+				// the typeface of the whole site. The name of the class is from the first one
+				playfair: ['Bricolage Grotesque', 'system-ui', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
