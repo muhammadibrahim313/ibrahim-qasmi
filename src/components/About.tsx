@@ -1,4 +1,4 @@
-import { MapPin, Download, ExternalLink } from 'lucide-react';
+import { Download, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 
@@ -47,11 +47,6 @@ const About = () => {
                   <p className="font-playfair text-base leading-relaxed text-muted-foreground/90">
                     Currently, I'm a full-time Data Scientist at Blu Whale Studios (US-based startup). When I'm not coding, I'm teaching the next generation of AI engineers who want to become well-rounded data scientists, not just prompt engineers.
                   </p>
-
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <MapPin className="h-5 w-5 text-primary" />
-                    <span>Sahiwal, Pakistan</span>
-                  </div>
 
                   <div className="flex flex-wrap gap-4 pt-4">
                     <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary/10">
