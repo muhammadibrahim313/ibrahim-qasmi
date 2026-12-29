@@ -46,10 +46,11 @@ body { margin: 0; background: var(--bg); }
 main { min-width: 0; padding: 0 clamp(18px, 4.4vw, 64px) 90px; max-width: 1300px; width: 100%; margin: 0 auto; }
 .news { display: flex; align-items: center; gap: 14px; height: 54px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
 .news > b { color: var(--c4); font-family: petrona, serif; font-weight: 650; font-size: 18px; }
-.track { flex: 1; min-width: 0; overflow: hidden; -webkit-mask: linear-gradient(90deg, #0000, #000 26px calc(100% - 40px), #0000); mask: linear-gradient(90deg, #0000, #000 26px calc(100% - 40px), #0000); }
+.track { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+.track::before, .track::after { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 26px; background: linear-gradient(90deg, var(--bg), transparent); pointer-events: none; } .track::after { left: auto; right: 0; width: 40px; background: linear-gradient(270deg, var(--bg), transparent); }
 .run { display: flex; width: max-content; animation: run linear infinite; }
 .run ul { display: flex; }
-.run li { white-space: nowrap; padding-right: 52px; }
+.run li { white-space: nowrap; padding-right: 52px; } .run a { padding: 8px 0; }
 .run a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--c4); }
 .run span { color: var(--soft); margin-left: 10px; }
 .news:hover .run, .news:focus-within .run, .news.stop .run { animation-play-state: paused; }
