@@ -1,42 +1,47 @@
-import { ArrowUpRight, Medal } from 'lucide-react';
-import { Card } from '@/components/ui/card';
+import { ArrowUpRight } from 'lucide-react';
 import CardLink from './CardLink';
-import amazon from '@/assets/kaggle/unsplash/08-amazon.jpg';
-import wids from '@/assets/kaggle/unsplash/02-wids.jpg';
-import eyes from '@/assets/notebooks/eyes.webp';
-import extremism from '@/assets/kaggle/unsplash/06-extremism.jpg';
-import birds from '@/assets/kaggle/unsplash/09-birdclef.jpg';
-import santa from '@/assets/kaggle/unsplash/13-santa.jpg';
+import netflix from '@/assets/notebooks/netflix.webp';
+import wine from '@/assets/notebooks/wine.webp';
+import ncaa from '@/assets/notebooks/ncaa.webp';
+import polyp from '@/assets/notebooks/polyp.webp';
+import dinov2 from '@/assets/notebooks/dinov2.webp';
+import imdb from '@/assets/notebooks/imdb.webp';
+import films from '@/assets/notebooks/films.webp';
+import rl from '@/assets/notebooks/rl.webp';
+import protein from '@/assets/notebooks/protein.webp';
 
 const SITE = 'https://kaggle.ibrahimqasmi.com/';
-// Six fields, one gold medal notebook from each: field, name, one line, upvotes, picture, page on my Kaggle site
-const NOTEBOOKS: [string, string, string, string, string, string][] = [
-  ['Data analysis', 'Amazon Sales', 'Prices, discounts and ratings of products on Amazon.', '7,800', amazon, 'amazon-sales-dataset-eda'],
-  ['Machine learning', 'WiDS 2026 Wildfires', 'When a fire starts, will it reach people, and how soon?', '130', wids, 'wids-2026-complete-eda-cat-lgbm-xgb-ensemble'],
-  ['Deep learning', 'Eye Disease', 'MobileNetV2 looks at photos of the retina.', '470', eyes, 'eye-disease-mobilenetv2-model'],
-  ['NLP', 'Extremism in Social Media', 'Finds extremist posts in short texts.', '77', extremism, 'social-media-extremism-detection-top-5-sol'],
-  ['Audio', 'BirdCLEF 2026', 'Tells animals apart by the sounds they make.', '122', birds, 'birdclef-26-acoustic-species-identification-eda'],
-  ['Optimisation', 'Santa 2025', 'Packs Christmas trees into the smallest box.', '94', santa, 'santa-2025-optimal-polygon-packing-solution'],
+// Nine notebooks, each about something else: field, name, one line, picture, page on my Kaggle site
+const NOTEBOOKS: [string, string, string, string, string][] = [
+  ['Data analysis', 'Netflix Content', '8,807 titles: where they come from and how the catalogue grew.', netflix, 'netflix-content-intelligence-global-analytics'],
+  ['Machine learning', 'Wine Quality', 'Which chemistry makes a wine good? From the data to the model.', wine, 'wine-chemistry-to-quality-ml-guide'],
+  ['Sports', 'NCAA 2026 Basketball', 'Ratings and models that forecast the college tournaments.', ncaa, 'ncaa-2026-eda-elo-ratings-and-gradient-esemble'],
+  ['Medical images', 'Polyp Segmentation', 'UNet and ResNet mark polyps in pictures from a colonoscopy.', polyp, 'polyp-segmentation-unet-resnet-custom'],
+  ['Computer vision', 'DINOv2 Features', 'What a vision model sees before anyone tells it the labels.', dinov2, 'dinov2-visual-features-end-to-end-feature-extract'],
+  ['NLP', 'Fine-tuning DistilBERT', '50,000 film reviews, from the first step to your own model.', imdb, 'distilbert-fine-tuning-on-imdb-50k-nlp-tutorial'],
+  ['Recommendation', 'Film Recommender', 'Four ways to suggest a film, joined into one.', films, 'enterprise-recommendation-engine'],
+  ['Reinforcement learning', 'Deep RL Guide', 'Step by step from Q-learning on a frozen lake to PPO.', rl, 'deep-rl-complete-guide'],
+  ['Biology', 'Retroviral Wall', 'Which enzymes work for editing genes? 75 features give a hint.', protein, 'phase-1-retroviral-wall-challenge'],
 ];
 
 const KaggleGallery = () => (
   <section id="kaggle-site" className="section-padding">
     <div className="container-custom max-w-7xl mx-auto">
       <div className="text-center mb-10">
-        <h2 className="text-3xl md:text-4xl text-foreground mb-3">Kaggle <span className="text-primary">Notebooks</span></h2>
-        <p className="text-muted-foreground text-lg">Six fields, one gold medal notebook from each.</p>
+        <h2 className="text-3xl md:text-4xl text-foreground mb-3">Kaggle <span className="text-primary">Gallery</span></h2>
+        <p className="text-muted-foreground text-lg">Some of my Kaggle work that you can check out.</p>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        {NOTEBOOKS.map(([field, name, line, votes, image, page]) => (
-          <Card key={page} className="group relative border-0 bg-card/50 hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
-            <div className="aspect-video overflow-hidden rounded-t-lg"><img src={image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" /></div>
-            <div className="p-6">
-              <p className="text-sm font-semibold text-primary mb-1">{field}</p>
-              <h3 className="text-lg text-foreground"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink></h3>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {NOTEBOOKS.map(([field, name, line, image, page]) => (
+          <article key={page} className="group relative overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary transition-colors duration-300">
+            {/* The picture comes out of the dark on the right, the words stay on plain ground */}
+            <img src={image} alt="" loading="lazy" className="absolute inset-y-0 right-0 h-full w-[46%] object-cover opacity-40 group-hover:opacity-90 transition-opacity duration-500 [mask-image:linear-gradient(to_right,transparent,#000_75%)]" />
+            <div className="relative p-5 pr-[34%] min-h-[9.5rem]">
+              <p className="text-sm font-semibold text-primary">{field}</p>
+              <h3 className="text-xl text-foreground mt-1"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink></h3>
               <p className="text-sm text-muted-foreground mt-2">{line}</p>
-              <p className="flex items-center gap-2 text-sm text-muted-foreground mt-2"><Medal className="h-4 w-4 text-[#FFD700]" /> {votes} upvotes</p>
             </div>
-          </Card>
+          </article>
         ))}
       </div>
       <div className="text-center mt-8">
