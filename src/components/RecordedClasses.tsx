@@ -1,5 +1,4 @@
 import { Play, Github, Video } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 
 const classes: {
