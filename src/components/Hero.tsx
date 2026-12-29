@@ -20,7 +20,7 @@ const Hero = () => {
                 </span>
               </h1>
               
-              <p className="font-playfair text-xl md:text-2xl lg:text-3xl text-muted-foreground font-semibold text-left lg:text-left">Youngest 3× Kaggle Grandmaster</p>
+              <p className="font-playfair text-xl md:text-2xl lg:text-3xl text-muted-foreground font-semibold text-left lg:text-left"><span className="text-foreground">Data Scientist</span> <span className="text-primary">·</span> Youngest 3× Kaggle Grandmaster</p>
             </div>
 
             {/* Description */}
