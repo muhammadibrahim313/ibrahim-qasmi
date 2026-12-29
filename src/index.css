@@ -287,3 +287,12 @@ h1 span { background: none !important; color: hsl(var(--foreground)) !important;
 h1 ~ p, p.tracking-wider { letter-spacing: 0 !important; }
 :is(h1, h2, h3, h4, h5, h6) :is(span, a) { font-family: inherit !important; }
 h1 { text-wrap: balance; }
+
+/* A picture opened large (ImageViewer) */
+.image-viewer{position:fixed;inset:0;margin:auto;max-width:94vw;max-height:94vh;padding:0;border:0;background:none;color:#fff;overflow:visible;cursor:zoom-out;opacity:0;scale:.96;transition:opacity .25s,scale .25s,overlay .25s allow-discrete,display .25s allow-discrete}
+.image-viewer[open]{opacity:1;scale:1}
+@starting-style{.image-viewer[open]{opacity:0;scale:.96}}
+.image-viewer::backdrop{background:rgb(2 6 18/.88)}
+.image-viewer img{display:block;max-width:94vw;max-height:84vh;border-radius:.6rem}
+.image-viewer button{display:block;margin:.8rem auto 0;padding:.6rem 1.4rem;border-radius:.5rem;background:hsl(var(--primary));color:hsl(var(--primary-foreground));font-weight:600}
+@media (prefers-reduced-motion:reduce){.image-viewer{transition:none}}
