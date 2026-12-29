@@ -5,15 +5,14 @@ const EMAIL = 'ibrahimqasmi00@gmail.com';
 
 /** A question without a name. It comes to me by email, and I put the answer on the page. */
 const AskBox = () => {
-  const [state, setState] = useState<'ready' | 'sending' | 'sent' | 'app'>('ready');
+  const [state, setState] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready');
   const ask = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget, data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setState('sending');
     const ok = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, kind: 'question' }) }).then(r => r.ok && r.json()).then(r => r?.ok === true).catch(() => false);
     if (ok) { form.reset(); setState('sent'); return; }
-    setState('app');
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Question for the thoughts page')}&body=${encodeURIComponent(data.message)}`;
+    setState('failed');
   };
   return (
     <form onSubmit={ask} className="mt-4">
@@ -23,7 +22,7 @@ const AskBox = () => {
       </div>
       {/* For robots only */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <p role="status" className="pt-2 text-sm text-muted-foreground empty:hidden">{state === 'sent' ? 'Thank you! If I answer it here, everybody can read it.' : state === 'app' ? 'Your email app opens now. If you send it there, I see your address.' : ''}</p>
+      <p role="status" className="pt-2 text-sm text-muted-foreground empty:hidden">{state === 'sent' ? 'Question sent. Thank you! If I answer it here, everybody can read it.' : state === 'failed' ? `Sorry, this did not work. Please try again, or write to ${EMAIL}.` : ''}</p>
     </form>
   );
 };
