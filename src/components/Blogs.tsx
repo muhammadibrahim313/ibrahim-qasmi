@@ -1,14 +1,12 @@
 import CardLink from '@/components/CardLink';
-import { ExternalLink, Calendar, Tag } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 
 import deployMlApi from '@/assets/blogs/deploy-ml-api.webp';
 import kaggleMcp from '@/assets/blogs/kaggle-mcp.webp';
 import nlp from '@/assets/blogs/nlp.webp';
 import revupPython from '@/assets/blogs/revup-python.webp';
-import kaggleNotebooks from '@/assets/blogs/kaggle-notebooks.png';
+import deadline from '@/assets/blogs/deadline.webp';
 import pasture from '@/assets/blogs/pasture.webp';
 
 const Blogs = () => {
@@ -65,13 +63,13 @@ const Blogs = () => {
       featured: true,
     },
     {
-      title: "29 Game-Changing Kaggle Notebooks Every Data Scientist Needs",
-      description: "A curated collection of the most impactful Kaggle notebooks for data science mastery",
-      date: "2024",
-      tags: ["Kaggle", "Data Science"],
-      readTime: "10 min",
-      link: "https://www.linkedin.com/pulse/29-game-changing-kaggle-notebooks-every-data-scientist-qasmi-vauhf/",
-      image: kaggleNotebooks,
+      title: "Set a Deadline and Watch Your Productivity Skyrocket!",
+      description: "Deadlines are the arrows that guide you from intention to action",
+      date: "Feb 13, 2025",
+      tags: ["Productivity"],
+      readTime: "2 min",
+      link: "https://medium.com/@ibrahim313/set-a-deadline-and-watch-your-productivity-skyrocket-eefdf50605e8",
+      image: deadline,
       featured: true,
     },
   ];
@@ -82,7 +80,7 @@ const Blogs = () => {
     <section id="blogs" className="section-padding">
       <div className="container-custom">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 fade-in">
+          <div className="text-center mb-10 fade-in">
             <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mb-4">
               Featured <span className="text-primary">Articles</span>
             </h2>
@@ -91,51 +89,17 @@ const Blogs = () => {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8 max-w-5xl mx-auto">
-            {blogs.map((blog, index) => (
-              <Card 
-                key={blog.title} 
-                className="group relative overflow-hidden card-hover neon-border slide-up hover:shadow-xl hover:-translate-y-1 hover:border-primary/50 transition-all duration-300"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {blog.image && (
-                  <div className="relative aspect-video overflow-hidden">
-                    <img
-                      src={blog.image}
-                      alt={blog.title}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
-                    />
-                  </div>
-                )}
-                <div className="p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4" />
-                      {blog.date}
-                    </div>
-                    <span className="text-xs">{blog.readTime} read</span>
-                  </div>
-                  
-                  <h3 className="text-base font-semibold text-foreground line-clamp-2 leading-snug group-hover:text-primary transition-colors">
-                    <CardLink href={blog.link}>{blog.title}</CardLink>
-                  </h3>
-
-                  {blog.description && (
-                    <p className="text-sm text-muted-foreground line-clamp-2">
-                      {blog.description}
-                    </p>
-                  )}
-                  
-                  <div className="flex flex-wrap gap-1">
-                    {blog.tags.map((tag) => (
-                      <Badge key={tag} variant="outline" className="text-xs border-primary/30">
-                        <Tag className="h-3 w-3 mr-1" />
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
+          {/* Two columns of boxes: the picture on the left, the words on the right */}
+          <div className="grid md:grid-cols-2 gap-4 mb-8">
+            {blogs.map(blog => (
+              <article key={blog.title} className="group relative flex items-center gap-4 rounded-lg border border-border bg-card/50 p-3 hover:border-primary hover:bg-card transition-colors duration-300">
+                <span className="w-32 sm:w-48 shrink-0 aspect-video overflow-hidden rounded-md"><img src={blog.image} alt="" loading="lazy" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" /></span>
+                <div className="min-w-0">
+                  <h3 className="text-base sm:text-lg text-foreground leading-snug"><CardLink href={blog.link}>{blog.title}</CardLink></h3>
+                  <p className="hidden sm:block text-sm text-muted-foreground mt-1 line-clamp-1">{blog.description}</p>
+                  <p className="text-xs text-muted-foreground mt-1.5"><span className="text-primary font-semibold">{blog.tags[0]}</span> · {blog.readTime} · {blog.date}</p>
                 </div>
-              </Card>
+              </article>
             ))}
           </div>
 
