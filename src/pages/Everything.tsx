@@ -4,7 +4,7 @@ import Bar from '@/site/Bar';
 import Dotted from '@/site/Dotted';
 import { day, kind, out } from '@/site/parts';
 
-const GROUPS: [Kind, string][] = [['compete', 'Contests'], ['share', 'Notebooks and datasets'], ['build', 'Projects'], ['teach', 'Classes, talks, juries'], ['write', 'Articles'], ['research', 'Papers and awards']];
+const GROUPS: [Kind, string][] = [['compete', 'Contests'], ['share', 'Notebooks and datasets'], ['build', 'Projects'], ['teach', 'Classes, talks, juries'], ['write', 'Writing'], ['research', 'Papers and awards']];
 const ALL = THINGS.map((t, i) => ({ t, i, text: [t.t, t.s, t.r, t.at, day(t.d)].join(' ').toLowerCase() })).reverse();
 const YEARS = [...new Set(ALL.map(o => o.t.d.slice(0, 4)))];
 

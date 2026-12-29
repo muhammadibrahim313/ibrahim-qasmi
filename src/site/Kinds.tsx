@@ -5,10 +5,10 @@ import { LINKS } from './texts';
 
 const KINDS: [Kind, string, string, string][] = [
   ['compete', 'contests', 'Kaggle competitions, hackathons and coding contests.', '#contests'],
-  ['share', 'notebooks and datasets', 'Free to use. My datasets reached number one in the world on Kaggle in June 2026.', LINKS.kaggle],
-  ['build', 'projects', 'Apps, agents and tools, all with their code.', '#projects'],
+  ['share', 'notebooks and datasets', 'Free to use. In June 2026 I was number one in the world in Kaggle Datasets.', LINKS.kaggle],
+  ['build', 'projects', 'Apps, agents and tools, from a contract reader to a Python package.', '#projects'],
   ['teach', 'classes, talks and juries', 'From one person on a call to 2,000 engineers.', '#teaching'],
-  ['write', 'articles', 'What worked, written down for the next person.', '#writing'],
+  ['write', 'articles and write-ups', 'What worked, written down for the next person.', '#writing'],
   ['research', 'papers and awards', 'One in Scientific Reports, seven preprints, four in review.', '#research'],
 ];
 
