@@ -311,9 +311,9 @@ h1 { text-wrap: balance; }
 .hero-thin a svg{display:inline;transition:translate .25s}
 .hero-thin a:hover svg{translate:.3rem 0}
 
-/* The letters and the hover effect of maggieappleton.com. Dark is the normal look: my dark blue, soft white text, one colour for links.
+/* The letters and the hover effect of maggieappleton.com. Dark is the normal look, as on her dark page: a warm black, soft grey text, one colour for links.
    data-accent on <html> changes that colour, data-mode="light" gives her cream paper */
-:root{--foreground:48 22% 95%;--card-foreground:48 22% 95%;--muted-foreground:45 6% 72%;--card:222 60% 8%;--border:222 30% 18%;--neon-glow:none;--primary:187 85% 50%;--accent:187 85% 50%;--ring:187 85% 50%;--hover:187 100% 74%}
+:root{--background:20 6% 10%;--foreground:40 5% 75%;--card:30 5% 13%;--card-foreground:40 5% 75%;--popover:30 5% 13%;--popover-foreground:40 5% 75%;--secondary:30 5% 18%;--secondary-foreground:40 5% 80%;--muted:30 5% 18%;--muted-foreground:40 4% 64%;--border:30 5% 22%;--input:30 5% 22%;--card-hover:30 5% 18%;--neon-glow:none;--primary:187 70% 50%;--primary-foreground:20 6% 10%;--accent:187 70% 50%;--accent-foreground:20 6% 10%;--ring:187 70% 50%;--hover:187 85% 70%}
 :root[data-accent=ice]{--primary:204 95% 74%;--accent:204 95% 74%;--ring:204 95% 74%;--hover:200 100% 88%}
 :root[data-accent=sage]{--primary:140 42% 66%;--accent:140 42% 66%;--ring:140 42% 66%;--hover:138 62% 81%}
 :root[data-accent=coral]{--primary:12 92% 70%;--accent:12 92% 70%;--ring:12 92% 70%;--hover:16 100% 83%}
@@ -334,3 +334,9 @@ main a:hover svg{translate:.2rem 0}
 .neon-border,.image-viewer{box-shadow:none}
 .hero-thin a:hover{color:hsl(var(--hover))}
 main :is(article,.group):hover :is(h3,h4) a{color:hsl(var(--hover))}
+/* No glow and no blue left over from the old look */
+main [class*=shadow-],main [class*=neon],#expandable-navbar>div,a[style*=box-shadow],button[class*=shadow-]{box-shadow:none!important}
+a[style*=box-shadow]{border-color:hsl(var(--border))!important}
+main .neon-border{border-color:hsl(var(--border))}
+main [class*=to-cyan-500\/]{background-image:none}
+.image-viewer::backdrop{background:rgb(16 15 14/.9)}
