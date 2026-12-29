@@ -340,3 +340,6 @@ main .group:hover .group-hover\:scale-110{--tw-scale-x:1.05;--tw-scale-y:1.05}
 @media (prefers-reduced-motion:reduce){#home *{animation:none!important}}
 /* Small grey text stays easy to read */
 main [class*=muted-foreground\/]{color:hsl(var(--muted-foreground))}
+/* A heading must not stop behind the fixed menu */
+main section[id]{scroll-margin-top:2.5rem}
+main div[id]{scroll-margin-top:7rem}
