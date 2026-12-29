@@ -49,11 +49,6 @@ export const JOURNEY: [string, string, string, string, string?][] = [
   ['30 May 2024', '3× Grandmaster', '18th', LP + '1stpakistani-88th-python-share-7201843356413444098-rF8B/'],
   ['4 June 2026', 'Number one', '1st', LP + 'rank-1-globally-on-kaggle-i-am-a-youngest-activity-7468230944433340419-kPrz'],
 ];
-/** the two days, as I posted them */
-export const DAYS = [
-  { t: '30 May 2024', text: 'Grandmaster in datasets, notebooks and discussions. The first from Pakistan, the 88th in the world.', p: 'grandmaster', w: 820, h: 486, alt: 'My Kaggle profile with three Grandmaster titles', to: LP + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
-  { t: '4 June 2026', text: 'Number one in the world in Datasets, with 27 gold medals.', p: 'first', w: 820, h: 429, alt: 'My Kaggle profile in first place of the datasets ranking', to: LP + 'rank-1-globally-on-kaggle-i-am-a-youngest-activity-7468230944433340419-kPrz' },
-];
 export const KAGGLE: Card[] = [
   { t: 'Social Media Extremism Detection', art: 'extremism', mark: 'cup', top: '1st of 164', text: 'Is a post extremist or not? It became our paper in Scientific Reports.', to: KW + 'social-media-extremism-detection-challenge/writeups/social-media-extremism-detection-1st-place-solut' },
   { t: 'NeuroGolf Championship 2026', art: 'golf', mark: 'silver', top: 'Silver, 26th of 2,963', text: 'The smallest neural networks that solve picture puzzles.', to: KC + 'neurogolf-2026', links: [['Write-up', KW + 'neurogolf-2026/writeups/neurogolf-26th-place-solution-writeup']] },
