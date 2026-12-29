@@ -9,7 +9,7 @@ const Education = () => {
       institution: "Bahauddin Zakariya University",
       location: "Multan, Pakistan",
       period: "2022 – 2027",
-      status: "In Progress",
+      status: "Four-year degree, expected in 2027",
       focus: "Artificial Intelligence, Data Science & Software Engineering",
       description: "Comprehensive program covering modern IT concepts with specialization in AI and data science technologies.",
       coursework: [
