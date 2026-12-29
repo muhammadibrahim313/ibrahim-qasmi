@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
-const TIMES = ['10 seconds', '1 minute', 'The whole story'];
+const TIMES = ['10 sec', '50 sec', '90 sec'];
 // Every number leads to its proof
 const FACTS: [string, string, string][] = [
   ['3×', 'Kaggle Grandmaster', '#kaggle-journey'],
@@ -44,8 +44,9 @@ const About = () => {
           )}
           {time === 2 && (
             <div>
-              <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
-                {YEARS.map(([y, t]) => <li key={y} className="border-t-2 border-primary pt-4"><h3 className="text-3xl text-foreground">{y}</h3><p className="mt-2 text-muted-foreground">{t}</p></li>)}
+              {/* One line through the years: it draws itself, then the dots come */}
+              <ol className="years relative grid sm:grid-cols-4 gap-x-8 gap-y-7 max-sm:pl-7">
+                {YEARS.map(([y, t], i) => <li key={y} className="relative sm:pt-9"><span aria-hidden="true" className="dot absolute top-2 -left-7 sm:top-0 sm:left-0 h-[15px] w-[15px] rounded-full border-2 border-primary bg-background" style={{ animationDelay: `${0.25 + i * 0.28}s` }} /><h3 className="text-3xl text-foreground">{y}</h3><p className="mt-1.5 text-muted-foreground">{t}</p></li>)}
               </ol>
               <a href="/news" className="group mt-7 inline-flex items-center gap-2 min-h-[44px] font-semibold text-primary hover:underline underline-offset-4">Read it month by month <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
             </div>
@@ -61,7 +62,6 @@ const About = () => {
             </a>
           ))}
         </div>
-        <a href="https://drive.google.com/file/d/1sLtg4vr4zjvbf39W14sOC_6MCJDpY7ni/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-colors"><FileText className="h-5 w-5" /> View my CV</a>
       </div>
     </section>
   );

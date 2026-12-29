@@ -363,3 +363,13 @@ main article.note{transition-property:transform,rotate,border-color!important}
 .thanks>path{animation-duration:.45s;animation-delay:.65s}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.written,.thanks>*{animation:none;opacity:1;stroke-dashoffset:0}}
+
+/* About me, the years: a line that draws itself, and a dot for every year */
+.years::before{content:'';position:absolute;background:linear-gradient(90deg,hsl(var(--primary)),hsl(var(--primary) / .25));left:7px;right:0;top:6.5px;height:2px;transform-origin:left;animation:years 1.3s cubic-bezier(.22,1,.36,1) both}
+@keyframes years{from{transform:scaleX(0)}}
+@media (max-width:639px){.years::before{right:auto;left:6.5px;top:16px;bottom:30px;width:2px;height:auto;background:hsl(var(--primary) / .5);transform-origin:top;animation-name:years-down}}
+@keyframes years-down{from{transform:scaleY(0)}}
+.years .dot{animation:dot .5s cubic-bezier(.34,1.56,.64,1) both}
+.years li:last-child .dot{background:hsl(var(--primary))}
+@keyframes dot{from{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){.years::before,.years .dot{animation:none}}
