@@ -30,17 +30,17 @@ const Hero = () => {
               </p>
               
               <div className="flex flex-wrap gap-3 items-center text-left lg:text-left">
-                <span className="text-base font-semibold">
+                <a href="#hackathon-wins" className="text-base font-semibold hover:underline underline-offset-4">
                   <span className="text-primary text-lg">7×</span> <span className="text-foreground">Hackathon Winner</span>
-                </span>
+                </a>
                 <span className="text-muted-foreground">•</span>
                 <a href="#kaggle-journey" className="text-base font-semibold hover:underline underline-offset-4">
                   <span className="text-primary text-lg">Rank #1</span> <span className="text-foreground">Globally on Kaggle</span>
                 </a>
                 <span className="text-muted-foreground">•</span>
-                <span className="text-base font-semibold">
+                <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer" className="text-base font-semibold hover:underline underline-offset-4">
                   <span className="text-primary text-lg">Top 0.1%</span> <span className="text-foreground">Topmate Mentor</span>
-                </span>
+                </a>
               </div>
               
               <p className="flex items-center gap-2.5 text-base text-foreground">
@@ -70,18 +70,6 @@ const Hero = () => {
           {/* Right Column - Profile Image (40%) */}
           <div className="lg:col-span-2 flex justify-center lg:justify-end order-first lg:order-last">
             <div className="relative group">
-              {/* Connecting Particles */}
-              <div className="absolute -left-20 top-1/2 transform -translate-y-1/2 hidden lg:block">
-                <div className="flex space-x-4">
-                  {Array.from({
-                  length: 5
-                }).map((_, i) => <div key={i} className="w-2 h-2 bg-primary/30 rounded-full animate-pulse" style={{
-                  animationDelay: `${i * 0.2}s`,
-                  animationDuration: '2s'
-                }} />)}
-                </div>
-              </div>
-
               {/* Image Container with Effects */}
               <div className="relative">
                 {/* Backdrop Blur */}
