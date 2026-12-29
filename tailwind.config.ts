@@ -21,7 +21,7 @@ export default {
 			fontFamily: {
 				inter: ['Inter', 'sans-serif'],
 				// the typeface of the whole site. The name of the class is from the first one
-				playfair: ['Bricolage Grotesque', 'system-ui', 'sans-serif'],
+				playfair: ['Hanken Grotesk', 'system-ui', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

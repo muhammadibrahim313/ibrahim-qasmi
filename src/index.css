@@ -1,3 +1,5 @@
+@font-face { font-family: 'Petrona'; src: url('./assets/petrona.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('./assets/hanken.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face {
   font-family: 'Bricolage Grotesque';
   src: url('./assets/bricolage.woff2') format('woff2');
@@ -277,3 +279,11 @@ button {
 .flow .stone { fill: #cfc6bb; }
 .flow .glass { fill: #b9803f; }
 .flow .brand { fill: #20242a; font-weight: 700; }
+
+/* Headlines in a fine book type, all other text in a calm plain one */
+h1, h2, h3, h4, h5, h6 { font-family: 'Petrona', Georgia, serif !important; font-weight: 500 !important; letter-spacing: -0.012em; line-height: 1.14; }
+h1 { font-weight: 400 !important; letter-spacing: -0.022em; line-height: 1.05 !important; }
+h1 span { background: none !important; color: hsl(var(--foreground)) !important; -webkit-text-fill-color: currentColor; }
+h1 ~ p, p.tracking-wider { letter-spacing: 0 !important; }
+:is(h1, h2, h3, h4, h5, h6) :is(span, a) { font-family: inherit !important; }
+h1 { text-wrap: balance; }
