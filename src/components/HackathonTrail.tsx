@@ -11,14 +11,18 @@ const onSite = [
     title: 'LLM x Law Hackathon @ Stanford #5',
     place: 'Stanford Law School, California',
     result: 'VC Track, 6 April 2025',
-    text: 'We entered Legal Buddy, which reads legal documents, finds the risks and answers questions about them. Our teammate was at Stanford, and the rest of us worked from Pakistan.',
+    text: 'We entered Legal Buddy, which reads legal documents, finds the risks and answers questions about them. Rosanna Mannan was there for the team, and three of us worked from Pakistan.',
     photos: [
-      { src: '/events/stanford-entry.jpg', full: '/events/stanford-legal-buddy.jpg', alt: 'Our entry in the project channel of the Stanford hackathon: LegalBuddy, VC Track, with the names of the team' },
+      { src: '/events/stanford-1.jpg', alt: 'Poster: LLM x Law Hackathon #5, April 6, 2025, at Stanford Law School' },
+      { src: '/events/stanford-2.jpg', alt: 'The prizes being announced in the hall at Stanford' },
+      { src: '/events/stanford-3.jpg', alt: 'Teams at work in a lecture room at Stanford Law School' },
     ],
     links: [
       { label: 'Code', href: REPO + 'legalbuddy-black-ponds-hack' },
       { label: 'Demo', href: 'https://legal-buddy-v3-frontend-deployed.vercel.app/' },
+      { label: 'Our entry', href: '/events/stanford-legal-buddy.jpg' },
       { label: 'Event page', href: 'https://law.stanford.edu/event/llm-x-law-hackathon-stanford-5/' },
+      { label: 'My post', href: 'https://lnkd.in/p/d3sZtV2d' },
     ],
   },
   {
@@ -119,16 +123,16 @@ const HackathonTrail = () => {
               {event.photos.map((photo, i) => (
                 <a
                   key={photo.src}
-                  href={'full' in photo ? photo.full : photo.src}
+                  href={photo.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`relative overflow-hidden ${event.photos.length === 1 ? 'col-span-3 row-span-2' : i === 0 ? 'col-span-2 row-span-2' : ''}`}
+                  className={`relative overflow-hidden ${i === 0 ? 'col-span-2 row-span-2' : ''}`}
                 >
                   <img
                     src={photo.src}
                     alt={photo.alt}
                     loading="lazy"
-                    className={`absolute inset-0 w-full h-full object-top hover:scale-105 transition-transform duration-500 ${event.photos.length === 1 ? 'object-contain bg-black' : 'object-cover'}`}
+                    className="absolute inset-0 w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                   />
                 </a>
               ))}
