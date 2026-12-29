@@ -6,9 +6,9 @@ const CHECK = 'https://quiz.ideagist.com/ideagist-certificate/?cert_hash=';
 // The first link also opens with a click on the box. No link means there is no public page or certificate
 const GROUPS: { title: string; list: Box[] }[] = [
   { title: 'Host', list: [
-    { name: 'WebMind Innovation Hackathon', role: 'Lead organiser, host and judge, 2025', text: 'My own hackathon about AI ideas for the web, with 256 participants.', links: [['Devpost', 'https://webmind-innovation-hackathon.devpost.com/'], ['Winners and judges', 'https://www.linkedin.com/posts/ibrahimqasmi313_webmindhackathon-innovation-ai-ugcPost-7386143640701632512--K0F/']] },
-    { name: 'OBSCURA', role: 'Host, 2026', text: 'A satellite AI competition, run on Kaggle and Devpost.', links: [['Kaggle', 'https://www.kaggle.com/competitions/obscura']] },
-    { name: 'StormCost', role: 'Co-host and judge, 2026', text: 'A language competition on Kaggle, with 35 teams.', links: [['Kaggle', 'https://www.kaggle.com/competitions/storm-cost/overview']] },
+    { name: 'WebMind Innovation Hackathon', role: 'Lead organiser, host and judge, 2025', text: 'My own hackathon about AI ideas for the web. 256 people took part, in tracks such as AI visibility, design analysis and web accessibility.', links: [['Devpost', 'https://webmind-innovation-hackathon.devpost.com/'], ['Winners and judges', 'https://www.linkedin.com/posts/ibrahimqasmi313_webmindhackathon-innovation-ai-ugcPost-7386143640701632512--K0F/']] },
+    { name: 'OBSCURA (Satellite AI Competition)', role: 'Host and organiser, 2026', text: 'Can AI read the air above a factory it has never seen? Teams predicted signals in the atmosphere from satellite data and wrote a research report. 65 people registered and 49 teams finished.', links: [['Kaggle', 'https://www.kaggle.com/competitions/obscura'], ['Devpost', 'https://obscura.devpost.com/'], ['Results and certificates', 'https://btaji-crew.ibrahimqasmi.com/competitions/obscura']] },
+    { name: 'StormCost (Storm Damage Prediction)', role: 'Co-host, organiser and judge, 2026', text: 'How much damage did a storm do? Models read the written report of a storm and predict the cost in dollars. 35 teams sent in 751 solutions.', links: [['Kaggle', 'https://www.kaggle.com/competitions/storm-cost/overview'], ['Results and certificates', 'https://btaji-crew.ibrahimqasmi.com/competitions/storm-cost']] },
   ] },
   { title: 'Judge', list: [
     { name: 'Teens in AI Global Challenge', role: 'Judge, 2026 to 2027', text: 'A challenge for young people who build with AI. Projects are due in February 2027.', links: [['Devpost', 'https://teens-in-ai.devpost.com/']] },
@@ -23,6 +23,10 @@ const GROUPS: { title: string; list: Box[] }[] = [
     { name: 'PEC Generative AI, Cohort 3', role: 'Trainer and mentor, August and September 2025', text: 'Six weeks with 2,000+ engineers, and a 48-hour hackathon of 65 teams.', links: [['Certificate', '/certificates/pec.jpg'], ['Check it', CHECK + 'd481db6de913a5f9']] },
   ] },
 ];
+
+// Counted from the roles above
+const times = (role: RegExp) => GROUPS.flatMap(g => g.list).filter(b => role.test(b.role)).length;
+const COUNTS: [number, string][] = [[times(/host/i), 'Host'], [times(/organiser/i), 'Organiser'], [times(/judge/i), 'Judge']];
 
 const Boxes = ({ list }: { list: Box[] }) => (
   <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${list.length === 2 ? '' : 'lg:grid-cols-3'}`}>
@@ -43,13 +47,16 @@ const CommunityLeadership = () => {
   return (
     <section id="community-leadership" className="py-12 sm:py-16 md:py-20 px-3 sm:px-6 lg:px-8 bg-card/20">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-primary to-cyan-400 bg-clip-text text-transparent">
             Community Leadership
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
             Building and empowering the tech community
           </p>
+          <ul className="flex justify-center gap-3 sm:gap-4 mt-6">
+            {COUNTS.map(([n, role]) => <li key={role} className="rounded-lg border border-border bg-card/50 px-4 sm:px-6 py-2.5"><span className="text-2xl font-bold text-primary">{n}×</span> <span className="text-foreground">{role}</span></li>)}
+          </ul>
         </div>
 
         {GROUPS.map(({ title, list }) => (
