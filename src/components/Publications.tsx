@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
+type Publication = { title: string; authors: string; date: string; publisher: string; tags: string[]; description: string; link: string; reviewed?: boolean; also?: { text: string; link: string } };
+
 const Publications = () => {
   const publications = [
     {
@@ -107,6 +109,7 @@ const Publications = () => {
                   <span>{pub.authors}</span>
                 </div>
 
+                      {pub.reviewed && <Badge className="bg-primary text-primary-foreground">Published, peer reviewed</Badge>}
                 <p className="text-sm text-muted-foreground/90 leading-relaxed mb-4 flex-1">
                   {pub.description}
                 </p>
