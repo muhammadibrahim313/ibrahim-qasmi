@@ -47,6 +47,7 @@ const Publications = () => {
       description:
         "My report on the AI for Children Challenge at CVPR 2026. A temporal convolutional network predicts gait subtypes from multi-view pose sequences, and an ensemble on clinical features predicts 34 EVGS labels per child. In the organisers' final evaluation it came 2nd of 7 teams in gait scoring and 4th overall. Their CVPR workshop paper describes the method.",
       link: "https://engrxiv.org/preprint/view/7975/version/10268",
+      also: { text: "The organisers' paper", link: "https://arxiv.org/abs/2608.00356" },
     },
     {
       title: "How Robust Are ECG Image Digitizers to Image Damage? A Per-Type, Per-Method Study",
