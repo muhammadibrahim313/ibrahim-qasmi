@@ -9,6 +9,7 @@ import Blogs from '@/components/Blogs';
 import Testimonials from '@/components/Testimonials';
 import Recommendations from '@/components/Recommendations';
 import Experience from '@/components/Experience';
+import News from '@/components/News';
 import Achievements from '@/components/Achievements';
 import Education from '@/components/Education';
 import MentorshipVolunteering from '@/components/MentorshipVolunteering';
@@ -27,6 +28,7 @@ const Index = () => {
       <main id="main-content" className="pt-20">
         <div id="home"><Hero /></div>
         <div id="about"><About /></div>
+        <News />
         <Achievements />
         <div id="skills"><Skills /></div>
         <div id="projects"><Projects /></div>
