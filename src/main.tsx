@@ -1,5 +1,4 @@
-import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
-import './index.css'
+import { start } from './start';
+import Index from './pages/Index';
 
-createRoot(document.getElementById("root")!).render(<App />);
+start(<Index />);
