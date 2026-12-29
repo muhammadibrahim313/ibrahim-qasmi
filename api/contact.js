@@ -23,7 +23,8 @@ export async function POST(request) {
   // The question box on /thoughts: name and email are not needed there
   const question = data.kind === 'question';
   const name = line(data.name, 100) || (question ? 'Someone' : ''), email = line(data.email, 200), message = String(data.message ?? '').trim().slice(0, 5000);
-  const topic = question ? 'Question for the thoughts page' : TOPICS.includes(data.topic) ? data.topic : 'A question';
+  const about = question ? line(data.about, 200) : '';
+  const topic = question ? (about ? 'Reply to a thought' : 'Question for the thoughts page') : TOPICS.includes(data.topic) ? data.topic : 'A question';
   if (!name || message.length < (question ? 5 : 10) || !(question && !email) && !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(email)) return answer(422, { error: 'incomplete' });
 
   if (!process.env.RESEND_API_KEY) return answer(503, { error: 'not set up' });
@@ -32,7 +33,7 @@ export async function POST(request) {
       method: 'POST',
       headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json' },
       // Plain text only, so nothing a visitor writes can act as a page
-      body: JSON.stringify({ from: FROM, to: [TO], ...(email && { reply_to: email }), subject: `${topic}: ${name}`, text: `${message}\n\n${name}\n${email}` }),
+      body: JSON.stringify({ from: FROM, to: [TO], ...(email && { reply_to: email }), subject: `${topic}: ${name}`, text: `${about ? `About: ${about}\n\n` : ''}${message}\n\n${name}\n${email || 'No email address'}` }),
     });
     if (sent.ok) return answer(200, { ok: true });
     console.error('Resend answered', sent.status);
