@@ -1,5 +1,5 @@
 # robots.txt for ibrahimqasmi.com
-# Muhammad Ibrahim Qasmi - Youngest 3x Kaggle Grandmaster (#4 Global)
+# Muhammad Ibrahim Qasmi - 3x Kaggle Grandmaster, data scientist and researcher
 
 User-agent: *
 Allow: /
