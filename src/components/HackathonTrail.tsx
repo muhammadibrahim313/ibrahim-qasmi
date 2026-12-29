@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, Baby, Banana, Clapperboard, ArrowUpRight, Github, GraduationCap, HeartHandshake, HeartPulse, Landmark, Megaphone, MessageCircle, MapPin, Network, PenLine, RadioTower, Rocket, Satellite, ScanLine, Scale, SlidersHorizontal, Target, Trophy, Users, Video, Waves, ChartColumn, type LucideIcon } from 'lucide-react';
+import { Award, Baby, Banana, Clapperboard, ChevronDown, Github, GraduationCap, HeartHandshake, HeartPulse, Landmark, Megaphone, MessageCircle, MapPin, Network, PenLine, RadioTower, Rocket, Satellite, ScanLine, Scale, SlidersHorizontal, Target, Trophy, Users, Video, Waves, ChartColumn, type LucideIcon } from 'lucide-react';
 import lablabLogo from '@/assets/lablab-logo.png';
 import { BRAND, LOGOS } from '@/data/logos';
 import { Badge } from '@/components/ui/badge';
@@ -112,6 +112,7 @@ const FEW = 6;
 
 const HackathonTrail = () => {
   const [open, setOpen] = useState<string[]>([]);
+  const toggle = (name: string) => setOpen(open.includes(name) ? open.filter(n => n !== name) : [...open, name]);
   // The page is drawn by React, so a link to #hackathons has to be followed once the section exists.
   useEffect(() => {
     if (window.location.hash === '#hackathons') {
@@ -161,10 +162,9 @@ const HackathonTrail = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
                   >
-                    {link.label}
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <span className="grow-line">{link.label}</span>
                   </a>
                 ))}
               </div>
@@ -185,18 +185,18 @@ const HackathonTrail = () => {
         { name: 'Devpost, Kaggle and others', logo: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-7 w-7" style={{ color: BRAND.Devpost }}><path d={LOGOS.Devpost} /></svg>, link: 'https://devpost.com/oppoibrahim23', linkText: 'My Devpost profile', list: elsewhere },
       ].map((group) => (
       <div key={group.name} className="mb-6 overflow-hidden rounded-xl border border-border bg-card/40">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border bg-primary/10 px-4 sm:px-5 py-3">
-        <h4 className="flex items-center gap-3 text-xl">{group.logo}{group.name}</h4>
-        {group.link && (
-          <a href={group.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-            {group.linkText}
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        )}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border bg-primary/10 pl-4 sm:pl-5 pr-3 py-2">
+        <h4 className="text-xl">
+          <button type="button" aria-expanded={open.includes(group.name)} onClick={() => toggle(group.name)} className="group/list flex items-center gap-3 min-h-[44px] text-left hover:text-primary transition-colors duration-300">
+            {group.logo}{group.name}
+            <span className="flex items-center gap-1.5 rounded-full border border-primary/40 px-3 py-1 text-sm font-semibold text-primary group-hover/list:bg-primary group-hover/list:text-primary-foreground transition-colors duration-300">{group.list.length} <ChevronDown className={`h-4 w-4 transition-transform duration-500 ease-out ${open.includes(group.name) ? 'rotate-180' : ''}`} aria-hidden="true" /></span>
+          </button>
+        </h4>
+        <a href={group.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-2 text-sm font-semibold text-primary"><span className="grow-line">{group.linkText}</span></a>
       </div>
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 px-2 sm:px-3">
         {group.list.slice(0, open.includes(group.name) ? undefined : FEW).map((h) => (
-          <li key={h.event} className="flex items-start gap-3 py-3 px-2 border-b border-border hover:bg-primary/5 transition-colors duration-300">
+          <li key={h.event} className="flex items-start gap-3 py-3 px-2 border-b border-border hover:bg-primary/5 transition-colors duration-300 animate-in fade-in duration-500">
             {(() => { const Icon = ICONS[h.repo ?? ''] ?? Trophy; return <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>; })()}
             <span className="flex-1 min-w-0 text-sm sm:text-base">
               {h.event}
@@ -225,9 +225,7 @@ const HackathonTrail = () => {
           </li>
         ))}
       </ul>
-      <button type="button" aria-expanded={open.includes(group.name)} aria-label={`${open.includes(group.name) ? 'Show less' : 'See all'}: ${group.name}`} onClick={() => setOpen(open.includes(group.name) ? open.filter((n) => n !== group.name) : [...open, group.name])} className="mx-4 sm:mx-5 my-1 min-h-[48px] text-primary font-semibold hover:underline underline-offset-4">
-        {open.includes(group.name) ? 'Show less' : `See all ${group.list.length}`}
-      </button>
+      <button type="button" aria-expanded={open.includes(group.name)} aria-label={`${open.includes(group.name) ? 'Show less' : 'See all'}: ${group.name}`} onClick={() => toggle(group.name)} className="mx-4 sm:mx-5 my-1 min-h-[48px] text-primary font-semibold"><span className="grow-line">{open.includes(group.name) ? 'Show less' : `See all ${group.list.length}`}</span></button>
       </div>
       ))}
       <p className="text-sm text-muted-foreground">
