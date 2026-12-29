@@ -311,17 +311,26 @@ h1 { text-wrap: balance; }
 .hero-thin a svg{display:inline;transition:translate .25s}
 .hero-thin a:hover svg{translate:.3rem 0}
 
-/* The page in the colours of maggieappleton.com: cream paper, dark grey text, sea blue where she has pink */
+/* The letters and the hover effect of maggieappleton.com. Dark is the normal look: my dark blue, soft white text, one colour for links.
+   data-accent on <html> changes that colour, data-mode="light" gives her cream paper */
+:root{--foreground:48 22% 95%;--card-foreground:48 22% 95%;--muted-foreground:45 6% 72%;--card:222 60% 8%;--border:222 30% 18%;--neon-glow:none;--primary:187 85% 50%;--accent:187 85% 50%;--ring:187 85% 50%;--hover:187 100% 74%}
+:root[data-accent=ice]{--primary:204 95% 74%;--accent:204 95% 74%;--ring:204 95% 74%;--hover:200 100% 88%}
+:root[data-accent=sage]{--primary:140 42% 66%;--accent:140 42% 66%;--ring:140 42% 66%;--hover:138 62% 81%}
+:root[data-accent=coral]{--primary:12 92% 70%;--accent:12 92% 70%;--ring:12 92% 70%;--hover:16 100% 83%}
 @font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(./assets/lato-700.woff2) format('woff2')}
-:root{--background:48 22% 95.5%;--foreground:60 1% 21%;--card:48 45% 98%;--card-foreground:60 1% 21%;--popover:48 45% 98%;--popover-foreground:60 1% 21%;--primary:191 100% 28%;--primary-foreground:0 0% 100%;--accent:187 96% 37%;--accent-foreground:0 0% 100%;--secondary:24 9% 89%;--secondary-foreground:60 1% 21%;--muted:24 9% 89%;--muted-foreground:60 3% 32%;--border:60 3% 85%;--input:60 3% 85%;--ring:191 100% 28%;--card-hover:24 9% 89%;--neon-glow:none}
+:root[data-mode=light]{--background:48 22% 95.5%;--foreground:60 1% 21%;--card:48 45% 98%;--card-foreground:60 1% 21%;--popover:48 45% 98%;--popover-foreground:60 1% 21%;--primary:191 100% 28%;--primary-foreground:0 0% 100%;--accent:187 96% 37%;--accent-foreground:0 0% 100%;--secondary:24 9% 89%;--secondary-foreground:60 1% 21%;--muted:24 9% 89%;--muted-foreground:60 3% 32%;--border:60 3% 85%;--input:60 3% 85%;--ring:191 100% 28%;--card-hover:24 9% 89%;--hover:187 96% 37%}
+:root[data-mode=light][data-accent=ice]{--primary:212 75% 40%;--hover:208 85% 52%}
+:root[data-mode=light][data-accent=sage]{--primary:150 50% 27%;--hover:145 50% 38%}
+:root[data-mode=light][data-accent=coral]{--primary:10 65% 42%;--hover:10 80% 54%}
 body,p,span,div,a,li,button{font-family:Lato,sans-serif!important}
 body{color:hsl(var(--foreground))}
 h1,h2,h3,h4,h5,h6{font-family:Philosopher,Georgia,serif!important;font-weight:400!important;letter-spacing:0}
 h2,h2 span{background:none!important;color:hsl(var(--foreground))!important;-webkit-text-fill-color:currentColor}
 section>div h2{font-size:clamp(2.1rem,3.9vw,3.5rem)!important}
 main a{transition:color .18s}
-main a:not([class*=bg-primary]):hover{color:#04a5bb}
+main a:not([class*=bg-primary]):hover{color:hsl(var(--hover))}
 main a svg{transition:translate .3s,color .3s}
 main a:hover svg{translate:.2rem 0}
 .neon-border,.image-viewer{box-shadow:none}
-.hero-thin a:hover{color:#04a5bb}
+.hero-thin a:hover{color:hsl(var(--hover))}
+main :is(article,.group):hover :is(h3,h4) a{color:hsl(var(--hover))}
