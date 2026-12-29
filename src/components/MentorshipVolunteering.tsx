@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 const MentorshipVolunteering = () => {
-  const mentorshipActivities: { title: string; role: string; organization: string; duration: string; topics: string[]; impact: string; icon: JSX.Element; link: string; linkText: string; seal?: { src: string; alt: string } }[] = [
+  const mentorshipActivities: { title: string; role: string; organization: string; duration: string; topics: string[]; impact: string; icon: JSX.Element; link: string; linkText: string; seal?: { src: string; alt: string }; second?: { href: string; text: string } }[] = [
     {
       title: "Data Structures & Algorithms Bootcamp",
       role: "Moderator & Trainer",
@@ -30,10 +30,10 @@ const MentorshipVolunteering = () => {
     },
     {
       title: "Python for Beginners",
-      role: "Lead Instructor",
+      role: "Trainer & Moderator",
       organization: "I Code Guru",
-      duration: "4 weeks foundational course",
-      topics: ["Python basics", "OOP", "Projects"],
+      duration: "4 weeks, November and December 2025",
+      topics: ["Python basics", "Strings", "Small projects"],
       impact: "30+ beginners started coding journey",
       icon: <Brain className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/Python-for-beginners-bootcamp-iCodeGuru",
@@ -83,6 +83,29 @@ const MentorshipVolunteering = () => {
       icon: <Users className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/btaji-crew-research-lab",
       linkText: "Slides and Recordings"
+    },
+    {
+      title: "Latest Trends in Technology 2025",
+      role: "Guest Speaker",
+      organization: "UET Lahore and ITU",
+      duration: "September and October 2025",
+      topics: ["Generative AI", "AI agents", "Workflows"],
+      impact: "With IEEE Women in Engineering and Women in STEM Pakistan",
+      icon: <Video className="h-6 w-6" />,
+      link: "/certificates/uet.jpg",
+      linkText: "UET Certificate",
+      second: { href: "/certificates/itu.jpg", text: "ITU Certificate" }
+    },
+    {
+      title: "Python Deep Dive, Final Week",
+      role: "Trainer",
+      organization: "I Code Guru",
+      duration: "One project a day, for five days",
+      topics: ["Classes and objects", "Git and GitHub", "Streamlit"],
+      impact: "Finance tracker, weather checker, QR code maker",
+      icon: <Brain className="h-6 w-6" />,
+      link: "https://github.com/muhammadibrahim313/Python-Deep-Dive-Course",
+      linkText: "Course Materials"
     }
   ];
 
@@ -151,11 +174,19 @@ const MentorshipVolunteering = () => {
                   <div className="mt-auto pt-2">
                     <Button asChild variant="outline" size="sm" className="w-full border-primary/20 hover:bg-primary/10">
                       <a href={activity.link} target="_blank" rel="noopener noreferrer">
-                        <Github className="mr-2 h-4 w-4" />
+                        {activity.link.includes("github.com") && <Github className="mr-2 h-4 w-4" />}
                         {activity.linkText}
                         <ExternalLink className="ml-2 h-3 w-3" />
                       </a>
                     </Button>
+                    {activity.second && (
+                      <Button asChild variant="outline" size="sm" className="w-full mt-2 border-primary/20 hover:bg-primary/10">
+                        <a href={activity.second.href} target="_blank" rel="noopener noreferrer">
+                          {activity.second.text}
+                          <ExternalLink className="ml-2 h-3 w-3" />
+                        </a>
+                      </Button>
+                    )}
                   </div>
                 </div>
               </CardContent>
