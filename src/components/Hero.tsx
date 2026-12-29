@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import AnimatedGridBackground from './AnimatedGridBackground';
 import profileImage from '@/assets/profile-image.png';
 const Hero = () => {
-  return <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 sm:pt-6 pb-16">
+  return <section id="home" className="relative min-h-screen flex items-center justify-center overflow-x-clip pt-16 sm:pt-6 pb-16">
       {/* Animated Grid Background */}
       <AnimatedGridBackground />
 
