@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/news", "destination": "/news.html" }]
+  "rewrites": [
+    { "source": "/news", "destination": "/news.html" },
+    { "source": "/thoughts", "destination": "/thoughts.html" }
+  ]
 }
