@@ -1,5 +1,10 @@
 import MoreList from '@/components/MoreList';
 import SiteLink from '@/components/SiteLink';
+import bluWhale from '@/assets/companies/blu-whale-studios.webp';
+import grinda from '@/assets/companies/grinda.webp';
+
+// The logos are the ones on the companies' own websites
+const LOGO: Record<string, string> = { 'Blu Whale Studios': bluWhale, 'Grinda.ai': grinda };
 const Experience = () => {
   const experiences = [
     {
@@ -88,7 +93,7 @@ const Experience = () => {
                 <div>
                   <p className="text-primary font-semibold">{job.period}</p>
                   <h3 className="text-3xl lg:text-[2.4rem] text-foreground mt-2 leading-tight">{job.title}</h3>
-                  <p className="text-lg text-foreground mt-2">{job.company}, {job.location}</p>
+                  <p className="flex items-center gap-3 text-lg text-foreground mt-4">{LOGO[job.company] && <img src={LOGO[job.company]} alt="" className="h-12 w-12 rounded-lg" />}<span>{job.company}, {job.location}</span></p>
                   <p className="text-muted-foreground mt-3">{job.description}</p>
                   {job.website && <SiteLink href={job.website} />}
                 </div>
@@ -103,7 +108,7 @@ const Experience = () => {
                 <article key={job.company} className="flex flex-col rounded-lg border border-border bg-card/50 p-5 hover:border-primary transition-colors duration-500">
                   <p className="text-sm text-primary font-semibold">{job.period}</p>
                   <h3 className="text-xl text-foreground mt-1">{job.title}</h3>
-                  <p className="text-foreground">{job.company}</p>
+                  <p className="flex items-center gap-2.5 min-h-[2rem] text-foreground">{LOGO[job.company] && <img src={LOGO[job.company]} alt="" loading="lazy" className="h-7 w-7 rounded" />}{job.company}</p>
                   <p className="text-sm text-muted-foreground mt-2 md:min-h-[8.75rem] lg:min-h-[6.25rem] xl:min-h-[5rem]">{job.description}</p>
                   <div className="pt-2">
                     {job.website ? <SiteLink href={job.website} /> : <span className="hidden md:block h-11" />}
