@@ -30,6 +30,7 @@ import networkLogTranslatorImg from '@/assets/projects/network-log-translator.jp
 import spotConnectImg from '@/assets/projects/spot-connect.jpg';
 import nemotronImg from '@/assets/projects/nemotron.jpg';
 import agentForceImg from '@/assets/projects/agent-force.jpg';
+import techflowImg from '@/assets/projects/techflow-ai.jpg';
 
 // Kaggle project images — card 1 keeps NCAA art, cards 2–16 use curated Unsplash photos
 import ncaaMarchMadness from '@/assets/kaggle-ncaa-2026.webp';
@@ -375,6 +376,18 @@ const Projects = () => {
         github: "https://github.com/muhammadibrahim313/Nvidia-ODSC-Hackathon"
       },
       image: nemotronImg
+    },
+    {
+      title: "TechFlow AI",
+      domain: "Business & Productivity",
+      platform: "Devpost",
+      event: "AI Innovation Challenge",
+      description: "Shopping on WhatsApp by voice note, in your own language. This dashboard shows how the idea works",
+      techStack: ["Python", "Streamlit", "Whisper", "Twilio"],
+      links: {
+        github: "https://github.com/muhammadibrahim313/Tech-Flow-ai"
+      },
+      image: techflowImg
     },
     {
       title: "Agent Force",
