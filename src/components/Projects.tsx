@@ -384,7 +384,8 @@ const Projects = () => {
       title: "TechFlow AI",
       domain: "Business & Productivity",
       platform: "Devpost",
-      event: "AI Innovation Challenge",
+      achievement: "🏆 Winner",
+      event: "AsterHacks 2025",
       description: "Shopping on WhatsApp by voice note, in your own language. This dashboard shows how the idea works",
       techStack: ["Python", "Streamlit", "Whisper", "Twilio"],
       links: {
