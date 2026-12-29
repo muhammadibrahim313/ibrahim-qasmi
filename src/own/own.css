@@ -278,7 +278,7 @@ main { min-width: 0; padding: 0 clamp(18px, 4.4vw, 64px) 90px; max-width: 1300px
 /* Tablet: the tabs move to the top */
 @media (max-width: 1179px) {
   .own { display: block; }
-  .rail { position: sticky; z-index: 20; height: 60px; flex-direction: row; align-items: center; gap: 14px; padding: 0 clamp(14px, 3vw, 28px); border: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: blur(10px); overflow: visible; }
+  .rail { position: sticky; z-index: 20; height: 60px; flex-direction: row; align-items: center; gap: 14px; padding: 0 clamp(14px, 3vw, 28px); border: 0; border-bottom: 1px solid var(--line); background: var(--bg); overflow: visible; }
   .rail .home { width: 58px; margin: 0; flex: none; }
   .rail nav { position: relative; flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #0000, #000 14px calc(100% - 22px), #0000); mask: linear-gradient(90deg, #0000, #000 14px calc(100% - 22px), #0000); padding: 0 16px; }
   .rail nav a, .rail nav a.next { margin: 0; flex: none; gap: 8px; padding: 9px 13px 9px 10px; border-radius: 8px; white-space: nowrap; }
