@@ -45,6 +45,7 @@
 ## Links
 
 - Website: https://ibrahimqasmi.com
+- Everything he has done, one line each, with dates and proof: https://ibrahimqasmi.com/everything
 - Research: https://research.ibrahimqasmi.com
 - Kaggle work: https://kaggle.ibrahimqasmi.com
 - LinkedIn: https://www.linkedin.com/in/ibrahimqasmi313/
