@@ -82,7 +82,7 @@ const Achievements = () => {
     {
       title: "Women's Health Hackathon",
       result: "🥈 2nd Place",
-      description: "🥈 2nd Place with Team B-taji at the first Women's Health Hackathon, run by Auvra and Project Hysterica. We entered PeriodCare. The organisers wrote: “Impressed us with their understanding and efforts of breaking period stigma.”",
+      description: "🥈 2nd Place with Team B-taji at the first Women's Health Hackathon, run by Auvra and Project Hysterica. We built HerPeriod, which tracks the cycle and mood and helps to find a doctor or pharmacy. The organisers wrote: “Impressed us with their understanding and efforts of breaking period stigma.”",
       href: "/certificates/womens-health-result.jpg",
       image: womensHealthImage,
       icon: <Award className="h-5 w-5" />
