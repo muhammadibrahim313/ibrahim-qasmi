@@ -39,23 +39,27 @@ const onSite = [
   },
 ];
 
-/** Every LabLab.ai hackathon with a certificate, and what came out of it. */
-const lablab: { event: string; built?: string; repo?: string; result?: string }[] = [
-  { event: 'Build Fast, Ship Fast with Replit & Cursor', result: '1st place' },
-  { event: 'AIstronauts: Space Agents on a Mission', built: 'Humans to Mars', repo: 'Humans-to-Mars', result: '2nd place' },
-  { event: 'Co-Creating with GPT-5', built: 'Aurora AI', repo: 'aurora-ai', result: 'Most liked post' },
-  { event: 'Aria & Allegro Multimodal Hackathon', built: 'Pulse & Prism', repo: 'aria-and-allegro-hackathon', result: 'Top 6' },
-  { event: 'Internet of Agents @ Solana Skyline', built: 'Agent Force', repo: 'Agent-Force-' },
-  { event: 'Trae AI IDE: Zero Limits', built: 'Third Chair', repo: 'Third-Chair' },
-  { event: 'Fall in Love with DeepSeek', built: 'Deep Love', repo: 'Deep-Love' },
-  { event: 'AI for Connectivity II: Resilient Networks', built: 'SPOT Connect', repo: 'SPOT-CONNECT' },
-  { event: 'AI for Connectivity', built: 'Network Log Translator', repo: 'Network-Log-Translator' },
-  { event: 'Edge Runners 3.2', built: 'TeleGuide', repo: 'TeleGuide' },
-  { event: 'Generative AI Hackathon with IBM Granite', built: 'OmniBoost', repo: 'OmniBoost' },
-  { event: 'IBM watsonx Assistant', built: 'EduNexus', repo: 'EDUNEXUS-2.0' },
-  { event: 'AI Agents Hack with LabLab and MindsDB', built: 'DataVue', repo: 'DataVue' },
-  { event: 'Reasoning with o1', built: 'Legal Buddy', repo: 'LegalBuddy_o1' },
-  { event: 'Generative AI Hackathon with IBM watsonx' },
+type Entry = { event: string; cert?: string; built?: string; repo?: string; result?: string };
+
+const LABLAB = 'https://lablab.build/u/@qasmi92';
+
+/** LabLab.ai hackathons. `cert` is the name of the event on the public certificate page. */
+const lablab: Entry[] = [
+  { event: 'Build Fast, Ship Fast with Replit & Cursor', cert: 'replit-and-cursor-hackathon', result: '1st place' },
+  { event: 'AIstronauts: Space Agents on a Mission', cert: 'aistronauts-space-agents-on-a-mission', built: 'Humans to Mars', repo: 'Humans-to-Mars', result: '2nd place' },
+  { event: 'Co-Creating with GPT-5', cert: 'co-creating-with-gpt-5', built: 'Aurora AI', repo: 'aurora-ai', result: 'Most liked post' },
+  { event: 'Aria & Allegro Multimodal Hackathon', cert: 'aria-multimodal-hackathon', built: 'Pulse & Prism', repo: 'aria-and-allegro-hackathon', result: 'Top 6' },
+  { event: 'Internet of Agents @ Solana Skyline', cert: 'internet-of-agents', built: 'Agent Force', repo: 'Agent-Force-' },
+  { event: 'Trae AI IDE: Zero Limits', cert: 'code-craft-ai-x-dev-hackathon', built: 'Third Chair', repo: 'Third-Chair' },
+  { event: 'Fall in Love with DeepSeek', cert: 'fall-in-love-with-deepseek', built: 'Deep Love', repo: 'Deep-Love' },
+  { event: 'AI for Connectivity II: Resilient Networks', cert: 'ai-for-connectivity-hackathon-building-resilient-networks', built: 'SPOT Connect', repo: 'SPOT-CONNECT' },
+  { event: 'AI for Connectivity', cert: 'ai-for-connectivity-hackathon', built: 'Network Log Translator', repo: 'Network-Log-Translator' },
+  { event: 'Edge Runners 3.2', cert: 'edge-runners-3-point-2', built: 'TeleGuide', repo: 'TeleGuide' },
+  { event: 'Generative AI Hackathon with IBM Granite', cert: 'generative-ai-hackathon-with-ibm-granite', built: 'OmniBoost', repo: 'OmniBoost' },
+  { event: 'IBM watsonx Assistant', cert: 'ibm-watsonx-assistant', built: 'EduNexus', repo: 'EDUNEXUS-2.0' },
+  { event: 'AI Agents Hack with LabLab and MindsDB', cert: 'ai-agents-hack-with-lablab-and-mindsdb', built: 'DataVue', repo: 'DataVue' },
+  { event: 'Reasoning with o1', cert: 'strawberry-reasoning-with-o1', built: 'Legal Buddy', repo: 'LegalBuddy_o1' },
+  { event: 'Generative AI Hackathon with IBM watsonx', cert: 'ibm-watsonx-challenge' },
 ];
 
 const HackathonTrail = () => {
@@ -132,7 +136,16 @@ const HackathonTrail = () => {
           <li key={h.event} className="flex items-baseline justify-between gap-4 py-3 border-b border-border">
             <span className="text-sm sm:text-base">
               {h.event}
-              {h.result && <span className="block text-xs font-semibold text-primary mt-0.5">{h.result}</span>}
+              {(h.result || h.cert) && (
+                <span className="block text-xs mt-0.5">
+                  {h.result && <span className="font-semibold text-primary mr-3">{h.result}</span>}
+                  {h.cert && (
+                    <a href={`${LABLAB}/ai-hackathons/${h.cert}/certificate`} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline underline-offset-2 hover:text-primary" aria-label={`Certificate: ${h.event}`}>
+                      Certificate
+                    </a>
+                  )}
+                </span>
+              )}
             </span>
             {h.repo && (
               <a
