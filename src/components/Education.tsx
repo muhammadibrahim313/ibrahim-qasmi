@@ -1,6 +1,3 @@
-import { GraduationCap, Calendar, MapPin, BookOpen } from 'lucide-react';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 
 const Education = () => {
   const education: { degree: string; institution: string; location: string; period: string; status: string; focus: string; description: string; coursework?: string[]; achievements?: string[]; link?: [string, string] }[] = [
@@ -68,81 +65,29 @@ const Education = () => {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto space-y-6">
-            {education.map((edu, index) => (
-              <Card 
-                key={edu.degree} 
-                className="p-6 card-hover neon-border slide-up relative"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {/* Timeline indicator */}
-                <div className="absolute left-0 top-6 w-1 h-20 bg-primary rounded-full"></div>
-                
-                <div className="ml-8 space-y-4">
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                    <div>
-                      <h3 className="text-xl font-semibold text-foreground">
-                        {edu.degree}
-                      </h3>
-                      <p className="text-lg text-primary font-medium">
-                        {edu.institution}
-                      </p>
-                    </div>
-                    <Badge className="bg-primary/10 text-primary self-start">
-                      {edu.status}
-                    </Badge>
-                  </div>
-                  
-                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="h-4 w-4" />
-                      {edu.period}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <MapPin className="h-4 w-4" />
-                      {edu.location}
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-2 text-sm">
-                    <BookOpen className="h-4 w-4 text-primary" />
-                    <span className="text-primary font-medium">Focus: {edu.focus}</span>
-                  </div>
-                  
-                  <p className="text-muted-foreground">
-                    {edu.description}
-                  </p>
-                  
-                  {edu.link && <a href={edu.link[1]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4">{edu.link[0]}</a>}
-
-                  {edu.coursework && edu.achievements && <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="text-sm font-semibold text-foreground mb-2">Key Coursework:</h4>
-                      <ul className="space-y-1">
-                        {edu.coursework.map((course, idx) => (
-                          <li key={idx} className="text-sm text-muted-foreground flex items-start">
-                            <span className="text-primary mr-2">•</span>
-                            {course}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    
-                    <div>
-                      <h4 className="text-sm font-semibold text-foreground mb-2">Achievements:</h4>
-                      <ul className="space-y-1">
-                        {edu.achievements.map((achievement, idx) => (
-                          <li key={idx} className="text-sm text-muted-foreground flex items-start">
-                            <span className="text-primary mr-2">•</span>
-                            {achievement}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>}
+          <div className="max-w-6xl mx-auto space-y-4">
+            {education.slice(0, 1).map(edu => (
+              <article key={edu.degree} className="grid lg:grid-cols-[1.15fr_1fr] gap-x-12 gap-y-6 rounded-xl border border-border bg-card/50 p-6 sm:p-9 hover:border-primary transition-colors duration-500">
+                <div>
+                  <p className="text-primary font-semibold">{edu.period} · {edu.status}</p>
+                  <h3 className="text-3xl lg:text-[2.4rem] text-foreground mt-2 leading-tight">{edu.degree}</h3>
+                  <p className="text-lg text-foreground mt-2">{edu.institution}, {edu.location}</p>
+                  <p className="text-muted-foreground mt-3">{edu.focus}</p>
                 </div>
-              </Card>
+                <ul className="flex flex-wrap content-center gap-2">{edu.coursework?.map(c => <li key={c} className="rounded bg-muted/60 px-3 py-1.5 text-sm text-foreground">{c}</li>)}</ul>
+              </article>
             ))}
+            <div className="grid md:grid-cols-2 gap-4">
+              {education.slice(1).map(edu => (
+                <article key={edu.degree} className="flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary transition-colors duration-500">
+                  <p className="text-sm text-primary font-semibold">{edu.period} · {edu.status}</p>
+                  <h3 className="text-xl text-foreground mt-1">{edu.degree}</h3>
+                  <p className="text-foreground">{edu.institution}</p>
+                  <p className="text-sm text-muted-foreground mt-2">{edu.description}</p>
+                  {edu.link && <a href={edu.link[1]} target="_blank" rel="noopener noreferrer" className="self-start inline-flex items-center min-h-[44px] mt-auto text-sm font-semibold text-primary hover:underline underline-offset-4">{edu.link[0]}</a>}
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>
