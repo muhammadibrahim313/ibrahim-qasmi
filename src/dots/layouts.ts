@@ -109,6 +109,7 @@ const world: Layout = (el, w, h) => {
     if (t.at && PLACES[t.at]) { const at = t.at === 'Berkeley' ? 'Stanford' : t.at; away.set(at, [...(away.get(at) || []), i]); return; }
     const f = home * 2.399963, q = c * Math.sqrt(home + 0.5); home++; spots[i] = { x: w / 2 + q * Math.cos(f), y: h / 2 + q * Math.sin(f), r };
   });
+  el.style.setProperty('--home', String(Math.round((c * Math.sqrt(home) + r) / k))); // so the name of my city stays clear of the dots
   // several things in one place stand in a small circle
   for (const [at, all] of away) { const [x, y] = PLACES[at].xy, [ox, oy] = all.length > 1 ? NUDGE[at] || [0, 0] : [0, 0], d = all.length > 1 ? (far * 1.12) / Math.sin(Math.PI / all.length) : 0; all.forEach((i, j) => { const f = (j / all.length) * 2 * Math.PI + 0.4; spots[i] = { x: w / 2 + (x + ox) * k + d * Math.cos(f), y: h / 2 + (y + oy) * k + d * Math.sin(f), r: far }; }); }
   return { spots };

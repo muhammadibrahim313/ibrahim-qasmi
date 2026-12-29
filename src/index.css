@@ -258,7 +258,7 @@ section { position: relative; padding: clamp(60px, 6.4vw, 104px) var(--side); }
 .globe .land { fill: var(--land); }
 .globe .spot { stroke: var(--ink); stroke-width: 3; }
 .globe text { fill: var(--ink); font-weight: 600; stroke: var(--sea); stroke-width: 7px; }
-.globe .home { font-size: 30px; }
+.globe .home { font-size: 30px; translate: 0 calc(var(--home, 72) * 1px + 1.05em); }
 
 /* ---------- month by month */
 .chart { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; height: clamp(360px, 36vw, 500px); margin-top: 34px; }
@@ -387,7 +387,7 @@ section { position: relative; padding: clamp(60px, 6.4vw, 104px) var(--side); }
   .target text, .people text { font-size: 38px; }
   .target .odd { display: none; }
   .globe text { font-size: 36px; }
-  .globe .home { font-size: 40px; translate: 0 22px; }
+  .globe .home { font-size: 40px; }
 
   /* time runs down: a row for each month */
   .chart { display: block; height: auto; }

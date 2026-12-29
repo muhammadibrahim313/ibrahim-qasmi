@@ -26,7 +26,7 @@ const World = () => {
             <circle r="500" className="sea" /><path d={LAND} className="land" />
             {FAR.map(([km, r]) => <circle key={km} r={r} />)}
             {AWAY.map(a => <g key={a.at} transform={`translate(${PLACES[a.at].xy})`}>{a.spot && <circle r="7" className="spot" />}<text x={a.x} y={a.y} textAnchor={a.left ? 'end' : 'start'}>{a.name}</text></g>)}
-            <text y="112" textAnchor="middle" className="home">Sahiwal</text>
+            <text textAnchor="middle" className="home">Sahiwal</text>
           </svg>
         </figure>
         <ul className="away body">{AWAY.map(a => <li key={a.at} {...point(there(a.at))}><b>{a.name}</b><i>{PLACES[a.at].km.toLocaleString('en-US')} km</i><span>{a.text}</span></li>)}</ul>
