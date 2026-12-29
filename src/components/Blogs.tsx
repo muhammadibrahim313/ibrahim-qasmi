@@ -9,7 +9,7 @@ import kaggleMcp from '@/assets/blogs/kaggle-mcp.webp';
 import nlp from '@/assets/blogs/nlp.webp';
 import revupPython from '@/assets/blogs/revup-python.webp';
 import kaggleNotebooks from '@/assets/blogs/kaggle-notebooks.png';
-import image2Biomass from '@/assets/kaggle-competitions/image2biomass.jpeg';
+import pasture from '@/assets/blogs/pasture.webp';
 
 const Blogs = () => {
 
@@ -21,7 +21,7 @@ const Blogs = () => {
       tags: ["Kaggle", "Computer Vision"],
       readTime: "4 min",
       link: "https://medium.com/@ibrahim313/csiro-image2biomass-prediction-33rd-place-silver-medal-solution-b34f6c349e06",
-      image: image2Biomass,
+      image: pasture,
       featured: true,
     },
     {
@@ -99,13 +99,12 @@ const Blogs = () => {
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 {blog.image && (
-                  <div className="relative h-44 overflow-hidden">
+                  <div className="relative aspect-video overflow-hidden">
                     <img
                       src={blog.image}
                       alt={blog.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
                   </div>
                 )}
                 <div className="p-5 space-y-3">
