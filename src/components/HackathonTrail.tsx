@@ -8,6 +8,21 @@ const REPO = 'https://github.com/muhammadibrahim313/';
 /** Hackathons that happened in a room, with the photos from the day. */
 const onSite = [
   {
+    title: 'LLM x Law Hackathon @ Stanford #5',
+    place: 'Stanford Law School, California',
+    result: 'VC Track, 6 April 2025',
+    text: 'We entered Legal Buddy, which reads legal documents, finds the risks and answers questions about them. Our teammate was at Stanford, and the rest of us worked from Pakistan.',
+    photos: [
+      { src: '/events/legal-buddy-app.webp', alt: 'Legal Buddy, the app we entered at Stanford' },
+      { src: '/events/stanford-legal-buddy.jpg', alt: 'Our entry in the project channel of the Stanford hackathon: LegalBuddy, VC Track, with the names of the team' },
+    ],
+    links: [
+      { label: 'Code', href: REPO + 'legalbuddy-black-ponds-hack' },
+      { label: 'Demo', href: 'https://legal-buddy-v3-frontend-deployed.vercel.app/' },
+      { label: 'Event page', href: 'https://law.stanford.edu/event/llm-x-law-hackathon-stanford-5/' },
+    ],
+  },
+  {
     title: 'Daira 2025, Google Developer Hackathon',
     place: 'FAST University, Chiniot-Faisalabad',
     result: 'Finalist',
@@ -78,8 +93,8 @@ const elsewhere: Entry[] = [
   { event: 'AI Innovation Challenge', built: 'TechFlow AI', repo: 'Tech-Flow-ai' },
 ];
 
-/** Shown as cards above: Women's Health, WordSprint, ULEFUSA and the two on-site ones. */
-const CARDS_ABOVE = 5;
+/** Shown as cards above: Women's Health, WordSprint, ULEFUSA and the three on-site ones. */
+const CARDS_ABOVE = 6;
 
 const HackathonTrail = () => {
   // The page is drawn by React, so a link to #hackathons has to be followed once the section exists.
@@ -98,7 +113,7 @@ const HackathonTrail = () => {
         <MapPin className="h-6 w-6 text-primary flex-shrink-0" />
         In the Room
       </h3>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 mb-12">
         {onSite.map((event) => (
           <Card key={event.title} className="border-0 bg-card/50 backdrop-blur-sm overflow-hidden flex flex-col">
             <div className="grid grid-cols-3 grid-rows-2 gap-1 h-64 sm:h-80">
@@ -108,13 +123,13 @@ const HackathonTrail = () => {
                   href={photo.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`relative overflow-hidden ${i === 0 ? 'col-span-2 row-span-2' : ''}`}
+                  className={`relative overflow-hidden ${i === 0 ? 'col-span-2 row-span-2' : event.photos.length === 2 ? 'row-span-2' : ''}`}
                 >
                   <img
                     src={photo.src}
                     alt={photo.alt}
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                    className="absolute inset-0 w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                   />
                 </a>
               ))}
