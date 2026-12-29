@@ -235,7 +235,7 @@ main { min-width: 0; padding: 0 clamp(18px, 4.4vw, 64px) 90px; max-width: 1300px
 .own .invite h4 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; } .invite p:not(.go) { color: var(--soft); margin-top: 12px; font-size: 18px; }
 .crewrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 30px; }
 .own .flat h5 { font-size: 21.5px; } .flat p { color: var(--soft); font-size: 16px; line-height: 1.5; margin-top: 8px !important; }
-.crewrow .art { width: 62%; margin: -8px 0 4px; } .plain p a { color: var(--text); font-weight: 600; margin-right: 10px; white-space: nowrap; } .plain a:hover { color: var(--c); }
+.crewrow .art { width: 62%; margin: -8px 0 4px; } .plain p a { display: inline-block; padding: 2px 0; color: var(--text); font-weight: 600; margin-right: 10px; white-space: nowrap; } .plain a:hover { color: var(--c); }
 
 /* Articles: books on a shelf */
 .shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px 24px; }
