@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+import { Github, Package, Play } from 'lucide-react';
 import { useState } from 'react';
 import CardLink from './CardLink';
 import { FIELDS, MORE_PROJECTS } from '@/data/moreProjects';
@@ -20,7 +20,7 @@ const PROJECTS: { name: string; line: string; image: string; code: string; demo?
   { name: 'Neural Hydrology Explorer', line: 'Rain in, river out: two models predict six American rivers.', image: hydrology, code: `${GITHUB}/neural-hydrology-explorer`, demo: 'https://neural-hydrology-explorer.streamlit.app/' },
   { name: 'DataVue', line: 'Upload a dataset, get a first analysis and learn on the way.', image: dataVue, code: `${GITHUB}/DataVue`, demo: 'https://data-vue.streamlit.app/' },
 ];
-const link = 'relative z-10 inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
+const link = 'relative z-10 inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-primary';
 
 const Projects = () => {
   const [open, setOpen] = useState(false), [field, setField] = useState('All');
@@ -44,8 +44,8 @@ const Projects = () => {
               <h3 className="text-lg text-foreground"><CardLink href={p.demo ?? p.code} label={`${p.name}, ${p.demo ? (p.demoText ?? 'demo') : 'code'}`}>{p.name}</CardLink></h3>
               <p className="text-sm text-muted-foreground mt-1">{p.line}</p>
               <div className="flex gap-5 mt-auto pt-2">
-                {p.demo && <a className={link} href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.demoText ?? 'Demo'} of ${p.name}`}>{p.demoText ?? 'Demo'} <ArrowUpRight className="h-4 w-4" /></a>}
-                <a className={link} href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on GitHub`}>GitHub <ArrowUpRight className="h-4 w-4" /></a>
+                {p.demo && <a className={link} href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.demoText ?? 'Demo'} of ${p.name}`}>{p.demoText ? <Package className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}<span className="grow-line">{p.demoText ?? 'Demo'}</span></a>}
+                <a className={link} href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on GitHub`}><Github className="h-4 w-4" aria-hidden="true" /><span className="grow-line">GitHub</span></a>
               </div>
             </div>
           </Card>
@@ -64,9 +64,9 @@ const Projects = () => {
                   <Icon className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                   <h3 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={demo ?? data ?? code}>{name}</CardLink></h3>
                   <span className="ml-auto flex shrink-0 gap-4">
-                    {demo && <a className={link} href={demo} target="_blank" rel="noopener noreferrer" aria-label={`Demo of ${name}`}>Demo</a>}
-                    {data && <a className={link} href={data} target="_blank" rel="noopener noreferrer" aria-label={`Data of ${name}`}>Data</a>}
-                    <a className={link} href={code} target="_blank" rel="noopener noreferrer" aria-label={`${name} on GitHub`}>GitHub</a>
+                    {demo && <a className={link} href={demo} target="_blank" rel="noopener noreferrer" aria-label={`Demo of ${name}`}><span className="grow-line">Demo</span></a>}
+                    {data && <a className={link} href={data} target="_blank" rel="noopener noreferrer" aria-label={`Data of ${name}`}><span className="grow-line">Data</span></a>}
+                    <a className={link} href={code} target="_blank" rel="noopener noreferrer" aria-label={`${name} on GitHub`}><span className="grow-line">GitHub</span></a>
                   </span>
                 </div>
                 <p className="text-sm text-muted-foreground pl-8">{line}</p>
