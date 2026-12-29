@@ -17,12 +17,12 @@
   --soft: #a9c4c3;
   --line: #f7f1e329;
 
-  /* the six kinds of dots */
-  --compete: #ff7b61;
-  --share: #63d2e6;
-  --build: #ffd75e;
-  --teach: #8ce0a0;
-  --write: #c3adff;
+  /* the six kinds of dots. Every pair stays apart, for colour-blind eyes too */
+  --compete: #ff6844;
+  --share: #7ad4f7;
+  --build: #ffcb45;
+  --teach: #3fb98a;
+  --write: #c583ec;
   --research: #f7f1e3;
 
   --wide: clamp(1240px, 70vw, 1560px);
