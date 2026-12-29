@@ -373,3 +373,7 @@ main article.note{transition-property:transform,rotate,border-color!important}
 .years li:last-child .dot{background:hsl(var(--primary))}
 @keyframes dot{from{transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){.years::before,.years .dot{animation:none}}
+
+/* Words that lead somewhere: the line below grows from the left */
+.grow-line{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .5s cubic-bezier(.22,1,.36,1)}
+a:hover>.grow-line,button:hover>.grow-line,.group:hover>p>.grow-line{background-size:100% 1.5px}
