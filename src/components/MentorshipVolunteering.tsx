@@ -1,6 +1,5 @@
 import CardLink from '@/components/CardLink';
 import RecordedClasses from '@/components/RecordedClasses';
-import { ArrowUpRight, Heart } from 'lucide-react';
 
 const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
 
@@ -150,28 +149,19 @@ const MentorshipVolunteering = () => {
 
         <RecordedClasses />
 
-        {/* One to one, and for free: beside each other */}
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-4">
-          <article className="group relative flex flex-col rounded-xl border border-border bg-card/50 p-6 sm:p-8 hover:border-primary">
-            <h3 className="text-2xl text-foreground">One to one, on Topmate</h3>
-            <p className="mt-1.5 text-muted-foreground">Kaggle, careers, hackathons and interviews. You bring the question, we solve it together.</p>
-            <dl className="my-7 grid grid-cols-3 gap-4">
-              {[['4.9 of 5', 'from 78 ratings'], ['Top 0.1%', 'of all mentors'], ['500+', 'hours of mentoring']].map(([n, l]) => <div key={l}><dt className="text-2xl sm:text-3xl font-bold text-primary">{n}</dt><dd className="mt-1 text-sm text-muted-foreground">{l}</dd></div>)}
-            </dl>
-            <p className="mt-auto inline-flex items-center gap-1.5 font-semibold text-primary"><CardLink href="https://topmate.io/ibrahim_qasmi">Read the reviews and book</CardLink> <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></p>
-          </article>
-          <article className="group relative flex flex-col rounded-xl border border-border bg-card/50 p-6 sm:p-8 hover:border-primary">
-            <h3 className="flex items-center gap-2.5 text-2xl text-foreground"><Heart className="h-5 w-5 text-primary" aria-hidden="true" /> Volunteer work</h3>
-            <div className="mt-5 flex items-start gap-4">
-              <img src="/certificates/datakind.jpg" alt="" width="1500" height="1061" loading="lazy" className="w-24 sm:w-28 h-auto shrink-0 rounded-md" />
-              <div>
-                <h4 className="text-lg leading-snug text-foreground">DataKind, Financial Inclusion DataKit</h4>
-                <p className="mt-1 text-sm text-primary">March and April 2025</p>
-              </div>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">I analysed data about economic opportunity, to help bring financial services to people who are left out.</p>
-            <p className="mt-auto pt-5 inline-flex items-center gap-1.5 font-semibold text-primary"><CardLink href="/certificates/datakind.jpg">See the certificate</CardLink> <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></p>
-          </article>
+        <h3 className="text-2xl mb-6">One to One, and Volunteer Work</h3>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: 'Mentoring on Topmate', role: 'Top 0.1% mentor', text: 'You bring the question, we solve it together: Kaggle, careers, hackathons and interviews.', label: 'Book a session', href: 'https://topmate.io/ibrahim_qasmi' },
+            { title: 'DataKind, Financial Inclusion DataKit', role: 'Data science volunteer, March and April 2025', text: 'I analysed data about economic opportunity, to help bring financial services to people who are left out.', label: 'Certificate', href: '/certificates/datakind.jpg' },
+          ].map(b => (
+            <article key={b.title} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card">
+              <h4 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={b.href} label={`${b.title}, ${b.label}`}>{b.title}</CardLink></h4>
+              <p className="text-sm text-primary mt-1">{b.role}</p>
+              <p className="text-sm text-muted-foreground mt-2">{b.text}</p>
+              <p className="mt-auto pt-2 flex items-center min-h-[44px] text-sm font-semibold text-primary"><span className="grow-line">{b.label}</span></p>
+            </article>
+          ))}
         </div>
         </div>
       </div>
