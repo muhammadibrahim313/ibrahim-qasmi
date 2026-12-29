@@ -8,7 +8,6 @@ import deployMlApi from '@/assets/blogs/deploy-ml-api.webp';
 import kaggleMcp from '@/assets/blogs/kaggle-mcp.webp';
 import nlp from '@/assets/blogs/nlp.webp';
 import revupPython from '@/assets/blogs/revup-python.webp';
-import zeroHero from '@/assets/blogs/zero-hero.webp';
 import kaggleNotebooks from '@/assets/blogs/kaggle-notebooks.png';
 import image2Biomass from '@/assets/kaggle-competitions/image2biomass.jpeg';
 
@@ -63,16 +62,6 @@ const Blogs = () => {
       readTime: "6 min",
       link: "https://medium.com/@ibrahim313/rev-up-your-python-installation-achieve-100x-faster-speeds-0cd3277352bd",
       image: revupPython,
-      featured: true,
-    },
-    {
-      title: "Zero | The Hero We Often Overlook",
-      description: "Zero is far from nothing — it's a powerful force that has shaped our world",
-      date: "Jul 6, 2024",
-      tags: ["Math", "Insights"],
-      readTime: "5 min",
-      link: "https://medium.com/@ibrahim313/zero-the-hero-we-often-overlook-352acba04eb7",
-      image: zeroHero,
       featured: true,
     },
     {
