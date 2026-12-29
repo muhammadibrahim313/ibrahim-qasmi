@@ -31,6 +31,10 @@ const PROFILES = [
   ['Hugging Face', 'https://huggingface.co/Ibrahim313'],
   ['Linktree', 'https://linktr.ee/ibrahim_qasmi'],
   ['YouTube', 'https://www.youtube.com/@Btajicrew'],
+  ['Medium', 'https://medium.com/@ibrahim313'],
+  ['Devpost', 'https://devpost.com/oppoibrahim23'],
+  ['LeetCode', 'https://leetcode.com/u/Muhammad_Ibrahim_Qasmi/'],
+  ['X', 'https://x.com/ibrahim_qasmi92'],
   ['Facebook', 'https://web.facebook.com/profile.php?id=61560872765839'],
 ];
 
