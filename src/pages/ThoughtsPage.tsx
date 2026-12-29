@@ -10,31 +10,37 @@ const ThoughtsPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <ModeSwitch />
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 pt-7 pb-24">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-7 pb-24">
         <a href="/" className="inline-flex items-center gap-3 min-h-[48px] font-semibold text-foreground hover:text-primary transition-colors"><ArrowLeft className="h-5 w-5" /><img src={portrait} alt="" className="h-10 w-10 rounded-full object-cover object-top" />Ibrahim Qasmi</a>
-        <h1 className="mt-12 text-4xl sm:text-6xl text-foreground">Thoughts</h1>
-        <p className="text-lg text-muted-foreground pt-4">What is on my mind. Short, and not perfect.</p>
-        <div className="mt-10 space-y-4">
-          {THOUGHTS.map((n, i) => (
-            <article key={n.d} className={`rounded-xl border bg-card/50 p-6 sm:p-7 hover:border-primary ${i ? 'border-border' : 'border-primary/60'}`}>
-              <p className="text-sm font-semibold text-primary">{n.d}</p>
-              <p className="mt-2 text-xl sm:text-2xl leading-snug text-foreground" style={{ fontFamily: 'Philosopher, Georgia, serif' }}>{n.t}</p>
-              {n.u && <a href={n.u} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-muted-foreground hover:text-primary">The whole post <ArrowUpRight className="h-4 w-4" /></a>}
-            </article>
-          ))}
-        </div>
+        <h1 className="mt-10 text-4xl sm:text-5xl text-foreground">Thoughts</h1>
+        <p className="text-muted-foreground pt-3">What is on my mind. Short, and not perfect.</p>
 
-        <h2 className="mt-20 text-3xl sm:text-4xl text-foreground">Ask me something</h2>
-        <p className="text-muted-foreground pt-3">Kaggle, research, studies, anything. You don’t have to say who you are.</p>
-        <AskBox />
-        <div className="mt-6 space-y-4">
-          {ANSWERS.map(n => (
-            <article key={n.q} className="rounded-xl border border-border bg-card/50 p-6 hover:border-primary">
-              <p className="text-sm font-semibold text-primary">{n.d}</p>
-              <h3 className="mt-1 text-xl text-foreground">{n.q}</h3>
-              <p className="mt-2 text-muted-foreground">{n.a}</p>
-            </article>
-          ))}
+        <div className="mt-8 grid lg:grid-cols-[1.25fr_1fr] gap-5 items-start">
+          {/* Questions: first on a phone, at the right on a laptop */}
+          <section aria-labelledby="ask" className="lg:order-last lg:sticky lg:top-24 rounded-xl border border-primary/50 bg-card/50 p-4 sm:p-5">
+            <h2 id="ask" className="text-xl text-foreground">Questions</h2>
+            <p className="text-sm text-muted-foreground mt-1">Kaggle, research, studies, anything. With your name or without.</p>
+            <AskBox />
+            {ANSWERS.map(n => (
+              <article key={n.q} className="mt-3 rounded-lg border border-border bg-background/60 p-4 hover:border-primary">
+                <p className="text-xs text-muted-foreground">{n.d}</p>
+                <h3 className="mt-1 text-base text-foreground">{n.q}</h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">{n.a}</p>
+              </article>
+            ))}
+          </section>
+
+          <section aria-labelledby="now" className="rounded-xl border border-border bg-card/50 p-4 sm:p-5">
+            <h2 id="now" className="text-xl text-foreground">Current thoughts</h2>
+            <div className="mt-3 space-y-3">
+              {THOUGHTS.map(n => (
+                <article key={n.d} className="rounded-lg border border-border bg-background/60 p-4 hover:border-primary">
+                  <p className="flex items-center justify-between gap-3 text-xs text-muted-foreground"><span>{n.d}</span>{n.u && <a href={n.u} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 -my-3 py-3 hover:text-primary">The post <ArrowUpRight className="h-3.5 w-3.5" /></a>}</p>
+                  <p className="mt-1.5 text-base leading-relaxed text-foreground whitespace-pre-line">{n.t}</p>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       </main>
     </div>
