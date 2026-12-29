@@ -12,7 +12,7 @@ const PLACES: Line[] = [
   { big: '500+', name: 'iCodeGuru', text: 'students in six courses and workshops', href: LINKS.github + '/teaching-sessions', dots: which(/iCodeGuru/) },
   { big: '256', name: 'WebMind Innovation Hackathon', text: 'participants. I organised and judged it', href: 'https://webmind-innovation-hackathon.devpost.com/', dots: which(/WebMind/) },
   { big: '200+', name: 'Data Fest 2024', text: 'guests at my keynote about Kaggle', href: PROOF + 'data-seekho.jpg', dots: which(/Data Fest/) },
-  { big: '7', name: 'BTAJI Crew, the community I started', text: 'lessons in Urdu, from reading a paper to publishing one', href: 'https://btaji-crew.ibrahimqasmi.com/', dots: which(/In Urdu/) },
+  { big: '7', name: 'BTAJI Crew, the community I started', text: 'free lessons in Urdu about doing research', href: 'https://btaji-crew.ibrahimqasmi.com/', dots: which(/In Urdu/) },
   { big: '2', name: 'UET and ITU, Lahore', text: 'guest talks about AI agents', href: PROOF + 'uet.jpg', dots: which(/UET|ITU/) },
 ];
 const CLASSES: [string, string, string[], [string, string][]][] = [
