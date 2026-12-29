@@ -26,7 +26,7 @@ Muhammad Ibrahim Qasmi holds the record as the youngest person in the world to a
 - **10+ Global Competition Placements** — MIT, Stanford, Meta, Google DeepMind, UC Berkeley
 - **Featured on Times Square NYC** — Top 0.1% Mentor on Topmate
 - **500+ Students Trained in AI** — volunteer teaching and mentorship
-- **Hackathon Judge** — HEC Pakistan's National Gen AI Hackathon (450+ submissions)
+- **Hackathon Judge** — HEC Pakistan's national Generative AI training: three cohorts, 900+ project submissions
 
 ## Competitive Programming
 
