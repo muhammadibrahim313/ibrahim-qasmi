@@ -38,7 +38,7 @@ const KaggleGallery = () => (
             <div className="aspect-[2/1] overflow-hidden"><img src={image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
             <div className="p-4">
               <p className="text-sm font-semibold text-primary">{field}</p>
-              <h3 className="text-lg text-foreground"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink></h3>
+              <h3 className="flex items-start justify-between gap-3 text-lg text-foreground"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink><ArrowUpRight className="h-4 w-4 mt-1.5 shrink-0 text-muted-foreground group-hover:text-primary transition-colors duration-300" aria-hidden="true" /></h3>
               <p className="text-sm text-muted-foreground mt-1">{line}</p>
             </div>
           </article>
