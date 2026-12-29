@@ -28,7 +28,7 @@
 
 ## Hackathons and contests
 
-- 50+ hackathons, 7x winner, among them first of 109 teams at Cursor x Replit and second of 126 teams at AIstronauts
+- 50+ hackathons and competitions, 7x hackathon winner, among them first of 109 teams at Cursor x Replit and second of 126 teams at AIstronauts
 - UC Berkeley CALICO Fall 2024: Bronze Tier
 - MIT Winter Informatics Tournament: 65th of 500+ teams
 - Meta Hacker Cup: Round 2 in 2024, Round 1 in 2025
