@@ -113,6 +113,7 @@ const CommunityLeadership = () => {
                   </a>
                 </Button>
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary">
+                  <a href="/certificates/hec-cohort-1.jpg" target="_blank" rel="noopener noreferrer" className="hover:underline">Cohort 1 certificate</a>
                   <a href="https://quiz.ideagist.com/ideagist-certificate/?cert_hash=215c0ff5a37accd3" target="_blank" rel="noopener noreferrer" className="hover:underline">Check it with the issuer</a>
                   <a href="https://www.linkedin.com/posts/ibrahimqasmi313_generative-ai-instructor-mentor-4x-judge-activity-7471519139463921664--U_O/" target="_blank" rel="noopener noreferrer" className="hover:underline">Read my post</a>
                 </div>
