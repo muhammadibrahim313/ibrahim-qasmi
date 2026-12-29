@@ -57,7 +57,7 @@ const Education = () => {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto space-y-6">
             {education.map((edu, index) => (
               <Card 
                 key={edu.degree} 
