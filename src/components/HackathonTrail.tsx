@@ -21,7 +21,7 @@ const onSite = [
       { label: 'Code', href: REPO + 'legalbuddy-black-ponds-hack' },
       { label: 'Demo', href: 'https://legal-buddy-v3-frontend-deployed.vercel.app/' },
       { label: 'Our entry', href: '/events/stanford-legal-buddy.jpg' },
-      { label: 'Event page', href: 'https://law.stanford.edu/event/llm-x-law-hackathon-stanford-5/' },
+      { label: 'Event page', href: 'https://law.stanford.edu/events-archive/llm-x-law-hackathon-stanford-5/' },
       { label: 'My post', href: 'https://lnkd.in/p/d3sZtV2d' },
     ],
   },
