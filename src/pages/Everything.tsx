@@ -13,7 +13,7 @@ const Everything = () => {
   const [show, setShow] = useState<Kind | ''>(''), [q, setQ] = useState('');
   // the address keeps the choice, so a filtered list can be shared
   useEffect(() => { const p = new URLSearchParams(location.search), k = p.get('show') as Kind; if (GROUPS.some(g => g[0] === k)) setShow(k); if (p.get('q')) setQ(p.get('q')!); }, []);
-  const go = (k: Kind | '', text: string) => { setShow(k); setQ(text); const p = new URLSearchParams(); if (k) p.set('show', k); if (text) p.set('q', text); history.replaceState(null, '', p.size ? '?' + p : location.pathname); };
+  const go = (k: Kind | '', text: string) => { setShow(k); setQ(text); const p = new URLSearchParams(); if (k) p.set('show', k); if (text) p.set('q', text); history.replaceState(null, '', k || text ? '?' + p : location.pathname); };
   const list = useMemo(() => { const words = q.toLowerCase().split(/\s+/).filter(Boolean); return ALL.filter(o => (!show || o.t.k === show) && words.every(w => o.text.includes(w))); }, [show, q]), on = useMemo(() => new Set(list.map(o => o.i)), [list]);
   return (
     <>
