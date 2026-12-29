@@ -25,21 +25,6 @@ const Experience = () => {
       skills: ["Python", "React", "Machine Learning", "Data Analytics", "Full-Stack Development"]
     },
     {
-      title: "AI/ML Engineer",
-      company: "reimagine.dev",
-      location: "Remote",
-      period: "June 2025 – December 2025",
-      type: "Contract",
-      description: "Built AI-powered web automation and assistance solutions at Reimagine. Developed cutting-edge technology that transforms how users interact with web content through intelligent AI agents.",
-      responsibilities: [
-        "Built production AI systems for web automation and intelligent assistance",
-        "Developed AI agents that enhance user web browsing and interaction",
-        "Contributed to marketing campaigns and user acquisition strategy",
-        "Implemented cutting-edge AI/ML features for web-based solutions"
-      ],
-      skills: ["AI/ML", "Web Automation", "AI Agents", "Data Science", "Product Development"]
-    },
-    {
       title: "AI Engineer",
       company: "Grinda.ai",
       website: "https://grinda.ai/",
@@ -60,7 +45,7 @@ const Experience = () => {
       title: "Health Data Analyst / AI Engineer",
       company: "Eminent Enterprise Pakistan",
       location: "Pakistan",
-      period: "Jan 2023 – October 2024",
+      period: "January 2024 – July 2024",
       type: "Full-time",
       description: "Led AI/ML initiatives in healthcare data analysis and developed scalable solutions for improved patient outcomes.",
       responsibilities: [
@@ -103,13 +88,13 @@ const Experience = () => {
                 </div>
               </article>
             ))}
-            <div className="grid md:grid-cols-3 gap-4 items-start">
+            <div className="grid md:grid-cols-2 gap-4 items-start">
               {experiences.slice(1).map(job => (
                 <article key={job.company} className="flex flex-col rounded-lg border border-border bg-card/50 p-5 hover:border-primary transition-colors duration-500">
                   <p className="text-sm text-primary font-semibold">{job.period}</p>
                   <h3 className="text-xl text-foreground mt-1">{job.title}</h3>
                   <p className="flex items-center gap-2.5 min-h-[2rem] text-foreground">{LOGO[job.company] && <img src={LOGO[job.company]} alt="" loading="lazy" className="h-7 w-7 rounded" />}{job.company}</p>
-                  <p className="text-sm text-muted-foreground mt-2 md:min-h-[8.75rem] lg:min-h-[6.25rem] xl:min-h-[5rem]">{job.description}</p>
+                  <p className="text-sm text-muted-foreground mt-2 md:min-h-[3.75rem]">{job.description}</p>
                   <div className="pt-2">
                     {job.website ? <SiteLink href={job.website} /> : <span className="hidden md:block h-11" />}
                     <MoreList label="What I did" items={job.responsibilities} />
