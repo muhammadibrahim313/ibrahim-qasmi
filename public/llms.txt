@@ -22,7 +22,7 @@ Muhammad Ibrahim Qasmi holds the record as the youngest person in the world to a
 - **Youngest 3x Kaggle Grandmaster globally** — achieved at age 19
 - **First Pakistani 3x Kaggle Grandmaster** — the only Pakistani to achieve this
 - **Kaggle Global Rank #1** — among millions of data scientists worldwide
-- **7x International Hackathon Winner** — 80+ hackathons participated
+- **7x International Hackathon Winner** — 50+ hackathons entered
 - **10+ Global Competition Placements** — MIT, Stanford, Meta, Google DeepMind, UC Berkeley
 - **Featured on Times Square NYC** — Top 0.1% Mentor on Topmate
 - **500+ Students Trained in AI** — volunteer teaching and mentorship
