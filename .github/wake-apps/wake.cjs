@@ -1,6 +1,7 @@
 // Opens each Streamlit app like a visitor, and presses the wake-up button if the app sleeps.
 // A free Streamlit app sleeps after about 12 hours without a visitor.
-const { chromium } = require('playwright');
+// GitHub's machines have Chrome already, so only the small playwright-core is installed there
+const { chromium } = require(process.env.CI ? 'playwright-core' : 'playwright');
 
 const APPS = ['neural-hydrology-explorer', 'nano-banana-appuct-marketing', 'edunexus-2', 'data-vue', 'ai-post-creator2-btaji', 'aria-and-allegro-hack', 'dr-well', 'my-baby', 'network-log-translator-1', 'llamaimpact-32-gjlgkbvyt5hsgjnay5yawz', 'teleguide-b8okhxznmhtwhgy9vnpmed', 'humans-to-mars', 'sehat-connect'];
 
@@ -28,7 +29,7 @@ const visit = async (browser, name) => {
 };
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CI ? { channel: 'chrome' } : {});
   const queue = [...APPS], failed = [];
   // Four at a time
   await Promise.all(Array.from({ length: 4 }, async () => {

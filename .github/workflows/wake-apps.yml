@@ -21,6 +21,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save --prefix .github/wake-apps playwright@1.56.1
-      - run: npx --prefix .github/wake-apps playwright install --with-deps chromium
+      - run: npm install --no-save --prefix .github/wake-apps playwright-core@1.56.1
       - run: node .github/wake-apps/wake.cjs
