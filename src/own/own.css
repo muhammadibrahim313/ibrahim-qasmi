@@ -180,7 +180,6 @@ main { min-width: 0; padding: 0 clamp(18px, 4.4vw, 64px) 90px; max-width: 1300px
 .own .prints h5 { font-size: 22px; margin-bottom: 5px; transition: color .2s; }
 .prints figcaption > p { color: var(--soft); font-size: 16px; line-height: 1.5; }
 
-.prints.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 8px 0 0; } .prints.two img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 40%; }
 
 /* The other hackathons, and the contests */
 .tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 34px; font-size: 15.5px; }
@@ -309,7 +308,7 @@ main { min-width: 0; padding: 0 clamp(18px, 4.4vw, 64px) 90px; max-width: 1300px
   .stub { margin: 0; border-top: 0; border-left: 2px dashed var(--line); padding: 16px 16px 10px 18px; min-width: 0; } .stub::before { left: -10px; top: -10px; clip-path: inset(9px -1px -1px -1px); } .stub::after { right: auto; left: -10px; top: auto; bottom: -10px; clip-path: inset(-1px -1px 9px -1px); } .own .stub h4 { font-size: 22px; } .result { font-size: 15.5px; } .stub > p:not(.result, .links) { font-size: 15px; }
   .compact { gap: 14px; } .compact .card { display: grid; grid-template-columns: 37% minmax(0, 1fr); column-gap: 14px; padding: 12px 16px 8px 8px; } .compact .stage { grid-row: 1 / span 3; align-self: center; } .compact .card > :not(.stage) { grid-column: 2; } .own .compact h4 { font-size: 20px; margin-top: 4px; } .compact .card > p { font-size: 15px; margin-top: 4px !important; } .compact .foot { padding-top: 6px; min-height: 40px; }
   .page { padding: 43px 18px 96px 42px; font-size: 19px; background: linear-gradient(90deg, #0000 26px, #e06a5599 26px 28px, #0000 28px), repeating-linear-gradient(#0000 0 35px, var(--rule) 35px 36px) 0 36px, var(--card); } .own .page .full { right: 18px; width: 180px; }
-  .prints.two { margin-top: 30px; } .story > header { flex-wrap: wrap; } .switch { margin-left: 0; width: 100%; } .prints.two { grid-template-columns: minmax(0, 1fr); } .own .switch button { flex: 1; }
+  .story > header { flex-wrap: wrap; } .switch { margin-left: 0; width: 100%; } .own .switch button { flex: 1; }
   .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; } .own .cover h4 { font-size: 19px; }
   .invite { grid-template-columns: minmax(0, 1fr); gap: 12px; } .says, .says.small { columns: 1; } .jobs li, .also li, .skills > div { grid-template-columns: minmax(0, 1fr); gap: 3px; } .jobs li > ul, .also .links { grid-column: 1; } .band { padding: 18px 20px; } .band span { font-size: 21px; }
   .print img { height: auto; aspect-ratio: 4 / 3; } .shell { font-size: 14px; }
