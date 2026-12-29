@@ -3,6 +3,8 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
+import KaggleGallery from '@/components/KaggleGallery';
+import StudentNotes from '@/components/StudentNotes';
 import Contact from '@/components/Contact';
 import SocialLinks from '@/components/SocialLinks';
 import Blogs from '@/components/Blogs';
@@ -44,9 +46,11 @@ const Index = () => {
         <Achievements />
         <div id="skills"><Skills /></div>
         <div id="projects"><Projects /></div>
+        <KaggleGallery />
         
         <div id="experience"><Experience /></div>
         <div id="mentorship"><MentorshipVolunteering /></div>
+        <StudentNotes />
         <div id="community-leadership"><CommunityLeadership /></div>
         <div id="publications"><Publications /></div>
         <Recommendations />
