@@ -1,8 +1,9 @@
+import Go from '@/components/Go';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import HackathonTrail from '@/components/HackathonTrail';
 import KaggleJourney from '@/components/KaggleJourney';
 import CardLink from '@/components/CardLink';
-import { ArrowUpRight, Trophy, Award, Medal, Code, Globe } from 'lucide-react';
+import { ArrowRight, Trophy, Award, Medal, Code, Globe } from 'lucide-react';
 
 import periodCare from '@/assets/projects/periodcare.jpg';
 import humansToMars from '@/assets/projects/humans-to-mars.jpg';
@@ -65,12 +66,13 @@ const Achievements = () => {
     { title: 'Generative AI Hackathon, Pak Angels', result: '1st at ULEFUSA, 2nd overall', built: 'Dr. Well', text: 'A health dashboard with AI advice. Run by Pak Angels, iCodeGuru and ASPIRE Pakistan.', image: drWell, proof: nationalHackImage, big: true },
   ];
 
-  const contests = [
-    { title: 'Advent of Code 2024', result: '2nd', detail: 'in Pakistan', image: adventImage },
-    { title: 'MIT Winter Informatics', result: '65th', detail: 'of 500+ teams, with BeTa Degree', image: mitInfornaticsImage },
-    { title: 'Meta Hacker Cup', result: 'Round 2', detail: 'in 2024, and Round 1 in 2025', image: metaHackerCupImage },
-    { title: 'UC Berkeley CALICO', result: 'Bronze', detail: 'Fall 2024, with BeTa Force', image: calcioCertImage },
-    { title: 'Harvard CS50x Puzzle Day', result: '9 of 9', detail: 'puzzles solved in 2025, and back in 2026', image: harvardCertImage },
+  const contests: { title: string; result: string; detail: string; image: string; links: [string, string][] }[] = [
+    { title: 'Harvard CS50x Puzzle Day 2025', result: 'All 9 puzzles', detail: 'solved, by Harvard University', image: harvardCertImage, links: [['Certificate', harvardCertImage], ['Check it at Harvard', 'https://cs50.harvard.edu/certificates/e9f7c238-bbd4-4277-94fe-a6b30836cc7f']] },
+    { title: 'MIT Winter Informatics Tournament', result: '65th', detail: 'of 500+ teams, with BeTa Degree', image: mitInfornaticsImage, links: [['Ranking', mitInfornaticsImage]] },
+    { title: 'UC Berkeley CALICO, Fall 2024', result: 'Bronze tier', detail: 'with team BeTa Force', image: calcioCertImage, links: [['Certificate', calcioCertImage]] },
+    { title: 'Meta Hacker Cup', result: 'Round 2', detail: 'in 2024, and Round 1 in 2025', image: metaHackerCupImage, links: [['Certificate', metaHackerCupImage]] },
+    { title: 'Advent of Code 2024', result: '2nd', detail: 'in Pakistan', image: adventImage, links: [['Ranking', adventImage]] },
+    { title: 'Harvard CS50x Puzzle Day 2026', result: 'Took part again', detail: 'online, by Harvard University', image: '/certificates/cs50-2026.jpg', links: [['Certificate', '/certificates/cs50-2026.jpg'], ['Check it at Harvard', 'https://cs50.harvard.edu/certificates/ff3d0540-d4fc-4fe5-a7f4-7b90f08d1810']] },
   ];
 
   const kaggleCompetitions = [
@@ -261,7 +263,7 @@ const Achievements = () => {
                   <span className="absolute left-3 top-3 rounded-full bg-background/90 px-3.5 py-1.5 text-sm font-bold text-primary">{win.result}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <h4 className="flex items-start justify-between gap-3 text-xl leading-snug text-foreground"><CardLink href={win.proof} label={`${win.title}, open the proof`}>{win.title}</CardLink><ArrowUpRight className="h-4 w-4 mt-1.5 shrink-0 text-muted-foreground group-hover:text-primary transition-colors duration-300" aria-hidden="true" /></h4>
+                  <h4 className="flex items-start justify-between gap-3 text-xl leading-snug text-foreground"><CardLink href={win.proof} label={`${win.title}, open the proof`}>{win.title}</CardLink><Go /></h4>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">{win.built}.</span> {win.text}</p>
                 </div>
               </article>
@@ -277,14 +279,16 @@ const Achievements = () => {
             <Code className="h-6 w-6 text-primary" />
             Competitive Programming & Contests
           </h3>
-          {/* The result is the picture. The certificate opens with a click */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {/* The same box as the Kaggle competitions below */}
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
             {contests.map(c => (
-              <article key={c.title} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card">
-                <p className="text-3xl font-bold text-primary">{c.result}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{c.detail}</p>
-                <h4 className="mt-4 text-lg leading-snug text-foreground"><CardLink href={c.image} label={`${c.title}, open the certificate`}>{c.title}</CardLink></h4>
-                <p className="mt-auto pt-3 pb-2 inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground group-hover:text-primary transition-colors duration-300">Certificate <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></p>
+              <article key={c.title} className="group relative flex gap-4 rounded-lg border border-border bg-card/50 p-3 hover:border-primary hover:bg-card">
+                <a href={c.image} target="_blank" rel="noopener noreferrer" aria-label={`${c.title}, open the picture`} className="relative z-10 w-32 h-24 shrink-0 rounded-md overflow-hidden cursor-zoom-in"><img src={c.image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /></a>
+                <div className="min-w-0">
+                  <h4 className="text-lg leading-tight text-foreground group-hover:text-primary transition-colors"><CardLink href={c.links[0][1]} label={`${c.title}, ${c.links[0][0]}`}>{c.title}</CardLink></h4>
+                  <p className="mt-1 text-sm text-muted-foreground"><span className="font-semibold text-foreground">{c.result}</span> {c.detail}</p>
+                  <p className="mt-1 flex flex-wrap gap-x-4">{c.links.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} for ${c.title}`} className="relative z-10 py-1 text-sm font-medium text-primary"><span className="grow-line">{label}</span></a>)}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -310,7 +314,7 @@ const Achievements = () => {
                   <p className="mt-1 text-sm text-foreground">{competition.result} <span className="text-muted-foreground">{competition.rank ? `${competition.rank} of ${competition.teams}` : competition.teams}</span></p>
                   <p className="mt-1 flex flex-wrap gap-x-4">
                     {competition.resources.map((resource) => (
-                      <a key={resource.href} href={resource.href} target="_blank" rel="noopener noreferrer" aria-label={`${resource.label} for ${competition.title}`} className="relative z-10 text-sm font-medium text-primary py-1 hover:underline underline-offset-4">{resource.label}</a>
+                      <a key={resource.href} href={resource.href} target="_blank" rel="noopener noreferrer" aria-label={`${resource.label} for ${competition.title}`} className="relative z-10 text-sm font-medium text-primary py-1"><span className="grow-line">{resource.label}</span></a>
                     ))}
                   </p>
                 </div>
@@ -324,7 +328,7 @@ const Achievements = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 hover:shadow-[0_0_15px_rgba(0,188,212,0.3)] transition-all duration-300 font-medium"
             >
-              View All Competitions <ArrowUpRight className="h-4 w-4" />
+              View All Competitions <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </div>
