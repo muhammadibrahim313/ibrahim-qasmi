@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import RecordedClasses from '@/components/RecordedClasses';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { 
@@ -135,6 +136,8 @@ const MentorshipVolunteering = () => {
             </Card>
           ))}
         </div>
+
+        <RecordedClasses />
 
         {/* Topmate Stats */}
         <div className="mb-16">
