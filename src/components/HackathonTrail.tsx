@@ -13,8 +13,7 @@ const onSite = [
     result: 'VC Track, 6 April 2025',
     text: 'We entered Legal Buddy, which reads legal documents, finds the risks and answers questions about them. Our teammate was at Stanford, and the rest of us worked from Pakistan.',
     photos: [
-      { src: '/events/legal-buddy-app.webp', alt: 'Legal Buddy, the app we entered at Stanford' },
-      { src: '/events/stanford-legal-buddy.jpg', alt: 'Our entry in the project channel of the Stanford hackathon: LegalBuddy, VC Track, with the names of the team' },
+      { src: '/events/stanford-entry.jpg', full: '/events/stanford-legal-buddy.jpg', alt: 'Our entry in the project channel of the Stanford hackathon: LegalBuddy, VC Track, with the names of the team' },
     ],
     links: [
       { label: 'Code', href: REPO + 'legalbuddy-black-ponds-hack' },
@@ -120,10 +119,10 @@ const HackathonTrail = () => {
               {event.photos.map((photo, i) => (
                 <a
                   key={photo.src}
-                  href={photo.src}
+                  href={'full' in photo ? photo.full : photo.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`relative overflow-hidden ${i === 0 ? 'col-span-2 row-span-2' : event.photos.length === 2 ? 'row-span-2' : ''}`}
+                  className={`relative overflow-hidden ${event.photos.length === 1 ? 'col-span-3 row-span-2' : i === 0 ? 'col-span-2 row-span-2' : ''}`}
                 >
                   <img
                     src={photo.src}
