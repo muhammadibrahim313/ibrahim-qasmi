@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 
 type Item = { y: string; t: string; u: string };
-// The list lives in the research site (site/data.js, NEWS). The first three show, the others open with "More news". These three stand in until it has loaded, or if it can't be reached.
+// The list lives in the research site (site/data.js, NEWS). The first three show here, and all of them on /news (src/data/news.ts). These three stand in until it has loaded, or if it can't be reached.
 const LATEST: Item[] = [
   { y: 'December 2026', t: 'I am one of the judges of the Teens in AI Global Challenge 2027', u: 'https://teens-in-ai.devpost.com/' },
   { y: 'November 2026', t: 'Our paper on extremist posts is out in Scientific Reports', u: 'https://doi.org/10.1038/s41598-026-80011-4' },
@@ -10,7 +11,7 @@ const LATEST: Item[] = [
 const isItem = (n: Item) => [n?.y, n?.t].every(v => typeof v === 'string') && /^https:\/\//.test(n?.u);
 
 const News = () => {
-  const [items, setItems] = useState(LATEST), [open, setOpen] = useState(false);
+  const [items, setItems] = useState(LATEST);
   useEffect(() => {
     fetch('https://research.ibrahimqasmi.com/news.json')
       .then(r => (r.ok ? r.json() : []))
@@ -24,14 +25,14 @@ const News = () => {
           <h2 className="text-2xl md:text-3xl font-bold text-foreground">News</h2>
         </div>
         <ul className="border-b border-border">
-          {(open ? items : items.slice(0, 3)).map(n => (
+          {items.slice(0, 3).map(n => (
             <li key={n.t} className="animate-in fade-in duration-500 grid sm:grid-cols-[10rem_minmax(0,1fr)] gap-x-6 py-3 border-t border-border">
               <span className="text-muted-foreground">{n.y}</span>
               <a href={n.u} target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary hover:underline underline-offset-4">{n.t}</a>
             </li>
           ))}
         </ul>
-        {items.length > 3 && <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-3 min-h-[44px] text-primary font-medium hover:underline underline-offset-4">{open ? 'Less news' : 'More news'}</button>}
+        <a href="/news" className="group mt-3 inline-flex items-center gap-2 min-h-[44px] text-primary font-medium hover:underline underline-offset-4">All news, from the first notebook on <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
       </div>
     </section>
   );
