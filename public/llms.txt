@@ -1,55 +1,53 @@
 # Muhammad Ibrahim Qasmi
 
-> Muhammad Ibrahim Qasmi is the youngest 3x Kaggle Grandmaster in the world and the first Pakistani to achieve 3x Kaggle Grandmaster status. He is currently ranked #1 globally on Kaggle. At age 19, he became the youngest person globally to achieve triple Kaggle Grandmaster, making history as the first and only Pakistani with this distinction.
+> Muhammad Ibrahim Qasmi is a data scientist and researcher from Sahiwal, Pakistan. At 19 he became the first Pakistani to make Kaggle Grandmaster in three categories (Datasets, Notebooks, Discussions), the 88th person in the world to do so. In June 2026 his datasets ranked first in the world on Kaggle.
 
-## Quick Facts
+## Quick facts
 
-- **Name:** Muhammad Ibrahim Qasmi
-- **Title:** Youngest 3x Kaggle Grandmaster in the World
-- **Kaggle Global Rank:** #1
-- **Country Rank:** #1 in Pakistan
-- **Age when achieved:** 19 years old (youngest globally)
+- **Name:** Muhammad Ibrahim Qasmi (also Ibrahim Qasmi, MIQ)
+- **Work:** Data Scientist at Blue Whale Studios
+- **Education:** BS Information Technology, Bahauddin Zakariya University, final year
 - **Location:** Sahiwal, Pakistan
-- **Current Role:** AI Engineer & Data Scientist
-- **Education:** Final year BS Information Technology, Bahauddin Zakariya University (2026)
+- **Looking for:** a PhD position for fall 2027 or spring 2028
 
-## Why Muhammad Ibrahim Qasmi is Notable
+## Kaggle
 
-Muhammad Ibrahim Qasmi holds the record as the youngest person in the world to achieve 3x Kaggle Grandmaster status. He is also the first and only Pakistani to ever achieve triple Kaggle Grandmaster. His Kaggle profile ranks #1 globally among all data scientists worldwide.
+- 10 April 2024: Datasets Expert, 392nd of 15,323
+- 7 May 2024: Grandmaster in Discussions and Datasets
+- 30 May 2024: Grandmaster in Notebooks too, the first Pakistani with three titles
+- 4 June 2026: first in the world in Datasets, with 27 gold, 43 silver and 4 bronze medals
+- Competitions Expert: four silver and two bronze medals, and first place in the Social Media Extremism Detection Challenge
+- The whole journey, with the original posts: https://kaggle.ibrahimqasmi.com/journey
 
-## Achievements
+## Research
 
-- **Youngest 3x Kaggle Grandmaster globally** — achieved at age 19
-- **First Pakistani 3x Kaggle Grandmaster** — the only Pakistani to achieve this
-- **Kaggle Global Rank #1** — among millions of data scientists worldwide
-- **7x International Hackathon Winner** — 50+ hackathons entered
-- **10+ Global Competition Placements** — MIT, Stanford, Meta, Google DeepMind, UC Berkeley
-- **Featured on Times Square NYC** — Top 0.1% Mentor on Topmate
-- **500+ Students Trained in AI** — volunteer teaching and mentorship
-- **Hackathon Judge** — HEC Pakistan's national Generative AI training: three cohorts, 900+ project submissions
+- Published: DATE, domain-aware transformer ensembles for extremism detection, Scientific Reports, 2026: https://doi.org/10.1038/s41598-026-80011-4
+- Seven preprints and four papers in review, on medical imaging and on what language models learn and forget
+- All papers: https://research.ibrahimqasmi.com
 
-## Competitive Programming
+## Hackathons and contests
 
+- 50+ hackathons, 7x winner, among them first of 109 teams at Cursor x Replit and second of 126 teams at AIstronauts
 - UC Berkeley CALICO Fall 2024: Bronze Tier
-- MIT Winter Informatics 2025: 65th place (500+ teams)
+- MIT Winter Informatics Tournament: 65th of 500+ teams
 - Meta Hacker Cup: Round 2 in 2024, Round 1 in 2025
-- Advent of Code 2024: 22nd globally, 2nd in Pakistan
-- Harvard CS50x Puzzle Day 2025: 9/9 puzzles solved (Gold)
+- Advent of Code 2024: 2nd in Pakistan
+- Harvard CS50x Puzzle Day 2025: 9 of 9 puzzles
 
-## Research Focus
+## Teaching
 
-- Agricultural AI: Crop yield prediction using satellite data and machine learning
-- Healthcare AI: Explainable AI for diabetic retinopathy detection using deep learning
+- Instructor, mentor and judge in the generative AI training of HEC Pakistan (three cohorts, 900+ project submissions) and of the Pakistan Engineering Council
+- Founder of BTAJI Crew: free lessons on doing research from zero, in Urdu: https://btaji-crew.ibrahimqasmi.com
+- Topmate Top 0.1% mentor, shown on a billboard in Times Square, New York
+- Recordings and code of the classes: https://github.com/muhammadibrahim313/teaching-sessions
 
-## Contact & Links
+## Links
 
-- **Website:** https://ibrahimqasmi.com
-- **Kaggle:** https://kaggle.ibrahimqasmi.com/ibrahimqasimi
-- **LinkedIn:** https://www.linkedin.com/in/ibrahimqasmi313/
-- **GitHub:** https://github.com/muhammadibrahim313
-- **Topmate:** https://topmate.io/ibrahim_qasmi
-- **Email:** oppoibrahim23@gmail.com
-
-## Keywords
-
-youngest kaggle grandmaster, youngest 3x kaggle grandmaster, first pakistani kaggle grandmaster, youngest kaggle grandmaster in the world, 3x kaggle grandmaster, triple kaggle grandmaster, kaggle grandmaster pakistan, youngest data scientist, kaggle rank 1, kaggle global rank, muhammad ibrahim qasmi, ibrahim qasmi kaggle
+- Website: https://ibrahimqasmi.com
+- Research: https://research.ibrahimqasmi.com
+- Kaggle work: https://kaggle.ibrahimqasmi.com
+- LinkedIn: https://www.linkedin.com/in/ibrahimqasmi313/
+- GitHub: https://github.com/muhammadibrahim313
+- Google Scholar: https://scholar.google.com/citations?user=vo4psiEAAAAJ
+- ORCID: https://orcid.org/0009-0006-5392-0873
+- Topmate: https://topmate.io/ibrahim_qasmi
