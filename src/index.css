@@ -214,6 +214,8 @@ section { position: relative; padding: clamp(60px, 6.4vw, 104px) var(--side); }
 /* ---------- teaching */
 .teaching .two { grid-template: 'pic head' auto 'pic body' 1fr / minmax(0, 1.1fr) minmax(0, 1fr); }
 .classes { margin-top: 22px; }
+.classes > li { display: flex; flex-direction: column; }
+.classes .links { margin-top: auto; }
 /* each class is a line with four stops */
 .classes ol { margin-bottom: 18px; padding: 20px 24px; background: var(--raise); border-radius: var(--round); }
 .classes ol li { position: relative; padding: 6px 0 6px 28px; font-weight: 500; }
