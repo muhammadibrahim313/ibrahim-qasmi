@@ -310,3 +310,18 @@ h1 { text-wrap: balance; }
 .hero-thin a:hover{color:#fff}
 .hero-thin a svg{display:inline;transition:translate .25s}
 .hero-thin a:hover svg{translate:.3rem 0}
+
+/* The page in the colours of maggieappleton.com: cream paper, dark grey text, sea blue where she has pink */
+@font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(./assets/lato-700.woff2) format('woff2')}
+:root{--background:48 22% 95.5%;--foreground:60 1% 21%;--card:48 45% 98%;--card-foreground:60 1% 21%;--popover:48 45% 98%;--popover-foreground:60 1% 21%;--primary:191 100% 28%;--primary-foreground:0 0% 100%;--accent:187 96% 37%;--accent-foreground:0 0% 100%;--secondary:24 9% 89%;--secondary-foreground:60 1% 21%;--muted:24 9% 89%;--muted-foreground:60 3% 32%;--border:60 3% 85%;--input:60 3% 85%;--ring:191 100% 28%;--card-hover:24 9% 89%;--neon-glow:none}
+body,p,span,div,a,li,button{font-family:Lato,sans-serif!important}
+body{color:hsl(var(--foreground))}
+h1,h2,h3,h4,h5,h6{font-family:Philosopher,Georgia,serif!important;font-weight:400!important;letter-spacing:0}
+h2,h2 span{background:none!important;color:hsl(var(--foreground))!important;-webkit-text-fill-color:currentColor}
+section>div h2{font-size:clamp(2.1rem,3.9vw,3.5rem)!important}
+main a{transition:color .18s}
+main a:not([class*=bg-primary]):hover{color:#04a5bb}
+main a svg{transition:translate .3s,color .3s}
+main a:hover svg{translate:.2rem 0}
+.neon-border,.image-viewer{box-shadow:none}
+.hero-thin a:hover{color:#04a5bb}
