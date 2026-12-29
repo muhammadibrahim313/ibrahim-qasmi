@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/card';
 const classes = [
   {
     title: 'Building with advanced AI models',
+    course: 'Pakistan Engineering Council, Cohort 3, week 3',
     who: 'Taught with Hassan Mehmood. I led part 2.',
     steps: ['Your voice', 'Speech to text', 'A model answers', 'Text to speech'],
     text: 'We built an app you can talk to, live in Colab, and put it online on Hugging Face Spaces.',
@@ -16,6 +17,7 @@ const classes = [
   },
   {
     title: 'From raw text to a fine-tuned model',
+    course: 'Pakistan Engineering Council, Cohort 3, week 3',
     who: 'I taught the full class.',
     steps: ['50,000 film reviews', 'Clean the text', 'Fine-tune DistilBERT', 'Good or bad review?'],
     text: 'Getting the data, cleaning it and fine-tuning a language model on it, from zero, in two hours.',
@@ -31,13 +33,14 @@ const RecordedClasses = () => (
       Watch Me Teach
     </h3>
     <p className="text-muted-foreground mb-8 max-w-3xl">
-      Two classes for engineers in the Pakistan Engineering Council's Generative AI course, Cohort 3, week 3.
+      Classes I gave in Pakistan's national Generative AI courses. Open one and build along.
     </p>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
       {classes.map((c) => (
         <Card key={c.title} className="p-6 neon-border flex flex-col">
           <h4 className="text-xl font-semibold">{c.title}</h4>
-          <p className="text-primary font-medium mt-1">{c.who}</p>
+          <p className="text-sm text-muted-foreground mt-1">{c.course}</p>
+          <p className="text-primary font-medium mt-2">{c.who}</p>
           <ol className="grid grid-cols-2 xl:grid-cols-4 gap-2 mt-5" aria-label="What we built, step by step">
             {c.steps.map((step, i) => (
               <li key={step} className="rounded-md bg-primary/10 px-3 py-2 text-sm leading-snug">
