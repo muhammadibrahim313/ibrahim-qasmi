@@ -25,6 +25,22 @@ const Education = () => {
         "Active participant in university tech competitions",
         "Research focus on healthcare AI applications"
       ]
+    },
+    {
+      degree: "Data Science with Bioengineering Applications",
+      institution: "Program by professors of UC Irvine and UC San Diego",
+      location: "Online",
+      period: "Autumn 2024",
+      status: "Five weeks",
+      focus: "Data science for bioengineering research",
+      description: "Taught by Prof. Chen Li and Prof. Faisal Nawab (UC Irvine) and Prof. Reem Khojah (UC San Diego). Weekly lectures and practice with real bioengineering data.",
+      coursework: [
+        "Data science for engineers",
+        "Bioengineering datasets"
+      ],
+      achievements: [
+        "Wrote a summary of all five weeks for other students"
+      ]
     }
   ];
 
