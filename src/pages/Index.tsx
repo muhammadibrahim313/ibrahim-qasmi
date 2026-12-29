@@ -19,7 +19,7 @@ import CommunityLeadership from '@/components/CommunityLeadership';
 import Publications from '@/components/Publications';
 import ImageViewer from '@/components/ImageViewer';
 import ModeSwitch from '@/components/ModeSwitch';
-import { LOGOS } from '@/data/logos';
+import { BRAND, LOGOS, WHITE_INSIDE } from '@/data/logos';
 import ScrollToTop from '@/components/ScrollToTop';
 
 
@@ -45,25 +45,25 @@ const Index = () => {
       <ImageViewer />
       
       <main id="main-content" className="pt-20">
-        <div id="home"><Hero /></div>
-        <div id="about"><About /></div>
+        <Hero />
+        <About />
         <News />
         <Achievements />
-        <div id="skills"><Skills /></div>
-        <div id="projects"><Projects /></div>
+        <Skills />
+        <Projects />
         <KaggleGallery />
         
-        <div id="experience"><Experience /></div>
-        <div id="mentorship"><MentorshipVolunteering /></div>
+        <Experience />
+        <MentorshipVolunteering />
         <StudentNotes />
-        <div id="community-leadership"><CommunityLeadership /></div>
-        <div id="publications"><Publications /></div>
+        <CommunityLeadership />
+        <Publications />
         <Recommendations />
-        <div id="blogs"><Blogs /></div>
+        <Blogs />
         <Education />
-        <div id="testimonials"><Testimonials /></div>
+        <Testimonials />
 
-        <div id="contact"><Contact /></div>
+        <Contact />
       </main>
 
       {/* Footer */}
@@ -71,9 +71,9 @@ const Index = () => {
         <div className="container-custom max-w-4xl mx-auto px-4">
           <div className="text-center space-y-6">
             {/* Profiles */}
-            <nav aria-label="Profiles" className="flex flex-wrap justify-center gap-x-6 text-muted-foreground">
+            <nav aria-label="Profiles" className="grid grid-cols-2 pl-6 sm:pl-0 sm:flex sm:flex-wrap sm:justify-center gap-x-7 text-foreground">
               {PROFILES.map(([name, url]) => (
-                <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[44px] hover:text-primary hover:underline underline-offset-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4 shrink-0"><path d={LOGOS[name]} /></svg>{name}</a>
+                <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[44px] hover:text-primary hover:underline underline-offset-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-6 w-6 shrink-0" style={{ color: BRAND[name] }}>{WHITE_INSIDE.includes(name) && <circle cx="12" cy="12" r={name === 'YouTube' ? 6 : 10.5} fill="#fff" />}<path d={LOGOS[name]} /></svg>{name}</a>
               ))}
             </nav>
             
@@ -84,7 +84,7 @@ const Index = () => {
             
             {/* Tagline */}
             <p className="text-muted-foreground text-sm">
-              AI Engineer & 3× Kaggle Grandmaster | 7× Hackathon Winner
+              Data Scientist & 3× Kaggle Grandmaster | 7× Hackathon Winner
             </p>
           </div>
         </div>
