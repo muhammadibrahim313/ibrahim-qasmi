@@ -1,0 +1,21 @@
+const { S, paper, C, f, R, O, P, L, G, clip, ground, T, lines, svg } = require('./kit.cjs');
+const A = {};
+const leaf = (x, y, r, k = 1, c = C.leaf, c2 = C.leaf2) => G(`translate(${x} ${y}) rotate(${r}) scale(${k})`, f('M0 0C-30 -20 -34 -62 0 -96C34 -62 30 -20 0 0Z', c, [c2, 20, .35, 1.05, .9]), L('M0 -4V-70', c2, 3.5, 'opacity=".7"'));
+const soil = (w = 128) => ground(280, 404, w + 26, 11, .32) + f(`M${280 - w} 402C${280 - w * .8} 350 ${280 - w * .3} 338 280 338S${280 + w * .8} 350 ${280 + w} 402Z`, C.wood2, [C.ink2, 70, .3, 1.3, .6]) + [[-58, 384], [-20, 366], [34, 380], [66, 390], [6, 392]].map(([a, y]) => f(O(280 + a * w / 128, y, 5), C.wood)).join('');
+const stem = (h, bend = 0, w = 12) => S(`M280 346C${280 + bend} ${346 - h * .4} ${280 - bend} ${346 - h * .7} 280 ${346 - h}`, C.leaf2, w, [C.ink2, 0, .4, 1.3, .4]);
+const pair = (y, r, k, c, c2) => leaf(280, y, -r, k, c, c2) + leaf(280, y, r, k, c, c2);
+const lite = '#c3dd7c';
+A.g1 = () => svg([soil(), G('rotate(-24 280 316)', f(O(280, 312, 25, 34), C.wood, [C.wood2, 50, .3, 1, .9]), L('M280 284V338', C.wood2, 4, 'opacity=".7"')), S('M284 280C286 262 294 250 306 246', C.leaf, 11), leaf(302, 250, 64, .36, lite)]);
+A.g2 = () => svg([soil(), stem(74), pair(276, 52, .72, lite)]);
+A.g3 = () => svg([soil(), stem(134, 10), pair(286, 70, .8), pair(216, 40, .74, lite)]);
+A.g4 = () => svg([soil(), stem(196, 12), pair(304, 78, .84), pair(236, 60, .86), pair(158, 32, .72, lite)]);
+A.g5 = () => svg([soil(), stem(246, 10, 14), pair(312, 80, .8), pair(254, 68, .94), pair(190, 54, .88), pair(118, 28, .7, lite), f(O(280, 74, 17), C.coral, [C.coral2, 60, .3, 1, .8])]);
+const crown = (list) => list.map(([x, y, r, c, c2]) => f(O(x, y, r, r * .92), c, [c2, 55, .3, 1.05, .9])).join('');
+const trunk = (w, y, extra = '') => f(`M${280 - w} 352C${280 - w * .7} 300 ${280 - w * .7} 260 ${280 - w * .6} ${y}H${280 + w * .6}C${280 + w * .7} 260 ${280 + w * .7} 300 ${280 + w} 352Z`, C.wood, [C.wood2, 10, .3, 1, .9]) + extra;
+A.g6 = () => svg([soil(140), trunk(17, 190), crown([[226, 196, 56, C.leaf, C.leaf2], [334, 196, 56, C.leaf, C.leaf2], [280, 142, 74, C.leaf, C.leaf2], [256, 118, 34, lite, C.leaf]])]);
+A.g7 = () => svg([soil(150), trunk(23, 200, L('M280 250 230 206M280 236 330 196', C.wood2, 11)), crown([[190, 200, 58, C.leaf, C.leaf2], [370, 200, 58, C.leaf, C.leaf2], [226, 132, 66, C.leaf, C.leaf2], [336, 132, 66, C.leaf, C.leaf2], [280, 92, 62, C.leaf, C.leaf2], [280, 178, 58, C.leaf, C.leaf2], [246, 96, 34, lite, C.leaf], [350, 178, 24, lite, C.leaf]]), [[214, 168], [300, 128], [352, 144], [262, 196]].map(([x, y]) => [0, 72, 144, 216, 288].map(a => G(`translate(${x} ${y}) rotate(${a})`, f(O(0, -9, 6, 8), C.pink))).join('') + f(O(x, y, 5), C.coral))]);
+A.g8 = () => svg([soil(160), trunk(28, 206, L('M280 262 214 210M280 248 346 198', C.wood2, 13)), crown([[166, 204, 60, C.leaf, C.leaf2], [394, 204, 60, C.leaf, C.leaf2], [206, 128, 72, C.leaf, C.leaf2], [354, 128, 72, C.leaf, C.leaf2], [280, 82, 72, C.leaf, C.leaf2], [280, 170, 70, C.leaf, C.leaf2], [240, 78, 38, lite, C.leaf], [372, 112, 26, lite, C.leaf]]),
+  [[170, 214, C.coral, C.coral2], [248, 142, C.amber, C.amber2], [326, 88, C.coral, C.coral2], [392, 190, C.amber, C.amber2], [310, 200, C.coral, C.coral2], [196, 108, C.amber, C.amber2]].map(([x, y, c, c2]) => f(O(x, y, 15), c, [c2, 60, .3, 1, .85]) + L(`M${x} ${y - 14}v-8`, C.wood2, 4)), G('rotate(-9 420 372)', f(R(382, 356, 76, 18, 3), C.sky2, [C.ink2, 0, .3, 1.4, .5]), f(R(388, 338, 68, 18, 3), C.coral, [C.coral2, 0, .3, 1, .8]), paper(R(392, 322, 60, 16, 2)))]);
+// The cup on the highest step
+A.cup = () => svg([ground(280, 408, 110), L('M206 90C120 66 130 214 222 208', C.amber2, 20), L('M354 90C440 66 430 214 338 208', C.amber2, 20), f('M196 52H364C364 180 346 256 280 270C214 256 196 180 196 52Z', C.amber, [C.amber2, 20, .4, 1, .9]), f(O(280, 52, 84, 17), C.amber2, [C.wood2, 80, .1, 1, .8]), L('M224 92C226 152 236 190 254 214', C.white, 12, 'opacity=".6"'), T(292, 172, 78, '1', C.white, 800), f(P([262, 266], [298, 266], [310, 334], [250, 334]), C.amber, [C.amber2, 20, .3, 1, .9]), f(R(212, 330, 136, 30, 8), C.amber, [C.amber2, 20, .3, 1, .9]), f(R(196, 356, 168, 48, 8), C.slate, [C.ink2, 20, .2, 1, .8])]);
+module.exports = A;
