@@ -31,6 +31,7 @@ import spotConnectImg from '@/assets/projects/spot-connect.jpg';
 import nemotronImg from '@/assets/projects/nemotron.jpg';
 import agentForceImg from '@/assets/projects/agent-force.jpg';
 import techflowImg from '@/assets/projects/techflow-ai.jpg';
+import vibeArchitectImg from '@/assets/projects/vibe-architect.jpg';
 import clinicQueImg from '@/assets/projects/clinic-que.jpg';
 
 // Kaggle project images — card 1 keeps NCAA art, cards 2–16 use curated Unsplash photos
@@ -401,6 +402,18 @@ const Projects = () => {
         github: "https://github.com/muhammadibrahim313/Clinic_Que"
       },
       image: clinicQueImg
+    },
+    {
+      title: "VibeArchitect CLI",
+      domain: "Developer Tools",
+      platform: "Devpost",
+      event: "Devpost hackathon",
+      description: "Say what you want, approve it with a gesture, and the command line writes the code",
+      techStack: ["Python", "AI Agents", "Voice"],
+      links: {
+        github: "https://github.com/HassanMehmood413/VibeArchitect-CLI"
+      },
+      image: vibeArchitectImg
     },
     {
       title: "Agent Force",
