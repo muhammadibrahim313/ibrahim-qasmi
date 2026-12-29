@@ -37,18 +37,14 @@ const Achievements = () => {
       subtitle: "Topmate Top 0.1% Mentor",
       description: "Global recognition for exceptional mentorship and AI expertise",
       image: newyorkImage,
-      icon: <Globe className="h-6 w-6" />,
-      badge: "Global Recognition",
-      badgeColor: "bg-gradient-to-r from-purple-500 to-pink-500"
+      icon: <Globe className="h-6 w-6" />
     },
     {
       title: "3× Kaggle Grandmaster",
       subtitle: "Notebooks • Discussions • Datasets",
       description: "First Pakistani and 88th person in the world to reach all three, at 19",
       image: kaggleGMImage,
-      icon: <Trophy className="h-6 w-6" />,
-      badge: "Kaggle Elite",
-      badgeColor: "bg-gradient-to-r from-cyan-500 to-blue-500"
+      icon: <Trophy className="h-6 w-6" />
     }
   ];
 
@@ -294,11 +290,6 @@ const Achievements = () => {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute top-4 left-4">
-                    <Badge className={`${achievement.badgeColor} text-white border-0`}>
-                      {achievement.badge}
-                    </Badge>
-                  </div>
                 </div>
                 <CardHeader>
                   <div className="flex items-center gap-3">
