@@ -2,6 +2,15 @@ import { MapPin, Download, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 
+const FACTS = [
+  ['3×', 'Kaggle Grandmaster'],
+  ['#1', 'In the world, Kaggle Datasets'],
+  ['7×', 'Hackathon Winner'],
+  ['50+', 'Hackathons and competitions'],
+  ['100+', 'AI Projects'],
+  ['500+', 'Mentorship Hours'],
+];
+
 const About = () => {
   return (
     <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 bg-card/30">
@@ -63,26 +72,13 @@ const About = () => {
             </div>
 
             {/* Stats & Achievements */}
-            <div className="grid grid-cols-2 gap-6 slide-up">
-              <Card className="p-6 text-center card-hover neon-border">
-                <div className="text-3xl font-bold text-primary mb-2">3×</div>
-                <div className="text-sm text-muted-foreground">Kaggle Grandmaster</div>
-              </Card>
-              
-              <Card className="p-6 text-center card-hover neon-border">
-                <div className="text-3xl font-bold text-primary mb-2">7×</div>
-                <div className="text-sm text-muted-foreground">Hackathon Winner</div>
-              </Card>
-              
-              <Card className="p-6 text-center card-hover neon-border">
-                <div className="text-3xl font-bold text-primary mb-2">100+</div>
-                <div className="text-sm text-muted-foreground">AI Projects</div>
-              </Card>
-              
-              <Card className="p-6 text-center card-hover neon-border">
-                <div className="text-3xl font-bold text-primary mb-2">500+</div>
-                <div className="text-sm text-muted-foreground">Mentorship Hours</div>
-              </Card>
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 slide-up">
+              {FACTS.map(([number, label]) => (
+                <Card key={label} className="p-6 text-center card-hover neon-border">
+                  <div className="text-3xl font-bold text-primary mb-2">{number}</div>
+                  <div className="text-sm text-muted-foreground">{label}</div>
+                </Card>
+              ))}
             </div>
           </div>
         </div>
