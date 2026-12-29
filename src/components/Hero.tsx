@@ -1,7 +1,7 @@
 import { ExternalLink, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AnimatedGridBackground from './AnimatedGridBackground';
-import profileImage from '@/assets/profile-image.png';
+import profileImage from '@/assets/me-clear.webp';
 const Hero = () => {
   return <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 sm:pt-6 pb-16">
       {/* Animated Grid Background */}
@@ -87,11 +87,11 @@ const Hero = () => {
                 <div className="absolute inset-0 bg-primary/5 backdrop-blur-sm rounded-3xl transform rotate-3 scale-105" />
                 
                 {/* Gradient Border Frame */}
-                <div className="relative p-1 rounded-3xl bg-gradient-to-r from-primary via-accent to-primary animate-pulse">
-                  <div className="bg-background/10 backdrop-blur-md rounded-3xl p-2">
-                    <img src={profileImage} alt="Muhammad Ibrahim Qasmi - AI Engineer" className="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover rounded-2xl transition-all duration-500 group-hover:scale-105" style={{
+                <div className="relative p-1 rounded-3xl bg-gradient-to-r from-primary to-second">
+                  <div className="bg-background rounded-3xl p-2">
+                    <img src={profileImage} alt="Muhammad Ibrahim Qasmi - AI Engineer" className="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover object-top rounded-2xl bg-gradient-to-b from-secondary to-primary/60 transition-all duration-500 group-hover:scale-105" style={{
                     animation: 'float 6s ease-in-out infinite',
-                    filter: 'drop-shadow(0 20px 40px rgba(8, 145, 178, 0.3))'
+                    filter: 'drop-shadow(0 20px 40px hsl(var(--primary)/0.3))'
                   }} loading="lazy" onError={e => {
                     e.currentTarget.style.display = 'none';
                   }} />
