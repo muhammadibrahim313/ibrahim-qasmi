@@ -74,7 +74,7 @@ const Education = () => {
                 <div>
                   <p className="text-primary font-semibold">{edu.period} · {edu.status}</p>
                   <h3 className="text-3xl lg:text-[2.4rem] text-foreground mt-2 leading-tight">{edu.degree}</h3>
-                  <p className="flex items-center gap-3 text-lg text-foreground mt-4"><img src={bzu} alt="" className="h-14 w-14 shrink-0 rounded-lg" /><span>{edu.institution}, {edu.location}</span></p>
+                  <p className="flex items-center gap-3 text-lg text-foreground mt-4"><img src={bzu} alt="" className="h-16 w-16 shrink-0 rounded-full" /><span>{edu.institution}, {edu.location}</span></p>
                   <p className="text-muted-foreground mt-3">{edu.focus}</p>
                   {edu.link && <SiteLink href={edu.link[1]} />}
                 </div>
