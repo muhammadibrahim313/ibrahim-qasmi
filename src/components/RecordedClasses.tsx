@@ -36,12 +36,12 @@ const classes: {
   {
     title: 'AI agents that read your email',
     course: 'Higher Education Commission, module 5, November 2025',
-    who: 'I led the practical, with n8n and CrewAI.',
+    who: 'Taught with Hassan Mehmood. I led the practical.',
     steps: ['Get your emails', 'An agent reads them', 'It writes a summary', 'A clean report'],
-    text: 'What an agent is, then building one without code: it goes through a Gmail inbox and writes the report for you.',
-    videos: [],
+    text: 'What an agent is, then building one in n8n without code: it goes through a Gmail inbox and writes the report for you.',
+    videos: [{ label: 'Watch the class', length: '2:05', href: 'https://www.youtube.com/watch?v=kHUx3yBPe6I' }],
     code: 'https://github.com/muhammadibrahim313/Genai-Class-n8n',
-    codeLabel: 'Get the workflow',
+    codeLabel: 'Workflow',
     slides: 'https://github.com/HassanMehmood413/GenAI-Session-AgenticAI',
   },
 ];
@@ -95,7 +95,7 @@ const RecordedClasses = () => (
             </a>
             {c.slides && (
               <a href={c.slides} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline">
-                Slides and notes
+                Slides
               </a>
             )}
           </div>
