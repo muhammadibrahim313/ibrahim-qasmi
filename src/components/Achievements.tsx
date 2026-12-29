@@ -300,7 +300,7 @@ const Achievements = () => {
                   <div className="flex items-center gap-3">
                     <div className="text-primary">{achievement.icon}</div>
                     <div>
-                      <CardTitle className="text-lg sm:text-xl md:text-2xl">{achievement.title}</CardTitle>
+                      <CardTitle className="text-lg sm:text-xl md:text-2xl"><CardLink href={achievement.image} label={`${achievement.title}, open the picture`}>{achievement.title}</CardLink></CardTitle>
                       <CardDescription className="text-lg font-medium text-primary">
                         {achievement.subtitle}
                       </CardDescription>
@@ -388,7 +388,7 @@ const Achievements = () => {
                   <div className="flex items-start gap-3">
                     <div className="text-primary mt-1">{contest.icon}</div>
                     <div>
-                      <CardTitle className="text-lg leading-tight">{contest.title}</CardTitle>
+                      <CardTitle className="text-lg leading-tight"><CardLink href={contest.image} label={`${contest.title}, open the picture`}>{contest.title}</CardLink></CardTitle>
                       <Badge variant="outline" className="mt-2 text-xs border-primary/20">
                         {contest.result}
                       </Badge>
