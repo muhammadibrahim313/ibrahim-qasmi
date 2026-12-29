@@ -1,16 +1,6 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import CardLink from '@/components/CardLink';
 import RecordedClasses from '@/components/RecordedClasses';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { 
-  Users, 
-  ExternalLink, 
-  Calendar,
-  Award,
-  Heart,
-  TrendingUp
-} from 'lucide-react';
+import { ArrowUpRight, Heart } from 'lucide-react';
 
 const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
 
@@ -120,12 +110,6 @@ const MentorshipVolunteering = () => {
     }
   ];
 
-  const topmateStats = [
-    { number: "70+", label: "Sessions Conducted" },
-    { number: "500+", label: "Mentorship Hours" },
-    { number: "Top 0.1%", label: "Mentor Badge" },
-    { number: "95%", label: "Success Rate" }
-  ];
 
   return (
     <section id="mentorship" className="section-padding bg-card/30">
@@ -166,118 +150,28 @@ const MentorshipVolunteering = () => {
 
         <RecordedClasses />
 
-        {/* Topmate Stats */}
-        <div className="mb-16">
-          <Card className="p-8 card-hover neon-border bg-card/50 backdrop-blur-sm">
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl mb-2 flex items-center justify-center gap-3">
-                <Users className="h-6 w-6 text-primary" />
-                Topmate Mentorship Impact
-              </CardTitle>
-              <CardDescription className="text-base">
-                Comprehensive career guidance and technical mentorship
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
-                {topmateStats.map((stat, index) => (
-                  <div key={index} className="text-center">
-                    <div className="text-3xl font-bold text-primary mb-2 impact-stat">
-                      {stat.number}
-                    </div>
-                    <div className="text-sm text-muted-foreground font-medium">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
+        {/* One to one, and for free: beside each other */}
+        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-4">
+          <article className="group relative flex flex-col rounded-xl border border-border bg-card/50 p-6 sm:p-8 hover:border-primary">
+            <h3 className="text-2xl text-foreground">One to one, on Topmate</h3>
+            <p className="mt-1.5 text-muted-foreground">Kaggle, careers, hackathons and interviews. You bring the question, we solve it together.</p>
+            <dl className="my-7 grid grid-cols-3 gap-4">
+              {[['4.9 of 5', 'from 78 ratings'], ['Top 0.1%', 'of all mentors'], ['500+', 'hours of mentoring']].map(([n, l]) => <div key={l}><dt className="text-2xl sm:text-3xl font-bold text-primary">{n}</dt><dd className="mt-1 text-sm text-muted-foreground">{l}</dd></div>)}
+            </dl>
+            <p className="mt-auto inline-flex items-center gap-1.5 font-semibold text-primary"><CardLink href="https://topmate.io/ibrahim_qasmi">Read the reviews and book</CardLink> <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></p>
+          </article>
+          <article className="group relative flex flex-col rounded-xl border border-border bg-card/50 p-6 sm:p-8 hover:border-primary">
+            <h3 className="flex items-center gap-2.5 text-2xl text-foreground"><Heart className="h-5 w-5 text-primary" aria-hidden="true" /> Volunteer work</h3>
+            <div className="mt-5 flex items-start gap-4">
+              <img src="/certificates/datakind.jpg" alt="" width="1500" height="1061" loading="lazy" className="w-24 sm:w-28 h-auto shrink-0 rounded-md" />
+              <div>
+                <h4 className="text-lg leading-snug text-foreground">DataKind, Financial Inclusion DataKit</h4>
+                <p className="mt-1 text-sm text-primary">March and April 2025</p>
               </div>
-              
-              <div className="text-center space-y-4">
-                <div className="flex flex-wrap justify-center gap-2 mb-4">
-                  <Badge className="bg-primary/10 text-primary border-primary/20">
-                    Kaggle Competitions
-                  </Badge>
-                  <Badge className="bg-primary/10 text-primary border-primary/20">
-                    Career Guidance
-                  </Badge>
-                  <Badge className="bg-primary/10 text-primary border-primary/20">
-                    Hackathon Strategies
-                  </Badge>
-                  <Badge className="bg-primary/10 text-primary border-primary/20">
-                    Technical Interviews
-                  </Badge>
-                </div>
-                
-                <Button asChild className="bg-primary hover:bg-primary/90">
-                  <a 
-                    href="https://topmate.io/ibrahim_qasmi" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                  >
-                    <Calendar className="mr-2 h-4 w-4" />
-                    Book a Session
-                    <ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Volunteer Work Highlight */}
-        <div>
-          <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
-            <Heart className="h-6 w-6 text-primary" />
-            Volunteer Work
-          </h3>
-          
-          <Card className="p-6 card-hover neon-border slide-up group transition-all duration-500 hover:shadow-2xl hover:-translate-y-1">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
-            <CardHeader className="relative">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                  <Award className="h-6 w-6" />
-                </div>
-                <div className="flex-1">
-                  <CardTitle className="text-xl mb-2">
-                    DataKind - Financial Inclusion DataKit Event
-                  </CardTitle>
-                  <CardDescription className="text-primary font-medium text-base">
-                    Data Science Volunteer
-                  </CardDescription>
-                  <Badge variant="outline" className="mt-2 border-primary/20">
-                    March 18 - April 30, 2025
-                  </Badge>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="relative">
-              <div className="space-y-4">
-                <p className="text-muted-foreground">
-                  Contributed to economic opportunity analysis through data science methodologies, 
-                  helping improve financial inclusion initiatives for underserved communities.
-                </p>
-                
-                <div className="flex items-center gap-2 text-primary">
-                  <TrendingUp className="h-4 w-4" />
-                  <span className="font-medium">Economic opportunity analysis impact</span>
-                </div>
-
-                <div className="pt-4">
-                  <div className="text-center">
-                    <a href="/certificates/datakind.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the DataKind certificate" className="block w-40 mx-auto mb-4 rounded-lg overflow-hidden border border-primary/20 hover:border-primary/60 transition-colors">
-                        <img src="/certificates/datakind.jpg" alt="DataKind certificate for Muhammad Ibrahim Qasmi" width="1500" height="1061" loading="lazy" className="w-full h-auto" />
-                      </a>
-                    <p className="text-sm text-muted-foreground">
-                      DataKind Certificate
-                      <br />
-                      <span className="text-xs">(Click to view)</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">I analysed data about economic opportunity, to help bring financial services to people who are left out.</p>
+            <p className="mt-auto pt-5 inline-flex items-center gap-1.5 font-semibold text-primary"><CardLink href="/certificates/datakind.jpg">See the certificate</CardLink> <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></p>
+          </article>
         </div>
         </div>
       </div>
