@@ -56,21 +56,21 @@ const Achievements = () => {
     {
       title: "Cursor × Replit Hackathon",
       result: "🥇 Gold Medal (1st of 109 teams)",
-      description: "🥇 Gold Medal - 1st place among 836 participants and 109 competing teams in this AI-powered development tools competition",
+      description: "836 people in 109 teams, all building with AI coding tools",
       image: hackathonGoldImage,
       icon: <Medal className="h-5 w-5" />
     },
     {
       title: "AI Astronauts: Space Agents",
       result: "🥈 Silver Medal",
-      description: "🥈 Silver Medal - 2nd place among 1,056 participants and 126 teams, developing Mars colonization solutions using AI agents",
+      description: "1,056 people in 126 teams. We built Humans to Mars, with AI agents that plan a life on Mars",
       image: aiAstronatImage,
       icon: <Star className="h-5 w-5" />
     },
     {
       title: "WordSprint Hackathon",
       result: "🥈 2nd Place",
-      description: "🥈 2nd Place - WordPress plugin innovation competition with streamlined development workflow tools",
+      description: "WordPress plugin innovation competition with streamlined development workflow tools",
       image: wordSprintImage,
       icon: <Code className="h-5 w-5" />
     },
@@ -84,7 +84,7 @@ const Achievements = () => {
     {
       title: "Women's Health Hackathon",
       result: "🥈 2nd Place",
-      description: "🥈 2nd Place with Team B-taji at the first Women's Health Hackathon, run by Auvra and Project Hysterica. We built HerPeriod, which tracks the cycle and mood and helps to find a doctor or pharmacy. The organisers wrote: “Impressed us with their understanding and efforts of breaking period stigma.”",
+      description: "With Team B-taji at the first Women's Health Hackathon, run by Auvra and Project Hysterica. We built HerPeriod, which tracks the cycle and mood and helps to find a doctor or pharmacy. The organisers wrote: “Impressed us with their understanding and efforts of breaking period stigma.”",
       href: "/certificates/womens-health-result.jpg",
       image: womensHealthImage,
       icon: <Award className="h-5 w-5" />
@@ -99,7 +99,7 @@ const Achievements = () => {
     {
       title: "Aria & Allegro Multimodal Hackathon",
       result: "🏅 Top 6 Finalist",
-      description: "🏅 Top 6 Finalist - Selected from 511 participants and 63 teams, building cutting-edge multimodal AI applications",
+      description: "Selected from 511 participants and 63 teams, building cutting-edge multimodal AI applications",
       image: top6HackImage,
       icon: <Users className="h-5 w-5" />
     }
@@ -154,6 +154,10 @@ const Achievements = () => {
       icon: <Trophy className="h-5 w-5" />,
       medalColor: "border-[#FFD700] shadow-[0_0_15px_rgba(255,215,0,0.3)]",
       resources: [
+        {
+          label: "Certificate",
+          href: extremismDetectionImage
+        },
         {
           label: "1st Place Write-up",
           href: "https://www.kaggle.com/competitions/social-media-extremism-detection-challenge/writeups/social-media-extremism-detection-1st-place-solut"
@@ -411,13 +415,13 @@ const Achievements = () => {
               Kaggle Competition Achievements
             </h3>
             <p className="text-muted-foreground max-w-3xl mx-auto mb-2">
-              I am a 3× Kaggle Grandmaster, and in June 2026 my datasets ranked <span className="text-primary font-semibold">#1 in the world</span>. In competitions I have four silver medals, two bronze and a first place.
+              I am a 3× Kaggle Grandmaster and a Competitions Expert, and in June 2026 my datasets ranked <span className="text-primary font-semibold">#1 in the world</span>. In competitions I have four silver medals, two bronze and a first place.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {kaggleCompetitions.map((competition) => (
               <article key={competition.title} className="group relative flex gap-4 rounded-lg border border-border bg-card/50 p-3 hover:border-primary hover:bg-card transition-colors">
-                <span className="w-24 h-24 flex-shrink-0 rounded-md overflow-hidden"><img src={competition.image} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" /></span>
+                <a href={competition.image} target="_blank" rel="noopener noreferrer" aria-label={`${competition.title}, open the picture`} className="relative z-10 w-24 h-24 flex-shrink-0 rounded-md overflow-hidden cursor-zoom-in"><img src={competition.image} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" /></a>
                 <div className="min-w-0">
                   <h4 className="font-semibold leading-tight group-hover:text-primary transition-colors"><CardLink href={competition.resources[0].href} label={`${competition.title}, ${competition.resources[0].label}`}>{competition.title}</CardLink></h4>
                   <p className="mt-1 text-sm text-foreground">{competition.result} <span className="text-muted-foreground">{competition.rank ? `${competition.rank} of ${competition.teams}` : competition.teams}</span></p>
