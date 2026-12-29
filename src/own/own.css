@@ -75,7 +75,7 @@ main { min-width: 0; padding: 0 clamp(18px, 4.4vw, 64px) 90px; max-width: 1300px
 .hero figure { padding-top: 34%; }
 .hero figure svg { position: absolute; width: 101%; max-width: none; left: 0; top: 0; fill: var(--name); }
 .hero figure > img { position: relative; width: 82%; margin: 0 0 0 auto; transform: translateX(3%); }
-.held { position: absolute; left: -15%; bottom: -2%; width: 66%; pointer-events: none; opacity: 0; transform: translate(-22px, 26px) rotate(-14deg) scale(.7); transform-origin: 60% 100%; transition: opacity .16s, transform .42s var(--spring); }
+.held { display: none; position: absolute; left: -15%; bottom: -2%; width: 66%; pointer-events: none; opacity: 0; transform: translate(-22px, 26px) rotate(-14deg) scale(.7); transform-origin: 60% 100%; transition: opacity .16s, transform .42s var(--spring); }
 
 /* Chapters and sections */
 .chapter { padding-top: clamp(76px, 11vw, 150px); }
@@ -260,6 +260,7 @@ main { min-width: 0; padding: 0 clamp(18px, 4.4vw, 64px) 90px; max-width: 1300px
 
 /* What moves under the mouse */
 @media (hover: hover) {
+  .held { display: block; }
   .rail nav a:not([aria-current]):hover { color: var(--text); } .rail nav a:hover .ico { transform: rotate(-10deg) scale(1.16); }
   .own .book:hover { transform: scale(1.045); } .own .go a:not(.book):hover { text-decoration-color: currentColor; }
   .word:hover::after { transform: scaleY(2.1); } .hero:has(.word.c1:hover) .h1, .hero:has(.word.c2:hover) .h2, .hero:has(.word.c3:hover) .h3, .hero:has(.word.c4:hover) .h4 { opacity: 1; transform: none; }

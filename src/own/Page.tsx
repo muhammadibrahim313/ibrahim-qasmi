@@ -8,7 +8,7 @@ const out = (u: string) => (/^#|^mailto/.test(u) ? {} : { target: '_blank', rel:
 /** A link that covers its whole card: a click anywhere on the card opens it */
 const Big = ({ to, children }: { to: string; children: ReactNode }) => <a className="big" href={to} {...out(to)}>{children}</a>;
 const Links = ({ l }: { l?: (C.Link | undefined)[] }) => (l?.some(Boolean) ? <p className="links">{l.map(x => x && <a key={x[0] + x[1]} href={x[1]} {...out(x[1])}>{x[0]}<Out /></a>)}</p> : null);
-const Art = ({ n, eager }: { n: string; eager?: boolean }) => <img className="art" src={C.art(n)} alt="" width="800" height="629" loading={eager ? undefined : 'lazy'} decoding="async" />;
+const Art = ({ n }: { n: string }) => <img className="art" src={C.art(n)} alt="" width="800" height="629" loading="lazy" decoding="async" />;
 const isLight = (hex: string) => [1, 3, 5].reduce((sum, at, i) => sum + parseInt(hex.slice(at, at + 2), 16) * [0.3, 0.59, 0.11][i], 0) > 150;
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
@@ -112,7 +112,7 @@ const Page = () => {
             <p className="lead">I’m Muhammad Ibrahim Qasmi, a data scientist at Blue Whale Studios, from Sahiwal in Pakistan. At 19 I became a three-time Kaggle Grandmaster, and in June 2026 I was number one in the world in Kaggle Datasets.</p>
             <p className="go"><a className="book" href={C.L.book} {...out(C.L.book)}>Book a session</a><a className="cv" href={C.L.cv} {...out(C.L.cv)}>My CV</a><a className="mail" href={'mailto:' + C.L.mail}>{C.L.mail}</a></p>
           </div>
-          <figure><svg viewBox={SIGN.box} aria-hidden="true"><path d={SIGN.strokes.map(s => s[0]).join('')} /></svg><img src={C.pic('me')} width="1000" height="1000" alt="Muhammad Ibrahim Qasmi" />{HELD.map((n, i) => <span key={n} className={`held h${i + 1}`}><Art n={n} eager /></span>)}</figure>
+          <figure><svg viewBox={SIGN.box} aria-hidden="true"><path d={SIGN.strokes.map(s => s[0]).join('')} /></svg><img src={C.pic('me')} width="1000" height="1000" alt="Muhammad Ibrahim Qasmi" />{HELD.map((n, i) => <span key={n} className={`held h${i + 1}`}><Art n={n} /></span>)}</figure>
         </div>
         <div className="chapter c5 first"><Story /></div>
 
