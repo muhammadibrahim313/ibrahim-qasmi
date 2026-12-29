@@ -27,7 +27,7 @@ const Blogs = () => {
     {
       title: "Deploy Your First Machine Learning Model as a Public API",
       description: "A step-by-step guide for data science students who want to take their models from notebooks to production",
-      date: "Jan 25, 2025",
+      date: "Jan 25, 2026",
       tags: ["Python", "ML"],
       readTime: "8 min",
       link: "https://medium.com/python-in-plain-english/deploy-your-first-machine-learning-model-as-a-public-api-f992ac422f69",
@@ -37,7 +37,7 @@ const Blogs = () => {
     {
       title: "How to Submit to Kaggle Competitions Using MCP (VS Code)",
       description: "A practical guide for Kaggle users who want to go from MCP setup to real competition submissions",
-      date: "Apr 1, 2025",
+      date: "Apr 1, 2026",
       tags: ["Kaggle", "MCP"],
       readTime: "7 min",
       link: "https://medium.com/@ibrahim313/how-to-submit-to-kaggle-competitions-using-mcp-vs-code-9003bbb5af63",
