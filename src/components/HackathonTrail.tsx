@@ -68,7 +68,7 @@ const lablab: Entry[] = [
   { event: 'AIstronauts: Space Agents on a Mission', cert: 'aistronauts-space-agents-on-a-mission', built: 'Humans to Mars', repo: 'Humans-to-Mars', result: '2nd place' },
   { event: 'Co-Creating with GPT-5', cert: 'co-creating-with-gpt-5', built: 'Aurora AI', repo: 'aurora-ai', result: 'Most liked post' },
   { event: 'Aria & Allegro Multimodal Hackathon', cert: 'aria-multimodal-hackathon', built: 'Pulse & Prism', repo: 'aria-and-allegro-hackathon', result: 'Top 6' },
-  { event: 'Internet of Agents @ Solana Skyline', cert: 'internet-of-agents', built: 'Agent Force', repo: 'Agent-Force-' },
+  { event: 'Internet of Agents @ Solana Skyline', cert: 'internet-of-agents', built: 'Agent Force', repo: 'Agent-Force-', result: 'Pitched at the AI/ML API Shark Tank' },
   { event: 'Trae AI IDE: Zero Limits', cert: 'code-craft-ai-x-dev-hackathon', built: 'Third Chair', repo: 'Third-Chair' },
   { event: 'Fall in Love with DeepSeek', cert: 'fall-in-love-with-deepseek', built: 'Deep Love', repo: 'Deep-Love' },
   { event: 'AI for Connectivity II: Resilient Networks', cert: 'ai-for-connectivity-hackathon-building-resilient-networks', built: 'SPOT Connect', repo: 'SPOT-CONNECT' },
