@@ -11,7 +11,7 @@ import rl from '@/assets/notebooks/rl.webp';
 import protein from '@/assets/notebooks/protein.webp';
 
 const SITE = 'https://kaggle.ibrahimqasmi.com/';
-// Nine notebooks, each about something else: field, name, one line, picture, page on my Kaggle site
+// Nine notebooks, each about something else: field, name, one line, photo from Unsplash, page on my Kaggle site
 const NOTEBOOKS: [string, string, string, string, string][] = [
   ['Data analysis', 'Netflix Content', '8,807 titles: where they come from and how the catalogue grew.', netflix, 'netflix-content-intelligence-global-analytics'],
   ['Machine learning', 'Wine Quality', 'Which chemistry makes a wine good? From the data to the model.', wine, 'wine-chemistry-to-quality-ml-guide'],
@@ -31,14 +31,14 @@ const KaggleGallery = () => (
         <h2 className="text-3xl md:text-4xl text-foreground mb-3">Kaggle <span className="text-primary">Gallery</span></h2>
         <p className="text-muted-foreground text-lg">Some of my Kaggle work that you can check out.</p>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {/* The same card as the projects: a photo on top, the words below */}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {NOTEBOOKS.map(([field, name, line, image, page]) => (
-          <article key={page} className="group relative overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary transition-colors duration-300">
-            {/* The picture comes out of the dark on the right, the words stay on plain ground */}
-            <img src={image} alt="" loading="lazy" className="absolute inset-y-0 right-0 h-full w-[46%] object-cover opacity-40 group-hover:opacity-90 transition-opacity duration-500 [mask-image:linear-gradient(to_right,transparent,#000_75%)]" />
-            <div className="relative p-5 pr-[34%] min-h-[9.5rem]">
+          <article key={page} className="group relative rounded-lg bg-card/50 hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+            <div className="aspect-video overflow-hidden rounded-t-lg"><img src={image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" /></div>
+            <div className="p-6">
               <p className="text-sm font-semibold text-primary">{field}</p>
-              <h3 className="text-xl text-foreground mt-1"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink></h3>
+              <h3 className="text-lg text-foreground mt-1"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink></h3>
               <p className="text-sm text-muted-foreground mt-2">{line}</p>
             </div>
           </article>
