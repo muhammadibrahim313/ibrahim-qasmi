@@ -16,6 +16,7 @@ import MentorshipVolunteering from '@/components/MentorshipVolunteering';
 import CommunityLeadership from '@/components/CommunityLeadership';
 import Publications from '@/components/Publications';
 import ScrollToTop from '@/components/ScrollToTop';
+import Picker from '@/theme/Picker';
 
 
 const PROFILES = [
@@ -36,6 +37,7 @@ const Index = () => {
       <Navigation />
       <SocialLinks />
       <ScrollToTop />
+      <Picker />
       
       <main id="main-content" className="pt-20">
         <div id="home"><Hero /></div>
