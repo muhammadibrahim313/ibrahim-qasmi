@@ -34,7 +34,7 @@ const Publications = () => {
       publisher: "Engineering Archive",
       tags: ["Biomechanics", "Healthcare", "Gait Analysis", "Temporal Modeling"],
       description:
-        "Two-stage solution for the CVPR 2026 Children Gait Challenge: a temporal convolutional network predicts gait subtypes from multi-view pose sequences, and a patient-level clinical feature ensemble predicts 34 bilateral EVGS labels. Final submission scored 0.54177 on the public leaderboard, and ranked 4th of the 7 teams in the organisers' final evaluation of the code.",
+        "My report on the AI for Children Challenge at CVPR 2026. A temporal convolutional network predicts gait subtypes from multi-view pose sequences, and an ensemble on clinical features predicts 34 EVGS labels per child. In the organisers' final evaluation it came 2nd of 7 teams in gait scoring and 4th overall. Their CVPR workshop paper describes the method.",
       link: "https://engrxiv.org/preprint/view/7975/version/10268",
     },
     {
@@ -138,6 +138,13 @@ const Publications = () => {
                     aria-label={`Read publication: ${pub.title}`}
                   >
                     Read on {pub.publisher}
+                {pub.also && (
+                  <a href={pub.also.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline mb-4">
+                    {pub.also.text}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+
                     <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
