@@ -1,5 +1,4 @@
-import { ExternalLink, Calendar } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
 import AnimatedGridBackground from './AnimatedGridBackground';
 import profileImage from '@/assets/profile-image.png';
 const Hero = () => {
@@ -12,57 +11,14 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-12 items-center max-w-7xl mx-auto">
           {/* Left Column - Text Content (60%) */}
           <div className="lg:col-span-3 space-y-8">
-            {/* Main Heading */}
-            <div className="space-y-4 fade-in">
-              <h1 className="font-playfair text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-left lg:text-left">
-                <span className="block bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent hover:from-primary hover:to-accent transition-all duration-500 ease-out">
-                  Muhammad Ibrahim Qasmi
-                </span>
-              </h1>
-              
-              <p className="font-playfair text-xl md:text-2xl lg:text-3xl text-muted-foreground font-semibold text-left lg:text-left">Youngest 3× Kaggle Grandmaster</p>
-            </div>
-
-            {/* Description */}
-            <div className="space-y-6 slide-up">
-              <p className="font-playfair text-lg leading-relaxed text-muted-foreground/90 text-left lg:text-left tracking-wider">
-                Solving real problems with <span className="text-primary font-semibold">AI</span>. Sharing what I learn with students who want to grow in <span className="text-primary font-semibold">data science</span>.
+            <h1 className="hero-line text-foreground fade-in"><b>Ibrahim Qasmi</b> solves real problems with AI, and teaches what he learns.</h1>
+            <div className="hero-thin text-foreground/80 slide-up">
+              <p>Youngest 3× Kaggle Grandmaster, <a href="#kaggle-journey">#1 in Datasets <ArrowRight className="h-5 w-5" /></a></p>
+              <p>7× hackathon winner and Top 0.1% mentor on Topmate</p>
+              <p className="mt-6 flex flex-wrap gap-x-10 gap-y-2">
+                <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer">Book a session <ArrowRight className="h-5 w-5" /></a>
+                <a href="#contact">Get in touch <ArrowRight className="h-5 w-5" /></a>
               </p>
-              
-              <div className="flex flex-wrap gap-3 items-center text-left lg:text-left">
-                <span className="text-base font-semibold">
-                  <span className="text-primary text-lg">7×</span> <span className="text-foreground">Hackathon Winner</span>
-                </span>
-                <span className="text-muted-foreground">•</span>
-                <span className="text-base font-semibold">
-                  <span className="text-primary text-lg">Rank #1</span> <span className="text-foreground">Globally in Kaggle Datasets</span>
-                </span>
-                <span className="text-muted-foreground">•</span>
-                <span className="text-base font-semibold">
-                  <span className="text-primary text-lg">Top 0.1%</span> <span className="text-foreground">Topmate Mentor</span>
-                </span>
-              </div>
-              
-              <p className="text-sm text-muted-foreground/70 text-left lg:text-left">
-                📍 Sahiwal, Pakistan
-              </p>
-            </div>
-
-            {/* Call to Action */}
-            <div className="flex flex-col sm:flex-row gap-4 items-start slide-up">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground neon-glow transition-all duration-300 hover:scale-105">
-                <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer" aria-label="Book a session with Ibrahim on Topmate">
-                  <Calendar className="mr-2 h-5 w-5" />
-                  Book a Session
-                  <ExternalLink className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
-              
-              <Button asChild variant="outline" size="lg" className="border-primary text-primary hover:bg-primary/10 transition-all duration-300">
-                <a href="#contact" aria-label="Get in touch with Ibrahim">
-                  Get in Touch
-                </a>
-              </Button>
             </div>
           </div>
 
@@ -89,7 +45,7 @@ const Hero = () => {
                 {/* Gradient Border Frame */}
                 <div className="relative p-1 rounded-3xl bg-gradient-to-r from-primary via-accent to-primary animate-pulse">
                   <div className="bg-background/10 backdrop-blur-md rounded-3xl p-2">
-                    <img src={profileImage} alt="Muhammad Ibrahim Qasmi - AI Engineer" className="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover rounded-2xl transition-all duration-500 group-hover:scale-105" style={{
+                    <img src={profileImage} alt="Muhammad Ibrahim Qasmi - AI Engineer" className="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-80 lg:h-80 object-cover rounded-2xl transition-all duration-500 group-hover:scale-105" style={{
                     animation: 'float 6s ease-in-out infinite',
                     filter: 'drop-shadow(0 20px 40px rgba(8, 145, 178, 0.3))'
                   }} loading="lazy" onError={e => {
