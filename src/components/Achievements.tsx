@@ -133,7 +133,7 @@ const Achievements = () => {
     },
     {
       title: "Advent of Code 2024",
-      result: "222nd Global | 2nd Pakistan",
+      result: "22nd Global | 2nd Pakistan",
       description: "Annual programming puzzle competition",
       image: adventImage,
       icon: <Code className="h-5 w-5" />
