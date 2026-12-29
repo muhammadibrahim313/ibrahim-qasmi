@@ -313,7 +313,7 @@ const Achievements = () => {
         <KaggleJourney />
 
         {/* Hackathon Victories */}
-        <div className="mb-16">
+        <div id="hackathon-wins" className="mb-16">
           <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
             <Trophy className="h-6 w-6 text-primary" />
             Hackathon Victories (7× International Winner)
