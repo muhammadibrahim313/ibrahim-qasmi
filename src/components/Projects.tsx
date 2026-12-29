@@ -94,7 +94,7 @@ const Projects = () => {
       title: "Global Buyer Scout",
       domain: "E-commerce",
       platform: "Onsite",
-      achievement: "🏅 Finalist",
+      achievement: "Finalist",
       event: "Daira 2025, FAST University",
       description: "Global e-commerce buyer discovery platform connecting businesses with international buyers using AI",
       techStack: ["Python", "E-commerce APIs", "React", "AI"],
@@ -384,7 +384,7 @@ const Projects = () => {
       title: "TechFlow AI",
       domain: "Business & Productivity",
       platform: "Devpost",
-      achievement: "🏆 Winner",
+      achievement: "Winner",
       event: "AsterHacks 2025",
       description: "Shopping on WhatsApp by voice note, in your own language. This dashboard shows how the idea works",
       techStack: ["Python", "Streamlit", "Whisper", "Twilio"],
@@ -545,7 +545,7 @@ const Projects = () => {
                           ? "bg-[#C0C0C0] text-black font-bold border-[#A8A8A8] text-xs px-2 py-1"
                           : project.achievement.includes('Runner Up') || project.achievement.includes('3rd')
                           ? "bg-[#CD7F32] text-white font-bold border-[#8B5A3C] text-xs px-2 py-1"
-                          : "bg-gradient-to-r from-yellow-500/10 to-orange-500/10 text-yellow-600 dark:text-yellow-400 border-yellow-500/20 text-xs px-2 py-1"
+                          : "bg-yellow-500/15 hover:bg-yellow-500/25 text-yellow-300 font-semibold border-yellow-500/40 text-xs px-2 py-1"
                       }`}
                     >
                       <Trophy className="h-3 w-3 mr-1 inline" />
