@@ -114,7 +114,7 @@ const Projects = () => {
       links: {
         github: "https://github.com/muhammadibrahim313/Humans-to-Mars",
         demo: "https://humans-to-mars.streamlit.app/",
-        submission: "https://lablab.ai/event/aistronauts-space-agents-on-a-mission/default/humans-to-mars"
+        submission: "https://lablab.build/ai-hackathons/aistronauts-space-agents-on-a-mission/default/humans-to-mars"
       },
       image: humansToMarsImg,
       isSilverWinner: true
@@ -226,7 +226,7 @@ const Projects = () => {
       techStack: ["DeepSeek", "React", "Node.js", "AI Psychology"],
       links: {
         github: "https://github.com/muhammadibrahim313/Deep-Love",
-        submission: "https://lablab.ai/event/fall-in-love-with-deepseek/gen-r1/deeplove-ai"
+        submission: "https://lablab.build/ai-hackathons/fall-in-love-with-deepseek/gen-r1/deeplove-ai"
       },
       image: deepLoveImg
     },
@@ -240,7 +240,7 @@ const Projects = () => {
       links: {
         github: "https://github.com/muhammadibrahim313/Third-Chair",
         demo: "https://third-chair.vercel.app/",
-        submission: "https://lablab.ai/event/code-craft-ai-x-dev-hackathon/agentiaworld/third-chair-your-legal-document-guardian"
+        submission: "https://lablab.build/ai-hackathons/code-craft-ai-x-dev-hackathon/agentiaworld/third-chair-your-legal-document-guardian"
       },
       image: thirdChairImg
     },
@@ -254,7 +254,7 @@ const Projects = () => {
       links: {
         github: "https://github.com/muhammadibrahim313/EDUNEXUS-2.0",
         demo: "https://edunexus-2.streamlit.app/",
-        submission: "https://lablab.ai/event/ibm-watsonx-assistant/btaji-crew/edunexus-2"
+        submission: "https://lablab.build/ai-hackathons/ibm-watsonx-assistant/btaji-crew/edunexus-2"
       },
       image: edunexusImg
     },
@@ -282,7 +282,7 @@ const Projects = () => {
       links: {
         github: "https://github.com/muhammadibrahim313/DataVue",
         demo: "https://data-vue.streamlit.app/",
-        submission: "https://lablab.ai/event/ai-agents-hack-with-lablab-and-mindsdb/synaptic-synergy/datavue"
+        submission: "https://lablab.build/ai-hackathons/ai-agents-hack-with-lablab-and-mindsdb/synaptic-synergy/datavue"
       },
       image: datavueImg
     },
@@ -308,7 +308,7 @@ const Projects = () => {
       links: {
         github: "https://github.com/muhammadibrahim313/aurora-ai",
         demo: "https://aurora-ai-psi.vercel.app/",
-        submission: "https://lablab.ai/event/co-creating-with-gpt-5/btaji-crew/aurora-ai"
+        submission: "https://lablab.build/ai-hackathons/co-creating-with-gpt-5/btaji-crew/aurora-ai"
       },
       image: auroraAiImg
     },
@@ -322,7 +322,7 @@ const Projects = () => {
       links: {
         github: "https://github.com/muhammadibrahim313/Llama_impact-3.2",
         demo: "https://llamaimpact-32-gjlgkbvyt5hsgjnay5yawz.streamlit.app/",
-        submission: "https://lablab.ai/event/llama-impact-hackathon/btaji-crew/govease"
+        submission: "https://lablab.build/ai-hackathons/llama-impact-hackathon/btaji-crew/govease"
       },
       image: goveaseImg
     },
@@ -336,7 +336,7 @@ const Projects = () => {
       links: {
         github: "https://github.com/muhammadibrahim313/TeleGuide",
         demo: "https://teleguide-b8okhxznmhtwhgy9vnpmed.streamlit.app/",
-        submission: "https://lablab.ai/event/edge-runners-3-point-2/b-taji-crew/teleguide"
+        submission: "https://lablab.build/ai-hackathons/edge-runners-3-point-2/b-taji-crew/teleguide"
       },
       image: teleguideImg
     },
@@ -350,7 +350,7 @@ const Projects = () => {
       links: {
         github: "https://github.com/muhammadibrahim313/Network-Log-Translator",
         demo: "https://network-log-translator-1.streamlit.app/",
-        submission: "https://lablab.ai/event/ai-for-connectivity-hackathon/ai-venture/network-log-translator"
+        submission: "https://lablab.build/ai-hackathons/ai-for-connectivity-hackathon/ai-venture/network-log-translator"
       },
       image: networkLogTranslatorImg
     },
@@ -364,7 +364,7 @@ const Projects = () => {
       links: {
         github: "https://github.com/muhammadibrahim313/SPOT-CONNECT",
         demo: "https://spotconnect-two.vercel.app/",
-        submission: "https://lablab.ai/event/ai-for-connectivity-hackathon-building-resilient-networks/default/spot-connect"
+        submission: "https://lablab.build/ai-hackathons/ai-for-connectivity-hackathon-building-resilient-networks/default/spot-connect"
       },
       image: spotConnectImg
     },
