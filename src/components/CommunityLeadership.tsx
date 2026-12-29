@@ -1,6 +1,13 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import CardLink from '@/components/CardLink';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Target } from 'lucide-react';
+
+const JUDGED = [
+  ['NASA Space Apps Challenge', 'Local judge, 2026', 'The yearly hackathon of NASA, with teams in cities all over the world.', '/certificates/nasa-judge.jpg', 'See the certificate'],
+  ['StormCost', 'Co-host and judge, 2026', 'A Kaggle competition that I hosted with others. 35 teams took part.', 'https://www.kaggle.com/competitions/storm-cost/overview', 'See the competition'],
+  ['Teens in AI Global Challenge', 'Judge, 2026 to 2027', 'A challenge for young people who build with AI. Projects are due in February 2027.', 'https://teens-in-ai.devpost.com/', 'See the judges'],
+];
 
 const CommunityLeadership = () => {
   return (
@@ -123,6 +130,18 @@ const CommunityLeadership = () => {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        <h3 className="text-2xl font-bold mt-12 mb-6">Also a Judge at</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {JUDGED.map(([event, role, text, href, label]) => (
+            <article key={event} className="group relative rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card transition-colors duration-300">
+              <h4 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={href} label={`${event}, ${label}`}>{event}</CardLink></h4>
+              <p className="text-sm text-primary mt-1">{role}</p>
+              <p className="text-sm text-muted-foreground mt-2">{text}</p>
+              <p className="text-sm font-semibold text-primary py-3 group-hover:underline underline-offset-4">{label}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
