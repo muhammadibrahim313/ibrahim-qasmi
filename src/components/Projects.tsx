@@ -452,7 +452,7 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="section-padding bg-card/30">
+    <section id="projects" className="section-padding bg-card/30 overflow-x-clip">
       <div className="container-custom">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
