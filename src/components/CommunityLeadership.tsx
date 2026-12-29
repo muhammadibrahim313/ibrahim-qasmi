@@ -5,7 +5,7 @@ const CHECK = 'https://quiz.ideagist.com/ideagist-certificate/?cert_hash=';
 
 // The first link also opens with a click on the box. No link means there is no public page or certificate
 const GROUPS: { title: string; list: Box[] }[] = [
-  { title: 'Host', list: [
+  { title: 'Host × Judge × Organiser', list: [
     { name: 'WebMind Innovation Hackathon', role: 'Lead organiser, host and judge, 2025', text: 'My own hackathon about AI ideas for the web. 256 people took part, in tracks such as AI visibility, design analysis and web accessibility.', links: [['Devpost', 'https://webmind-innovation-hackathon.devpost.com/'], ['Winners and judges', 'https://www.linkedin.com/posts/ibrahimqasmi313_webmindhackathon-innovation-ai-ugcPost-7386143640701632512--K0F/']] },
     { name: 'OBSCURA (Satellite AI Competition)', role: 'Host and organiser, 2026', text: 'Can AI read the air above a factory it has never seen? Teams predicted signals in the atmosphere from satellite data and wrote a research report. 65 people registered and 49 teams finished.', links: [['Kaggle', 'https://www.kaggle.com/competitions/obscura'], ['Devpost', 'https://obscura.devpost.com/'], ['Results and certificates', 'https://btaji-crew.ibrahimqasmi.com/competitions/obscura']] },
     { name: 'StormCost (Storm Damage Prediction)', role: 'Co-host, organiser and judge, 2026', text: 'How much damage did a storm do? Models read the written report of a storm and predict the cost in dollars. 35 teams sent in 751 solutions.', links: [['Kaggle', 'https://www.kaggle.com/competitions/storm-cost/overview'], ['Results and certificates', 'https://btaji-crew.ibrahimqasmi.com/competitions/storm-cost']] },
