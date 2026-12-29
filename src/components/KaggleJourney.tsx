@@ -21,7 +21,7 @@ const steps: Step[] = [
   { title: 'Grandmaster', short: 'GM', date: '1 May 2024', tier: 'Grandmaster', image: grandmaster, ranks: ['Discussions 25th of 30,458'], words: 'I’m grateful for the exceptional support and mentorship from the Kaggle community, and the comprehensive 6-month AI and Data Science course by Dr. Muhammad Aammar Tufail that helped me excel.', post: POST + 'grandmaster-kagglegrandmaster-ai-share-7191536475446927360-XBEZ/' },
   { title: '2× Grandmaster', short: '2× GM', date: '7 May 2024', tier: 'Grandmaster', image: grandmaster2, ranks: ['Datasets 22nd', 'Notebooks 21st', 'Discussions 20th'], words: 'I’ve climbed the mountain and planted my flag on Kaggle - #2XGrandmaster!', post: POST + '2xgrandmaster-share-7193641222299627520-w4IC/' },
   { title: '3× Grandmaster', short: '3× GM', date: '30 May 2024', tier: 'Grandmaster', image: grandmaster3, ranks: ['Datasets 18th', 'Notebooks 13th', 'Discussions 17th'], words: 'That’s when I discovered Kaggle and published my first notebook (which took 2 days because I was new to it!).', post: POST + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
-  { title: 'Number One in the World', short: '#1', date: '4 June 2026', tier: 'Grandmaster', image: first, ranks: ['Datasets 1st', 'Notebooks 8th at best'], words: 'I remember every single day that built up to it. The days nobody cared. The uploads with zero views. The weeks where I questioned if any of it mattered. It all mattered.', post: POST + 'rank-1-globally-on-kaggle-i-am-a-youngest-activity-7468230944433340419-kPrz' },
+  { title: 'Number One in the World', short: '#1', date: '4 June 2026', tier: 'Grandmaster', image: first, ranks: ['Datasets 1st', 'Notebooks 8th at best', 'Competitions Expert'], words: 'I remember every single day that built up to it. The days nobody cared. The uploads with zero views. The weeks where I questioned if any of it mattered. It all mattered.', post: POST + 'rank-1-globally-on-kaggle-i-am-a-youngest-activity-7468230944433340419-kPrz' },
 ];
 
 const look: Record<Tier, { petals: number; colour: string }> = { Expert: { petals: 5, colour: '#a78bfa' }, Master: { petals: 6, colour: '#ee5a3a' }, Grandmaster: { petals: 8, colour: '#e8b32a' } };
@@ -56,7 +56,7 @@ const KaggleJourney = () => {
     <div id="kaggle-journey" className="mb-16 scroll-mt-24">
       <h3 className="text-2xl font-bold mb-3 flex items-center gap-3">
         <TrendingUp className="h-6 w-6 text-primary shrink-0" />
-        My Kaggle Journey: From 392nd to 1st in the World
+        My Kaggle Journey: From Not Even Ranked to Number One in the World
       </h3>
       <p className="text-muted-foreground mb-8">Three Grandmaster titles in 50 days. Two years later, number one in Datasets. Choose a step to see the post I wrote that day.</p>
 
@@ -109,7 +109,7 @@ const KaggleJourney = () => {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 mt-5">
             <a href={step.post} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline">
-              <Linkedin className="h-4 w-4" /> Read the post
+              <Linkedin className="h-4 w-4" /> See my post from {step.date}
             </a>
             <span className="flex gap-2">
               <button onClick={() => go(at - 1)} aria-label="Previous step" className="h-10 w-10 inline-flex items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary transition-colors"><ChevronLeft className="h-5 w-5" /></button>
