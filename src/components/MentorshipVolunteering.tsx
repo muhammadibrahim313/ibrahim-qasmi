@@ -236,7 +236,7 @@ const MentorshipVolunteering = () => {
                 <div className="pt-4">
                   <div className="text-center">
                     <a href="/certificates/datakind.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the DataKind certificate" className="block w-40 mx-auto mb-4 rounded-lg overflow-hidden border border-primary/20 hover:border-primary/60 transition-colors">
-                        <img src="/certificates/datakind.jpg" alt="DataKind certificate for Muhammad Ibrahim Qasmi" width="1286" height="909" loading="lazy" className="w-full h-auto" />
+                        <img src="/certificates/datakind.jpg" alt="DataKind certificate for Muhammad Ibrahim Qasmi" width="1500" height="1061" loading="lazy" className="w-full h-auto" />
                       </a>
                     <p className="text-sm text-muted-foreground">
                       DataKind Certificate
