@@ -7,7 +7,7 @@ const field = 'w-full rounded-lg border border-border bg-background px-4 min-h-[
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
-  const [state, setState] = useState<'ready' | 'sending' | 'sent' | 'app'>('ready');
+  const [state, setState] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready');
   const copy = async () => {
     try { await navigator.clipboard.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { /* the address can be marked by hand */ }
   };
@@ -17,9 +17,8 @@ const Contact = () => {
     setState('sending');
     const ok = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).then(r => r.ok && r.json()).then(r => r?.ok === true).catch(() => false);
     if (ok) { form.reset(); setState('sent'); return; }
-    // If the site can't send it, the visitor's own email app opens with everything filled in
-    setState('app');
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`${data.topic}: ${data.name}`)}&body=${encodeURIComponent(data.message)}`;
+    // The text stays in the form, so nothing is lost
+    setState('failed');
   };
 
   return (
@@ -41,7 +40,8 @@ const Contact = () => {
         {state === 'sent' ? (
           <div role="status" className="flex flex-col items-center justify-center text-center gap-3 py-12">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-primary"><Check className="h-7 w-7" /></span>
-            <p className="text-2xl text-foreground">Thank you, your message is on its way.</p>
+            <p className="text-2xl text-foreground">Message sent. Thank you!</p>
+            <p className="text-muted-foreground">I read it and answer you by email.</p>
             <button type="button" onClick={() => setState('ready')} className="min-h-[44px] text-primary font-semibold hover:underline underline-offset-4">Write another one</button>
           </div>
         ) : (
@@ -54,7 +54,7 @@ const Contact = () => {
             <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             <div className="sm:col-span-2 flex flex-wrap items-center gap-x-5 gap-y-2">
               <button type="submit" disabled={state === 'sending'} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors"><Send className="h-5 w-5" /> {state === 'sending' ? 'Sending' : 'Send message'}</button>
-              <p role="status" className="text-sm text-muted-foreground">{state === 'app' && 'Your email app opens now. Press send there.'}</p>
+              <p role="status" className="text-sm text-muted-foreground">{state === 'failed' && <>Sorry, this did not work. Please send your message to <a href={`mailto:${EMAIL}`} className="font-semibold text-primary hover:underline underline-offset-4">{EMAIL}</a>. Your text is still here.</>}</p>
             </div>
           </form>
         )}

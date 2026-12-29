@@ -1,5 +1,5 @@
 // The contact form of ibrahimqasmi.com. Sends one email through Resend.
-// In Vercel, Settings, Environment Variables: RESEND_API_KEY. Without it the form opens the visitor's own email app.
+// In Vercel, Settings, Environment Variables: RESEND_API_KEY. Without it the form says that it did not work and shows the address.
 // CONTACT_FROM is optional: another address of a domain that is verified in Resend.
 const TO = process.env.CONTACT_TO || 'ibrahimqasmi00@gmail.com';
 const FROM = process.env.CONTACT_FROM || 'Ibrahim Qasmi website <contact@mail.ibrahimqasmi.com>';
