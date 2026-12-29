@@ -91,7 +91,7 @@ const Blogs = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8 max-w-5xl mx-auto">
             {blogs.map((blog, index) => (
               <Card 
                 key={blog.title} 
@@ -107,8 +107,8 @@ const Blogs = () => {
                     />
                   </div>
                 )}
-                <div className="p-5 space-y-3">
-                  <div className="flex items-center justify-between text-sm text-muted-foreground">
+                <div className="p-4 space-y-2">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4" />
                       {blog.date}
@@ -116,7 +116,7 @@ const Blogs = () => {
                     <span className="text-xs">{blog.readTime} read</span>
                   </div>
                   
-                  <h3 className="text-lg font-semibold text-foreground line-clamp-2 leading-snug group-hover:text-primary transition-colors">
+                  <h3 className="text-base font-semibold text-foreground line-clamp-2 leading-snug group-hover:text-primary transition-colors">
                     <CardLink href={blog.link}>{blog.title}</CardLink>
                   </h3>
 
@@ -134,12 +134,6 @@ const Blogs = () => {
                       </Badge>
                     ))}
                   </div>
-                  
-                  <Button size="sm" variant="outline" asChild className="w-full h-10 hover:bg-primary/10 hover:scale-105 transition-all duration-300">
-                    <a href={blog.link} target="_blank" rel="noopener noreferrer">
-                      {blog.link.includes('linkedin') ? 'Read on LinkedIn →' : 'Read on Medium →'}
-                    </a>
-                  </Button>
                 </div>
               </Card>
             ))}
