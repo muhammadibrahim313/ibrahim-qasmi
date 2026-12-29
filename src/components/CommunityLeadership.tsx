@@ -60,7 +60,7 @@ const CommunityLeadership = () => {
                 <div className="flex-1">
                   <CardTitle className="text-xl mb-2">PEC Generative AI Cohort 3</CardTitle>
                   <CardDescription className="text-primary font-medium text-base">
-                    Trainer & Judge
+                    Trainer, Mentor & Judge
                   </CardDescription>
                 </div>
               </div>
@@ -77,6 +77,9 @@ const CommunityLeadership = () => {
                     <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
+                <div className="text-sm font-medium text-primary">
+                  <a href="https://www.linkedin.com/posts/muhammmad-talha_growth-collaboration-vision-activity-7375776637398896641-qODW/" target="_blank" rel="noopener noreferrer" className="hover:underline">The hackathon and its mentors</a>
+                </div>
               </div>
             </CardContent>
           </Card>
