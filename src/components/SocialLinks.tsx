@@ -3,9 +3,9 @@ import { BRAND, LOGOS, WHITE_INSIDE } from '@/data/logos';
 
 // The name chooses the logo and its colour (src/data/logos.ts). Only Topmate has a picture
 const LINKS = [
+  ['LinkedIn', 'https://www.linkedin.com/in/ibrahimqasmi313/'],
   ['GitHub', 'https://github.com/muhammadibrahim313'],
   ['Kaggle', 'https://kaggle.ibrahimqasmi.com/ibrahimqasimi'],
-  ['LinkedIn', 'https://www.linkedin.com/in/ibrahimqasmi313/'],
   ['Google Scholar', 'https://scholar.google.com/citations?user=vo4psiEAAAAJ'],
   ['Topmate', 'https://topmate.io/ibrahim_qasmi'],
   ['Medium', 'https://medium.com/@ibrahim313'],
