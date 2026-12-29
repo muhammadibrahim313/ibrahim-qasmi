@@ -1,5 +1,5 @@
 import { ArrowUpRight, Github } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import CardLink from './CardLink';
 import { FIELDS, MORE_PROJECTS } from '@/data/moreProjects';
 import legalBuddy from '@/assets/projects/legal-buddy-cover.webp';
@@ -20,21 +20,11 @@ const PROJECTS: { name: string; line: string; image: string; code: string; demo?
   { name: 'Neural Hydrology Explorer', line: 'Rain in, river out: two models predict six American rivers.', image: hydrology, code: `${GITHUB}/neural-hydrology-explorer`, demo: 'https://neural-hydrology-explorer.streamlit.app/' },
   { name: 'DataVue', line: 'Upload a dataset, get a first analysis and learn on the way.', image: dataVue, code: `${GITHUB}/DataVue`, demo: 'https://data-vue.streamlit.app/' },
 ];
-// Screenshots for the list, by the name of the project: src/assets/previews/aurora-ai.webp
-const PREVIEWS = import.meta.glob<string>('@/assets/previews/*.webp', { eager: true, import: 'default' });
-const preview = (name: string) => Object.entries(PREVIEWS).find(([path]) => path.endsWith(`/${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.webp`))?.[1];
 const link = 'relative z-10 inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
 
 const Projects = () => {
   const [open, setOpen] = useState(false), [field, setField] = useState('All');
-  const [shown, setShown] = useState<string>();
-  const peek = useRef<HTMLImageElement>(null);
-  // The screenshot floats beside the pointer and stays inside the window
-  const follow = (e: React.PointerEvent) => {
-    if (!peek.current || e.pointerType !== 'mouse') return;
-    const w = 380, h = 238, x = e.clientX + 28 + w > innerWidth ? e.clientX - w - 28 : e.clientX + 28;
-    peek.current.style.translate = `${x}px ${Math.min(Math.max(e.clientY - h / 2, 12), innerHeight - h - 12)}px`;
-  };
+  const count = (name: string) => name === 'All' ? MORE_PROJECTS.length : MORE_PROJECTS.filter(p => p.field === name).length;
   return (
   <section id="projects" className="section-padding bg-card/30 overflow-x-clip">
     <div className="container-custom max-w-7xl mx-auto">
@@ -65,21 +55,27 @@ const Projects = () => {
       {open && (
         <div id="more-projects" className="mt-10">
           <div className="flex flex-wrap justify-center gap-2 mb-6" role="group" aria-label="Show projects by field">
-            {['All', ...FIELDS].map(name => <button key={name} type="button" aria-pressed={field === name} onClick={() => setField(name)} className={`min-h-[40px] px-4 rounded-full border text-sm font-medium transition-colors ${field === name ? 'bg-primary border-primary text-primary-foreground' : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'}`}>{name}</button>)}
+            {['All', ...FIELDS].map(name => <button key={name} type="button" aria-pressed={field === name} onClick={() => setField(name)} className={`min-h-[40px] px-4 rounded-full border text-sm font-medium transition-colors ${field === name ? 'bg-primary border-primary text-primary-foreground' : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'}`}>{name} <span className="opacity-70">{count(name)}</span></button>)}
           </div>
-          <ul className="grid md:grid-cols-2 gap-x-10" onPointerMove={follow} onPointerLeave={() => setShown(undefined)}>
-            {MORE_PROJECTS.filter(p => field === 'All' || p[1] === field).map(([name, , line, code, demo]) => (
-              <li key={name} onPointerEnter={e => { follow(e); setShown(e.pointerType === 'mouse' ? preview(name) : undefined); }} className="group relative border-t border-border py-3">
-                <h3 className="text-lg text-foreground pr-36 group-hover:text-primary transition-colors"><CardLink href={demo ?? code}>{name}</CardLink></h3>
-                <p className="text-sm text-muted-foreground mt-0.5">{line}</p>
-                <span className="absolute right-0 top-2 z-10 flex gap-4 text-sm font-semibold text-primary">
-                  {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={`${/zenodo/.test(demo) ? 'Data' : 'Demo'} of ${name}`} className="py-2 hover:underline underline-offset-4">{/zenodo/.test(demo) ? 'Data' : 'Demo'}</a>}
-                  <a href={code} target="_blank" rel="noopener noreferrer" aria-label={`${name} on GitHub`} className="py-2 hover:underline underline-offset-4">GitHub</a>
-                </span>
+          <ul className="grid md:grid-cols-2 gap-x-6">
+            {MORE_PROJECTS.filter(p => field === 'All' || p.field === field).map(({ name, icon: Icon, line, tech, code, demo, data }) => (
+              <li key={name} className="group relative border-t border-border px-3 pt-3 pb-4 hover:bg-primary/5 focus-within:bg-primary/5 transition-colors duration-300">
+                <div className="flex items-center gap-3">
+                  <Icon className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                  <h3 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={demo ?? data ?? code}>{name}</CardLink></h3>
+                  <span className="ml-auto flex shrink-0 gap-4">
+                    {demo && <a className={link} href={demo} target="_blank" rel="noopener noreferrer" aria-label={`Demo of ${name}`}>Demo</a>}
+                    {data && <a className={link} href={data} target="_blank" rel="noopener noreferrer" aria-label={`Data of ${name}`}>Data</a>}
+                    <a className={link} href={code} target="_blank" rel="noopener noreferrer" aria-label={`${name} on GitHub`}>GitHub</a>
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground pl-8">{line}</p>
+                <ul aria-label="Technologies" className="flex flex-wrap gap-x-2 gap-y-1 pl-8 mt-2">
+                  {tech.map(t => <li key={t} className="rounded bg-muted/60 px-2 py-0.5 text-xs text-muted-foreground">{t}</li>)}
+                </ul>
               </li>
             ))}
           </ul>
-          <img ref={peek} src={shown ?? Object.values(PREVIEWS)[0]} alt="" aria-hidden="true" className={`fixed left-0 top-0 z-40 w-[380px] aspect-[8/5] object-cover rounded-lg border border-primary/50 shadow-2xl pointer-events-none transition-opacity duration-200 ${shown ? 'opacity-100' : 'opacity-0'}`} />
         </div>
       )}
 
