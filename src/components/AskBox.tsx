@@ -16,14 +16,14 @@ const AskBox = () => {
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Question for the thoughts page')}&body=${encodeURIComponent(data.message)}`;
   };
   return (
-    <form onSubmit={ask} className="mt-6">
-      <div className="flex flex-col sm:flex-row gap-3">
-        <input name="message" required minLength={5} maxLength={1000} aria-label="Your question" placeholder="Your question" className="flex-1 min-w-0 rounded-lg border border-border bg-card/50 px-4 min-h-[48px] text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors" />
-        <button type="submit" disabled={state === 'sending'} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors"><Send className="h-5 w-5" /> {state === 'sending' ? 'Sending' : 'Ask'}</button>
+    <form onSubmit={ask} className="mt-4">
+      <div className="space-y-3">
+        <textarea name="message" required minLength={5} maxLength={1000} rows={2} aria-label="Your question" placeholder="Ask me whatever you want" className="block w-full resize-y rounded-lg border border-border bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors" />
+        <button type="submit" disabled={state === 'sending'} className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full px-7 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors"><Send className="h-5 w-5" /> {state === 'sending' ? 'Sending' : 'Ask'}</button>
       </div>
       {/* For robots only */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <p role="status" className="min-h-[1.5rem] pt-3 text-sm text-muted-foreground">{state === 'sent' ? 'Thank you! If I answer it here, everybody can read it.' : state === 'app' ? 'Your email app opens now. If you send it there, I see your address.' : ''}</p>
+      <p role="status" className="pt-2 text-sm text-muted-foreground empty:hidden">{state === 'sent' ? 'Thank you! If I answer it here, everybody can read it.' : state === 'app' ? 'Your email app opens now. If you send it there, I see your address.' : ''}</p>
     </form>
   );
 };
