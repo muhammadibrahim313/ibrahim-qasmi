@@ -45,7 +45,7 @@ const About = () => {
                   </p>
                   
                   <p className="font-playfair text-base leading-relaxed text-muted-foreground/90">
-                    Currently, I'm a full-time Data Scientist at Blue Whale Studios (US-based startup). When I'm not coding, I'm teaching the next generation of AI engineers who want to become well-rounded data scientists, not just prompt engineers.
+                    Currently, I'm a full-time Data Scientist at Blu Whale Studios (US-based startup). When I'm not coding, I'm teaching the next generation of AI engineers who want to become well-rounded data scientists, not just prompt engineers.
                   </p>
 
                   <div className="flex items-center gap-2 text-muted-foreground">

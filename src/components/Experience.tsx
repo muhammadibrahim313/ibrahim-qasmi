@@ -6,7 +6,7 @@ const Experience = () => {
   const experiences = [
     {
       title: "Data Scientist",
-      company: "Blue Whale Studios",
+      company: "Blu Whale Studios",
       website: "https://www.bluwhalestudios.com/",
       location: "USA (Remote)",
       period: "March 2025 – Present",
