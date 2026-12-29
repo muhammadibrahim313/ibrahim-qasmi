@@ -1,6 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
 import CardLink from '@/components/CardLink';
-import { ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 import deployMlApi from '@/assets/blogs/deploy-ml-api.webp';
@@ -111,7 +110,7 @@ const Blogs = () => {
               className="bg-primary hover:bg-primary/90 shadow-[0_0_20px_rgba(0,206,209,0.3)]"
             >
               <a href="https://medium.com/@ibrahim313" target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="h-4 w-4 mr-2" />
+                <ArrowUpRight className="h-4 w-4 mr-2" />
                 View All on Medium
               </a>
             </Button>

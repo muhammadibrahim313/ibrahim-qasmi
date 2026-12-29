@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Card } from '@/components/ui/card';
-import { ChevronLeft, ChevronRight, ExternalLink, Heart, Linkedin, Notebook, Search, Sprout, TrendingUp, Youtube, type LucideIcon } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowUpRight, Heart, Linkedin, Notebook, Search, Sprout, TrendingUp, Youtube, type LucideIcon } from 'lucide-react';
 import expert from '@/assets/journey/2024-04-10.webp';
 import master2 from '@/assets/journey/2024-04-21.webp';
 import master3 from '@/assets/journey/2024-04-26.webp';
@@ -125,7 +125,7 @@ const KaggleJourney = () => {
       </Card>
 
       <a href="https://kaggle.ibrahimqasmi.com/journey" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-6 text-primary font-semibold hover:underline">
-        The whole journey, post by post <ExternalLink className="h-4 w-4" />
+        The whole journey, post by post <ArrowUpRight className="h-4 w-4" />
       </a>
     </div>
   );
