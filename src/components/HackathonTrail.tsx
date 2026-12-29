@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, ExternalLink, Github, MapPin } from 'lucide-react';
+import { Award, Baby, Banana, Clapperboard, ExternalLink, Github, GraduationCap, HeartHandshake, HeartPulse, Landmark, Megaphone, MessageCircle, MapPin, Network, PenLine, RadioTower, Rocket, Satellite, ScanLine, Scale, SlidersHorizontal, Target, Trophy, Users, Video, Waves, ChartColumn, type LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 
@@ -57,6 +57,11 @@ const onSite = [
     ],
   },
 ];
+
+/** An icon for each project, the same as in the list of projects where it is there too */
+const ICONS: Record<string, LucideIcon> = {
+  'Agent-Force-': Users, 'Third-Chair': Scale, 'Deep-Love': HeartHandshake, 'SPOT-CONNECT': Satellite, 'Network-Log-Translator': Network, TeleGuide: RadioTower, OmniBoost: Megaphone, 'EDUNEXUS-2.0': GraduationCap, DataVue: ChartColumn, LegalBuddy_o1: Scale, 'Llama_impact-3.2': Landmark, 'Humans-to-Mars': Rocket, 'aurora-ai': Target, 'aria-and-allegro-hackathon': Clapperboard, 'Tech-Flow-ai': MessageCircle, 'Nasa-Flood-Infrastructure-Platform': Waves, 'Nvidia-ODSC-Hackathon': SlidersHorizontal, 'Nano-Banana-Product-Marketing': Banana, 'CT2Path-Medgemma-GoogleDeepmind-hackathon': ScanLine, Examinator: GraduationCap, My_Baby: Baby, 'Sehat-Connect': HeartPulse, 'Video-Rag-VideoDB': Video, 'AI-Post-Creator2': PenLine,
+};
 
 type Entry = { event: string; cert?: string; certUrl?: string; built?: string; repo?: string; result?: string };
 
@@ -190,8 +195,9 @@ const HackathonTrail = () => {
       </div>
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 border-t border-border">
         {group.list.slice(0, open.includes(group.name) ? undefined : FEW).map((h) => (
-          <li key={h.event} className="flex items-baseline justify-between gap-4 py-3 border-b border-border">
-            <span className="text-sm sm:text-base">
+          <li key={h.event} className="flex items-start gap-3 py-3 px-2 border-b border-border hover:bg-primary/5 transition-colors duration-300">
+            {(() => { const Icon = ICONS[h.repo ?? ''] ?? Trophy; return <Icon className="h-5 w-5 mt-0.5 shrink-0 text-primary" aria-hidden="true" />; })()}
+            <span className="flex-1 min-w-0 text-sm sm:text-base">
               {h.event}
               {(h.result || h.cert || h.certUrl) && (
                 <span className="block text-xs mt-0.5">
