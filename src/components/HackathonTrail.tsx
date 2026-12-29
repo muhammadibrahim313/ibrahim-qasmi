@@ -60,7 +60,26 @@ const lablab: Entry[] = [
   { event: 'AI Agents Hack with LabLab and MindsDB', cert: 'ai-agents-hack-with-lablab-and-mindsdb', built: 'DataVue', repo: 'DataVue' },
   { event: 'Reasoning with o1', cert: 'strawberry-reasoning-with-o1', built: 'Legal Buddy', repo: 'LegalBuddy_o1' },
   { event: 'Generative AI Hackathon with IBM watsonx', cert: 'ibm-watsonx-challenge' },
+  { event: 'Llama Impact Hackathon', built: 'GovEase', repo: 'Llama_impact-3.2' },
 ];
+
+/** Hackathons on other platforms that left a project. */
+const elsewhere: Entry[] = [
+  { event: 'AsterHacks 2025', built: 'TechFlow AI', repo: 'Tech-Flow-ai', result: 'Asters Achievement Award' },
+  { event: 'NASA Space Apps Challenge 2025', built: 'Flood Infrastructure Platform', repo: 'Nasa-Flood-Infrastructure-Platform', result: 'Galactic Problem Solver' },
+  { event: 'ODSC West 2024 Hackathon with NVIDIA', built: 'NemoTron Fine-tuning', repo: 'Nvidia-ODSC-Hackathon' },
+  { event: 'Nano Banana Hackathon, Google DeepMind', built: 'Nano Banana Studio', repo: 'Nano-Banana-Product-Marketing' },
+  { event: 'MedGemma hackathon, Google DeepMind', built: 'CT2Path', repo: 'CT2Path-Medgemma-GoogleDeepmind-hackathon' },
+  { event: 'World\'s Largest Hackathon by Bolt', built: 'Examinator', repo: 'Examinator' },
+  { event: 'United Hacks V4', built: 'My Baby', repo: 'My_Baby' },
+  { event: 'GPT-4o: Code & Conquer', built: 'Sehat Connect', repo: 'Sehat-Connect' },
+  { event: 'AI Demos x VideoDB', built: 'Video RAG', repo: 'Video-Rag-VideoDB' },
+  { event: 'Gen AI Works hackathon', built: 'AI Post Creator', repo: 'AI-Post-Creator2' },
+  { event: 'AI Innovation Challenge', built: 'TechFlow AI', repo: 'Tech-Flow-ai' },
+];
+
+/** Shown as cards above: Women's Health, WordSprint, ULEFUSA and the two on-site ones. */
+const CARDS_ABOVE = 5;
 
 const HackathonTrail = () => {
   // The page is drawn by React, so a link to #hackathons has to be followed once the section exists.
@@ -126,13 +145,27 @@ const HackathonTrail = () => {
 
       <h3 className="text-2xl font-bold mb-3 flex items-center gap-3">
         <Award className="h-6 w-6 text-primary flex-shrink-0" />
-        {lablab.length} Hackathons on LabLab.ai
+        {lablab.length + elsewhere.length + CARDS_ABOVE} Hackathons You Can Check
       </h3>
       <p className="text-muted-foreground mb-6 max-w-3xl">
-        Part of the 50+ hackathons I have entered. I have a certificate from each of these, and most of them left a project you can open.
+        I have entered more than 50. These are the ones with a certificate, a project or a photo to show: {CARDS_ABOVE} are in the cards above, the rest are here.
       </p>
+      {[
+        { name: 'On LabLab.ai', link: LABLAB, linkText: 'My LabLab profile', list: lablab },
+        { name: 'On Devpost, Kaggle and others', link: '', linkText: '', list: elsewhere },
+      ].map((group) => (
+      <div key={group.name} className="mb-10">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <h4 className="text-lg font-semibold">{group.name}</h4>
+        {group.link && (
+          <a href={group.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+            {group.linkText}
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        )}
+      </div>
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 border-t border-border">
-        {lablab.map((h) => (
+        {group.list.map((h) => (
           <li key={h.event} className="flex items-baseline justify-between gap-4 py-3 border-b border-border">
             <span className="text-sm sm:text-base">
               {h.event}
@@ -161,7 +194,9 @@ const HackathonTrail = () => {
           </li>
         ))}
       </ul>
-      <p className="text-sm text-muted-foreground mt-6">
+      </div>
+      ))}
+      <p className="text-sm text-muted-foreground">
         More certificates, from NASA, Harvard, Cohere Labs and others, are on my{' '}
         <a href="https://research.ibrahimqasmi.com/#awards" target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:underline">
           research site
