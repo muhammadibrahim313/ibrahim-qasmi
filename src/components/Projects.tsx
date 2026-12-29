@@ -1,5 +1,5 @@
 import { ArrowUpRight, Github } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import CardLink from './CardLink';
 import { FIELDS, MORE_PROJECTS } from '@/data/moreProjects';
 import legalBuddy from '@/assets/projects/legal-buddy.jpg';
@@ -20,10 +20,21 @@ const PROJECTS: { name: string; line: string; image: string; code: string; demo?
   { name: 'Neural Hydrology Explorer', line: 'Rain in, river out: two models predict six American rivers.', image: hydrology, code: `${GITHUB}/neural-hydrology-explorer`, demo: 'https://neural-hydrology-explorer.streamlit.app/' },
   { name: 'DataVue', line: 'Upload a dataset, get a first analysis and learn on the way.', image: dataVue, code: `${GITHUB}/DataVue`, demo: 'https://data-vue.streamlit.app/' },
 ];
+// Screenshots for the list, by the name of the project: src/assets/previews/aurora-ai.webp
+const PREVIEWS = import.meta.glob<string>('@/assets/previews/*.webp', { eager: true, import: 'default' });
+const preview = (name: string) => Object.entries(PREVIEWS).find(([path]) => path.endsWith(`/${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.webp`))?.[1];
 const link = 'relative z-10 inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
 
 const Projects = () => {
   const [open, setOpen] = useState(false), [field, setField] = useState('All');
+  const [shown, setShown] = useState<string>();
+  const peek = useRef<HTMLImageElement>(null);
+  // The screenshot floats beside the pointer and stays inside the window
+  const follow = (e: React.PointerEvent) => {
+    if (!peek.current || e.pointerType !== 'mouse') return;
+    const w = 380, h = 238, x = e.clientX + 28 + w > innerWidth ? e.clientX - w - 28 : e.clientX + 28;
+    peek.current.style.translate = `${x}px ${Math.min(Math.max(e.clientY - h / 2, 12), innerHeight - h - 12)}px`;
+  };
   return (
   <section id="projects" className="section-padding bg-card/30 overflow-x-clip">
     <div className="container-custom max-w-7xl mx-auto">
@@ -56,9 +67,9 @@ const Projects = () => {
           <div className="flex flex-wrap justify-center gap-2 mb-6" role="group" aria-label="Show projects by field">
             {['All', ...FIELDS].map(name => <button key={name} type="button" aria-pressed={field === name} onClick={() => setField(name)} className={`min-h-[40px] px-4 rounded-full border text-sm font-medium transition-colors ${field === name ? 'bg-primary border-primary text-primary-foreground' : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'}`}>{name}</button>)}
           </div>
-          <ul className="grid md:grid-cols-2 gap-x-10">
+          <ul className="grid md:grid-cols-2 gap-x-10" onPointerMove={follow} onPointerLeave={() => setShown(undefined)}>
             {MORE_PROJECTS.filter(p => field === 'All' || p[1] === field).map(([name, , line, code, demo]) => (
-              <li key={name} className="group relative border-t border-border py-3">
+              <li key={name} onPointerEnter={e => { follow(e); setShown(e.pointerType === 'mouse' ? preview(name) : undefined); }} className="group relative border-t border-border py-3">
                 <h3 className="text-lg text-foreground pr-36 group-hover:text-primary transition-colors"><CardLink href={demo ?? code}>{name}</CardLink></h3>
                 <p className="text-sm text-muted-foreground mt-0.5">{line}</p>
                 <span className="absolute right-0 top-2 z-10 flex gap-4 text-sm font-semibold text-primary">
@@ -68,6 +79,7 @@ const Projects = () => {
               </li>
             ))}
           </ul>
+          <img ref={peek} src={shown ?? Object.values(PREVIEWS)[0]} alt="" aria-hidden="true" className={`fixed left-0 top-0 z-40 w-[380px] aspect-[8/5] object-cover rounded-lg border border-primary/50 shadow-2xl pointer-events-none transition-opacity duration-200 ${shown ? 'opacity-100' : 'opacity-0'}`} />
         </div>
       )}
 
