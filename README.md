@@ -31,7 +31,7 @@ Point at a dot and it tells you what it is. A click opens the proof. [ibrahimqas
 
 - Vite, React and TypeScript. The dots are plain canvas, without a library
 - `scripts/prerender.mjs` puts the text into the HTML, so the pages can be read before any script runs
-- Parkinsans, a typeface by Red Stone, served from the site itself
+- Bricolage Grotesque, a typeface by Mathieu Triay, served from the site itself
 - `public/llms.txt` and `public/robots.txt`, so search engines and AI assistants read the site correctly
 
 ## Run it locally
