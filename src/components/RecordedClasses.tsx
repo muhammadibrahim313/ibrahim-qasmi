@@ -102,6 +102,13 @@ const RecordedClasses = () => (
         </Card>
       ))}
     </div>
+    <p className="mt-6 text-muted-foreground">
+      All my classes, with the code and the steps, are in one place:{' '}
+      <a href="https://github.com/muhammadibrahim313/teaching-sessions" target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:underline">
+        teaching-sessions on GitHub
+      </a>
+      .
+    </p>
   </div>
 );
 
