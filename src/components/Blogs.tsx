@@ -1,3 +1,4 @@
+import CardLink from '@/components/CardLink';
 import { ExternalLink, Calendar, Tag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -105,7 +106,7 @@ const Blogs = () => {
             {blogs.map((blog, index) => (
               <Card 
                 key={blog.title} 
-                className="overflow-hidden card-hover neon-border slide-up hover:shadow-xl hover:-translate-y-1 hover:border-primary/50 transition-all duration-300"
+                className="group relative overflow-hidden card-hover neon-border slide-up hover:shadow-xl hover:-translate-y-1 hover:border-primary/50 transition-all duration-300"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 {blog.image && (
@@ -113,7 +114,7 @@ const Blogs = () => {
                     <img
                       src={blog.image}
                       alt={blog.title}
-                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
                   </div>
@@ -127,8 +128,8 @@ const Blogs = () => {
                     <span className="text-xs">{blog.readTime} read</span>
                   </div>
                   
-                  <h3 className="text-lg font-semibold text-foreground line-clamp-2 leading-snug">
-                    {blog.title}
+                  <h3 className="text-lg font-semibold text-foreground line-clamp-2 leading-snug group-hover:text-primary transition-colors">
+                    <CardLink href={blog.link}>{blog.title}</CardLink>
                   </h3>
 
                   {blog.description && (
