@@ -1,0 +1,26 @@
+name: Wake the Streamlit apps
+
+# Three times a day, so no app reaches the 12 hours after which it sleeps
+on:
+  schedule:
+    - cron: '23 3,11,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/wake-apps
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --prefix .github/wake-apps playwright@1.56.1
+      - run: npx --prefix .github/wake-apps playwright install --with-deps chromium
+      - run: node .github/wake-apps/wake.cjs
