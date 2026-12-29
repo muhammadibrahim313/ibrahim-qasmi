@@ -1,5 +1,5 @@
 import { THOUGHTS } from '@/data/thoughts';
-import { ExternalLink, Calendar, MapPin } from 'lucide-react';
+import { FileText, Calendar, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AnimatedGridBackground from './AnimatedGridBackground';
 import profileImage from '@/assets/profile-image.png';
@@ -56,13 +56,13 @@ const Hero = () => {
                 <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer" aria-label="Book a session with Ibrahim on Topmate">
                   <Calendar className="mr-2 h-5 w-5" />
                   Book a Session
-                  <ExternalLink className="ml-2 h-4 w-4" />
                 </a>
               </Button>
               
               <Button asChild variant="outline" size="lg" className="border-primary text-primary hover:bg-primary/10 transition-all duration-300">
-                <a href="#contact" aria-label="Get in touch with Ibrahim">
-                  Get in Touch
+                <a href="/Ibrahim-Qasmi-CV.pdf" target="_blank" rel="noopener noreferrer">
+                  <FileText className="mr-2 h-5 w-5" />
+                  View my CV
                 </a>
               </Button>
             </div>
