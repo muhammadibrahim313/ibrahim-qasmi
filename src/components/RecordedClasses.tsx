@@ -14,7 +14,7 @@ const classes: {
 }[] = [
   {
     title: 'Building with advanced AI models',
-    course: 'Pakistan Engineering Council, Cohort 3, week 3',
+    course: 'Pakistan Engineering Council, 31 August 2025',
     who: 'Taught with Hassan Mehmood. I led part 2.',
     steps: ['Your voice', 'Speech to text', 'A model answers', 'Text to speech'],
     text: 'We built an app you can talk to, live in Colab, and put it online on Hugging Face Spaces.',
@@ -26,16 +26,16 @@ const classes: {
   },
   {
     title: 'From raw text to a fine-tuned model',
-    course: 'Pakistan Engineering Council, Cohort 3, week 3',
-    who: 'I taught the full class.',
+    course: 'Pakistan Engineering Council, 1 September 2025',
+    who: 'With Hassan Mehmood. I led the class.',
     steps: ['Film reviews from IMDb', 'Clean the text', 'Fine-tune DistilBERT', 'Good or bad review?'],
-    text: 'Getting the data, cleaning it and fine-tuning a language model on it, from zero, in two hours.',
+    text: 'Getting the data, cleaning it and fine-tuning a language model on it, from zero, in two hours. People ended with 87%+ accuracy and their own model online.',
     videos: [{ label: 'Watch the class', length: '1:59', href: 'https://www.youtube.com/watch?v=k9wvxjB7Y-I' }],
     code: 'https://github.com/muhammadibrahim313/genai-cohort-labs',
   },
   {
     title: 'AI agents that read your email',
-    course: 'Higher Education Commission, module 5, November 2025',
+    course: 'Higher Education Commission, 17 November 2025',
     who: 'Taught with Hassan Mehmood. I led the practical.',
     steps: ['Get your emails', 'An agent reads them', 'It writes a summary', 'A clean report'],
     text: 'What an agent is, then building one in n8n without code: it goes through a Gmail inbox and writes the report for you.',
