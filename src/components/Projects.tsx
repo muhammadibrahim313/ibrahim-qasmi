@@ -31,6 +31,7 @@ import spotConnectImg from '@/assets/projects/spot-connect.jpg';
 import nemotronImg from '@/assets/projects/nemotron.jpg';
 import agentForceImg from '@/assets/projects/agent-force.jpg';
 import techflowImg from '@/assets/projects/techflow-ai.jpg';
+import clinicQueImg from '@/assets/projects/clinic-que.jpg';
 
 // Kaggle project images — card 1 keeps NCAA art, cards 2–16 use curated Unsplash photos
 import ncaaMarchMadness from '@/assets/kaggle-ncaa-2026.webp';
@@ -388,6 +389,18 @@ const Projects = () => {
         github: "https://github.com/muhammadibrahim313/Tech-Flow-ai"
       },
       image: techflowImg
+    },
+    {
+      title: "Clinic Que",
+      domain: "Healthcare & Wellness",
+      platform: "Devpost",
+      event: "Devpost hackathon",
+      description: "Patients join the queue of a free clinic by text message and see their place and waiting time",
+      techStack: ["Python", "WhatsApp", "SMS"],
+      links: {
+        github: "https://github.com/muhammadibrahim313/Clinic_Que"
+      },
+      image: clinicQueImg
     },
     {
       title: "Agent Force",
