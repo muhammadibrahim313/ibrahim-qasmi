@@ -128,7 +128,7 @@ const HackathonTrail = () => {
                     src={photo.src}
                     alt={photo.alt}
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                    className={`absolute inset-0 w-full h-full object-top hover:scale-105 transition-transform duration-500 ${event.photos.length === 1 ? 'object-contain bg-black' : 'object-cover'}`}
                   />
                 </a>
               ))}
