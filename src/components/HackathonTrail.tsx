@@ -58,7 +58,7 @@ const onSite = [
   },
 ];
 
-type Entry = { event: string; cert?: string; built?: string; repo?: string; result?: string };
+type Entry = { event: string; cert?: string; certUrl?: string; built?: string; repo?: string; result?: string };
 
 const LABLAB = 'https://lablab.build/u/@qasmi92';
 
@@ -90,10 +90,11 @@ const elsewhere: Entry[] = [
   { event: 'Nano Banana Hackathon, Google DeepMind', built: 'Nano Banana Studio', repo: 'Nano-Banana-Product-Marketing' },
   { event: 'MedGemma hackathon, Google DeepMind', built: 'CT2Path', repo: 'CT2Path-Medgemma-GoogleDeepmind-hackathon' },
   { event: 'World\'s Largest Hackathon by Bolt', built: 'Examinator', repo: 'Examinator' },
-  { event: 'United Hacks V4', built: 'My Baby', repo: 'My_Baby' },
-  { event: 'GPT-4o: Code & Conquer', built: 'Sehat Connect', repo: 'Sehat-Connect' },
+  { event: 'United Hacks V4', certUrl: 'https://certificate.givemycertificate.com/c/46e9687a-ef97-4fc7-97a7-6d939bb40b1a', built: 'My Baby', repo: 'My_Baby' },
+  { event: 'GPT-4o: Code & Conquer', certUrl: 'https://credsverse.com/credentials/9ed5f954-60dd-4f7c-8058-acced29764c1', built: 'Sehat Connect', repo: 'Sehat-Connect' },
   { event: 'AI Demos x VideoDB', built: 'Video RAG', repo: 'Video-Rag-VideoDB' },
   { event: 'Gen AI Works hackathon', built: 'AI Post Creator', repo: 'AI-Post-Creator2' },
+  { event: 'Build with AI Hackathon 2024', certUrl: 'https://api.badgr.io/public/assertions/0On2iImIR3C6-X9bC_almQ' },
   { event: 'AI Innovation Challenge', built: 'TechFlow AI', repo: 'Tech-Flow-ai' },
 ];
 
@@ -188,11 +189,11 @@ const HackathonTrail = () => {
           <li key={h.event} className="flex items-baseline justify-between gap-4 py-3 border-b border-border">
             <span className="text-sm sm:text-base">
               {h.event}
-              {(h.result || h.cert) && (
+              {(h.result || h.cert || h.certUrl) && (
                 <span className="block text-xs mt-0.5">
                   {h.result && <span className="font-semibold text-primary mr-3">{h.result}</span>}
-                  {h.cert && (
-                    <a href={`${LABLAB}/ai-hackathons/${h.cert}/certificate`} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline underline-offset-2 hover:text-primary" aria-label={`Certificate: ${h.event}`}>
+                  {(h.cert || h.certUrl) && (
+                    <a href={h.certUrl ?? `${LABLAB}/ai-hackathons/${h.cert}/certificate`} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline underline-offset-2 hover:text-primary" aria-label={`Certificate: ${h.event}`}>
                       Certificate
                     </a>
                   )}
