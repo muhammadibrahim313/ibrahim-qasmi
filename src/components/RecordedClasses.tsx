@@ -48,7 +48,7 @@ const classes: {
 ];
 
 const RecordedClasses = () => (
-  <div className="mb-12 sm:mb-16">
+  <div className="mb-12 sm:mb-16 lg:pr-14 2xl:pr-0">
     <h3 className="text-2xl font-bold mb-3 flex items-center gap-3">
       <Video className="h-6 w-6 text-primary flex-shrink-0" />
       Watch Me Teach
