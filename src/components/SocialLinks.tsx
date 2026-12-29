@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import kaggleLogo from '@/assets/kaggle-logo.png';
-import topmateLogo from '@/assets/topmate-logo.jfif';
+import topmateLogo from '@/assets/topmate-logo.jpg';
 import scholarLogo from '@/assets/google-scholar-logo.png';
 
 const SocialLinks = () => {

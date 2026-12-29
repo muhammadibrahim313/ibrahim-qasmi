@@ -7,16 +7,16 @@ import { Trophy, Award, Medal, Star, Target, Code, Users, Globe, ExternalLink } 
 // Import achievement images
 import newyorkImage from '@/assets/newyork.jpg';
 import adventImage from '@/assets/advent.jpeg';
-import hackathonGoldImage from '@/assets/hackathon_gold.jfif';
-import kaggleGMImage from '@/assets/kagglegm.jfif';
-import calcioCertImage from '@/assets/certificate_calcio_fall_24.jfif';
-import harvardCertImage from '@/assets/certificates_harvard.jfif';
-import aiAstronatImage from '@/assets/ai_astronat_hack.jfif';
-import gpt5HackImage from '@/assets/gpt_5_hack_most_like_dpost_one.jfif';
-import wordSprintImage from '@/assets/wordsprint_hackathon.jfif';
-import mitInfornaticsImage from '@/assets/mit_infornatics.jfif';
-import nationalHackImage from '@/assets/national_hack_1.jfif';
-import top6HackImage from '@/assets/top6_hack.jfif';
+import hackathonGoldImage from '@/assets/hackathon_gold.jpg';
+import kaggleGMImage from '@/assets/kagglegm.jpg';
+import calcioCertImage from '@/assets/certificate_calcio_fall_24.jpg';
+import harvardCertImage from '@/assets/certificates_harvard.jpg';
+import aiAstronatImage from '@/assets/ai_astronat_hack.jpg';
+import gpt5HackImage from '@/assets/gpt_5_hack_most_like_dpost_one.jpg';
+import wordSprintImage from '@/assets/wordsprint_hackathon.jpg';
+import mitInfornaticsImage from '@/assets/mit_infornatics.jpg';
+import nationalHackImage from '@/assets/national_hack_1.jpg';
+import top6HackImage from '@/assets/top6_hack.jpg';
 import womensHealthImage from '@/assets/womens_health_hackathon.jpg';
 import metaHackerCupImage from '@/assets/meta_hacker_cup.jpg';
 
@@ -26,7 +26,7 @@ import neurogolfImage from '@/assets/kaggle-competitions/neurogolf-2026.png';
 import image2BiomassImage from '@/assets/kaggle-competitions/image2biomass.jpeg';
 import ecgDigitizationImage from '@/assets/kaggle-competitions/ecg-digitization.jpeg';
 import forgeryDetectionImage from '@/assets/kaggle-forgery-detection.jpeg';
-import deepPastImage from '@/assets/kaggle-competitions/deep-past.jfif';
+import deepPastImage from '@/assets/kaggle-competitions/deep-past.jpg';
 
 
 const Achievements = () => {
