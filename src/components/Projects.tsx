@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import ProjectPicture, { PictureName } from './ProjectPicture';
+import CardLink from './CardLink';
 
 const GITHUB = 'https://github.com/muhammadibrahim313';
 // The best six, one line each. The hackathon winners are in Achievements, all the others are listed on GitHub.
@@ -11,7 +12,7 @@ const PROJECTS: { name: string; line: string; picture: PictureName; code: string
   { name: 'Kaggle Kernel Clone', line: 'Kaggle notebooks on your own servers, one pod for each notebook.', picture: 'kernel-clone', code: `${GITHUB}/k8s-kaggle-kernel-clone` },
   { name: 'Kaggle MCP', line: 'Enter a Kaggle competition from a chat, without opening Kaggle.', picture: 'kaggle-mcp', code: `${GITHUB}/Kaggle-Competitions-mcp`, demo: 'https://medium.com/@ibrahim313/how-to-submit-to-kaggle-competitions-using-mcp-vs-code-9003bbb5af63', demoText: 'Guide' },
 ];
-const link = 'inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
+const link = 'relative z-10 inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
 
 const Projects = () => (
   <section id="projects" className="section-padding bg-card/30 overflow-x-clip">
@@ -23,9 +24,9 @@ const Projects = () => (
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9">
         {PROJECTS.map(p => (
-          <article key={p.name}>
-            <ProjectPicture name={p.picture} />
-            <h3 className="font-playfair text-xl font-semibold text-foreground mt-4">{p.name}</h3>
+          <article key={p.name} className="group relative">
+            <div className="transition-transform duration-300 group-hover:-translate-y-1"><ProjectPicture name={p.picture} /></div>
+            <h3 className="font-playfair text-xl font-semibold text-foreground mt-4 group-hover:text-primary transition-colors"><CardLink href={p.demo ?? p.code} label={`${p.name}, ${p.demo ? (p.demoText ?? 'demo') : 'code'}`}>{p.name}</CardLink></h3>
             <p className="font-playfair text-muted-foreground mt-1">{p.line}</p>
             <div className="flex gap-5">
               {p.demo && <a className={link} href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.demoText ?? 'Demo'} of ${p.name}`}>{p.demoText ?? 'Demo'} <ArrowUpRight className="h-4 w-4" /></a>}
