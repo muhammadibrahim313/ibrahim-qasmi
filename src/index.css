@@ -349,3 +349,17 @@ main article{transition-property:transform,background-color,border-color,box-sha
 
 /* Chrome paints a field white when it fills it in by itself. Keep our colours */
 input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-text-fill-color:hsl(var(--foreground));caret-color:hsl(var(--foreground));transition:background-color 99999s 99999s}
+
+/* My thoughts, written by hand on a ruled sheet (Caveat, Open Font License) */
+@font-face{font-family:Caveat;font-weight:500;font-display:swap;src:url(./assets/caveat-500.woff2) format('woff2')}
+.hand,.hand *{font-family:Caveat,'Segoe Print',cursive!important;font-weight:500!important;line-height:2rem}
+.note{background:linear-gradient(90deg,transparent 2rem,hsl(var(--primary) / .45) 2rem,hsl(var(--primary) / .45) calc(2rem + 1px),transparent calc(2rem + 1px)),repeating-linear-gradient(hsl(var(--card)) 0 calc(2rem - 1px),hsl(var(--border) / .75) calc(2rem - 1px) 2rem)}
+.note:nth-child(odd){rotate:-.7deg}.note:nth-child(even){rotate:.6deg}
+.note:hover{rotate:0deg}
+main article.note{transition-property:transform,rotate,border-color!important}
+.written{opacity:0;animation:written .45s ease-out forwards}
+@keyframes written{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(-20% -10% -20% 0)}}
+.thanks>*{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s cubic-bezier(.65,0,.35,1) forwards}
+.thanks>path{animation-duration:.45s;animation-delay:.65s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.written,.thanks>*{animation:none;opacity:1;stroke-dashoffset:0}}
