@@ -1,7 +1,7 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import { useState } from 'react';
 import CardLink from './CardLink';
-import { MORE_PROJECTS } from '@/data/moreProjects';
+import { FIELDS, MORE_PROJECTS } from '@/data/moreProjects';
 import legalBuddy from '@/assets/projects/legal-buddy.jpg';
 import dsbro from '@/assets/projects/dsbro.jpg';
 import nanoBanana from '@/assets/projects/nano-banana.jpg';
@@ -23,7 +23,7 @@ const PROJECTS: { name: string; line: string; image: string; code: string; demo?
 const link = 'relative z-10 inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
 
 const Projects = () => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), [field, setField] = useState('All');
   return (
   <section id="projects" className="section-padding bg-card/30 overflow-x-clip">
     <div className="container-custom max-w-7xl mx-auto">
@@ -44,7 +44,7 @@ const Projects = () => {
               <p className="text-sm text-muted-foreground mt-2">{p.line}</p>
               <div className="flex gap-5 mt-auto pt-2">
                 {p.demo && <a className={link} href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.demoText ?? 'Demo'} of ${p.name}`}>{p.demoText ?? 'Demo'} <ArrowUpRight className="h-4 w-4" /></a>}
-                <a className={link} href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`Code of ${p.name}`}>Code <ArrowUpRight className="h-4 w-4" /></a>
+                <a className={link} href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on GitHub`}>GitHub <ArrowUpRight className="h-4 w-4" /></a>
               </div>
             </div>
           </Card>
@@ -52,15 +52,23 @@ const Projects = () => {
       </div>
 
       {open && (
-        <ul id="more-projects" className="grid md:grid-cols-2 gap-x-10 mt-10">
-          {MORE_PROJECTS.map(([name, line, code, demo]) => (
-            <li key={name} className="group relative border-t border-border py-3">
-              <h3 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={code}>{name}</CardLink></h3>
-              <p className="text-sm text-muted-foreground mt-0.5">{line}</p>
-              {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={`${/zenodo/.test(demo) ? 'Data' : 'Demo'} of ${name}`} className="absolute right-0 top-2 z-10 inline-flex items-center gap-1 py-2 text-sm font-semibold text-primary hover:underline underline-offset-4">{/zenodo/.test(demo) ? 'Data' : 'Demo'} <ArrowUpRight className="h-4 w-4" /></a>}
-            </li>
-          ))}
-        </ul>
+        <div id="more-projects" className="mt-10">
+          <div className="flex flex-wrap justify-center gap-2 mb-6" role="group" aria-label="Show projects by field">
+            {['All', ...FIELDS].map(name => <button key={name} type="button" aria-pressed={field === name} onClick={() => setField(name)} className={`min-h-[40px] px-4 rounded-full border text-sm font-medium transition-colors ${field === name ? 'bg-primary border-primary text-primary-foreground' : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'}`}>{name}</button>)}
+          </div>
+          <ul className="grid md:grid-cols-2 gap-x-10">
+            {MORE_PROJECTS.filter(p => field === 'All' || p[1] === field).map(([name, , line, code, demo]) => (
+              <li key={name} className="group relative border-t border-border py-3">
+                <h3 className="text-lg text-foreground pr-36 group-hover:text-primary transition-colors"><CardLink href={demo ?? code}>{name}</CardLink></h3>
+                <p className="text-sm text-muted-foreground mt-0.5">{line}</p>
+                <span className="absolute right-0 top-2 z-10 flex gap-4 text-sm font-semibold text-primary">
+                  {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={`${/zenodo/.test(demo) ? 'Data' : 'Demo'} of ${name}`} className="py-2 hover:underline underline-offset-4">{/zenodo/.test(demo) ? 'Data' : 'Demo'}</a>}
+                  <a href={code} target="_blank" rel="noopener noreferrer" aria-label={`${name} on GitHub`} className="py-2 hover:underline underline-offset-4">GitHub</a>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       <div className="flex flex-wrap justify-center gap-4 mt-8">
@@ -69,15 +77,6 @@ const Projects = () => {
           <Github className="h-5 w-5" /> See all on GitHub
         </a>
       </div>
-
-      {/* The notebooks and datasets live on their own site */}
-      <a id="kaggle-site" href="https://kaggle.ibrahimqasmi.com/" target="_blank" rel="noopener noreferrer" className="group mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-5 rounded-xl bg-primary text-primary-foreground p-6 sm:p-8">
-        <span>
-          <strong className="block font-playfair text-2xl md:text-3xl">My Kaggle has its own site</strong>
-          <span className="block mt-2 max-w-2xl">Read 85 notebooks, open 17 datasets and see all 71 competitions.</span>
-        </span>
-        <span className="inline-flex items-center gap-1 font-semibold whitespace-nowrap group-hover:underline underline-offset-4">kaggle.ibrahimqasmi.com <ArrowUpRight className="h-5 w-5" /></span>
-      </a>
     </div>
   </section>
   );
