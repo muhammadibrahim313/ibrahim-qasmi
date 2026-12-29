@@ -307,24 +307,10 @@ h1 { text-wrap: balance; }
 #home p.tracking-wider{font-weight:300;font-size:clamp(1.1rem,1.5vw,1.35rem)}
 
 /* The letters and the hover effect of maggieappleton.com. Dark is the normal look, as on her dark page: a warm black, soft grey text, one colour for links.
-   data-accent on <html> changes that colour, data-mode="light" gives her cream paper */
+   data-mode="light" on <html> gives a soft paper colour */
 :root{--background:20 6% 10%;--foreground:40 5% 75%;--card:30 5% 13%;--card-foreground:40 5% 75%;--popover:30 5% 13%;--popover-foreground:40 5% 75%;--secondary:30 5% 18%;--secondary-foreground:40 5% 80%;--muted:30 5% 18%;--muted-foreground:40 4% 64%;--border:30 5% 22%;--input:30 5% 22%;--card-hover:30 5% 18%;--neon-glow:none;--primary:187 70% 50%;--primary-foreground:20 6% 10%;--accent:187 70% 50%;--accent-foreground:20 6% 10%;--ring:187 70% 50%;--hover:187 85% 70%}
-:root[data-accent=ice]{--primary:204 95% 74%;--accent:204 95% 74%;--ring:204 95% 74%;--hover:200 100% 88%}
-:root[data-accent=sage]{--primary:140 42% 66%;--accent:140 42% 66%;--ring:140 42% 66%;--hover:138 62% 81%}
-:root[data-accent=mint]{--primary:165 52% 55%;--accent:165 52% 55%;--ring:165 52% 55%;--hover:165 65% 74%}
-:root[data-accent=lavender]{--primary:255 75% 78%;--accent:255 75% 78%;--ring:255 75% 78%;--hover:255 90% 88%}
-:root[data-accent=sand]{--primary:32 48% 70%;--accent:32 48% 70%;--ring:32 48% 70%;--hover:34 65% 82%}
-:root[data-accent=amber]{--primary:38 85% 62%;--accent:38 85% 62%;--ring:38 85% 62%;--hover:42 95% 76%}
-:root[data-accent=coral]{--primary:12 92% 70%;--accent:12 92% 70%;--ring:12 92% 70%;--hover:16 100% 83%}
 @font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(./assets/lato-700.woff2) format('woff2')}
-:root[data-mode=light]{--background:48 22% 95.5%;--foreground:60 1% 21%;--card:48 45% 98%;--card-foreground:60 1% 21%;--popover:48 45% 98%;--popover-foreground:60 1% 21%;--primary:191 100% 28%;--primary-foreground:0 0% 100%;--accent:187 96% 37%;--accent-foreground:0 0% 100%;--secondary:24 9% 89%;--secondary-foreground:60 1% 21%;--muted:24 9% 89%;--muted-foreground:60 3% 32%;--border:60 3% 85%;--input:60 3% 85%;--ring:191 100% 28%;--card-hover:24 9% 89%;--hover:187 96% 37%}
-:root[data-mode=light][data-accent=ice]{--primary:212 75% 40%;--hover:208 85% 52%}
-:root[data-mode=light][data-accent=sage]{--primary:150 50% 27%;--hover:145 50% 38%}
-:root[data-mode=light][data-accent=mint]{--primary:168 75% 24%;--hover:168 65% 34%}
-:root[data-mode=light][data-accent=lavender]{--primary:255 45% 48%;--hover:255 60% 60%}
-:root[data-mode=light][data-accent=sand]{--primary:28 50% 32%;--hover:28 55% 43%}
-:root[data-mode=light][data-accent=amber]{--primary:32 90% 29%;--hover:32 90% 38%}
-:root[data-mode=light][data-accent=coral]{--primary:10 65% 42%;--hover:10 80% 54%}
+:root[data-mode=light]{--background:42 14% 88%;--foreground:60 2% 19%;--card:43 18% 91%;--card-foreground:60 2% 19%;--popover:43 18% 91%;--popover-foreground:60 2% 19%;--primary:191 100% 22%;--primary-foreground:43 18% 95%;--accent:191 100% 22%;--accent-foreground:43 18% 95%;--ring:191 100% 22%;--secondary:38 10% 81%;--secondary-foreground:60 2% 19%;--muted:38 10% 81%;--muted-foreground:50 4% 29%;--border:40 9% 76%;--input:40 9% 76%;--card-hover:38 10% 81%;--hover:191 100% 16%}
 body,p,span,div,a,li,button{font-family:Lato,sans-serif!important}
 body{color:hsl(var(--foreground))}
 h1,h2,h3,h4,h5,h6{font-family:Philosopher,Georgia,serif!important;font-weight:400!important;letter-spacing:0}
@@ -344,3 +330,13 @@ main [class*=to-cyan-500\/]{background-image:none}
 .image-viewer::backdrop{background:rgb(16 15 14/.9)}
 /* The portrait keeps its frame, without the blurred glow around it */
 #home .blur-xl{display:none}
+#home .animate-pulse{animation:calm 7s ease-in-out infinite}
+@keyframes calm{50%{opacity:.9}}
+/* Soft, slow answers to the mouse */
+main :is(.group,.card-hover,article,a,button,img){transition-timing-function:cubic-bezier(.22,1,.36,1)}
+main :is(.group,.card-hover){transition-duration:.6s}
+main .hover\:scale-105:hover{--tw-scale-x:1.02;--tw-scale-y:1.02}
+main .group:hover .group-hover\:scale-110{--tw-scale-x:1.05;--tw-scale-y:1.05}
+@media (prefers-reduced-motion:reduce){#home *{animation:none!important}}
+/* Small grey text stays easy to read */
+main [class*=muted-foreground\/]{color:hsl(var(--muted-foreground))}
