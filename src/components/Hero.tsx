@@ -1,3 +1,4 @@
+import { THOUGHTS } from '@/data/thoughts';
 import { ExternalLink, Calendar, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AnimatedGridBackground from './AnimatedGridBackground';
@@ -69,7 +70,7 @@ const Hero = () => {
 
           {/* Right Column - Profile Image (40%) */}
           <div className="lg:col-span-2 flex justify-center lg:justify-end order-first lg:order-last">
-            <div className="relative group">
+            <div className="relative group max-lg:mb-16">
               {/* Image Container with Effects */}
               <div className="relative">
                 {/* Backdrop Blur */}
@@ -97,6 +98,11 @@ const Hero = () => {
                 <div className="absolute -bottom-6 -left-6 w-6 h-6 bg-primary/30 rounded-full animate-bounce" style={{
                 animationDelay: '1s'
               }} />
+                {/* The newest thought */}
+                <a href="/thoughts" className="absolute z-10 -bottom-12 sm:-bottom-10 -right-2 sm:-right-6 w-56 sm:w-72 rounded-2xl rounded-tr-sm border border-primary/60 bg-card p-4 text-left shadow-xl transition-transform duration-500 ease-out hover:-translate-y-1">
+                  <span className="block text-xs font-semibold text-primary">On my mind</span>
+                  <span className="mt-1 text-sm leading-snug text-foreground line-clamp-2">{THOUGHTS[0].t}</span>
+                </a>
               </div>
             </div>
           </div>
