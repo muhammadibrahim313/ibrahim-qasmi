@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
+import Go from '@/components/Go';
+import { ArrowRight } from 'lucide-react';
 import CardLink from './CardLink';
 import netflix from '@/assets/notebooks/netflix.webp';
 import wine from '@/assets/notebooks/wine.webp';
@@ -38,14 +39,14 @@ const KaggleGallery = () => (
             <div className="aspect-[2/1] overflow-hidden"><img src={image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
             <div className="p-4">
               <p className="text-sm font-semibold text-primary">{field}</p>
-              <h3 className="flex items-start justify-between gap-3 text-lg text-foreground"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink><ArrowUpRight className="h-4 w-4 mt-1.5 shrink-0 text-muted-foreground group-hover:text-primary transition-colors duration-300" aria-hidden="true" /></h3>
+              <h3 className="flex items-start justify-between gap-3 text-lg text-foreground"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink><Go /></h3>
               <p className="text-sm text-muted-foreground mt-1">{line}</p>
             </div>
           </article>
         ))}
       </div>
       <div className="text-center mt-8">
-        <a href={SITE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors">See more on my Kaggle site <ArrowUpRight className="h-5 w-5" /></a>
+        <a href={SITE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors">See more on my Kaggle site <ArrowRight className="h-5 w-5" aria-hidden="true" /></a>
       </div>
     </div>
   </section>
