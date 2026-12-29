@@ -89,7 +89,7 @@ const Hero = () => {
                 {/* Gradient Border Frame */}
                 <div className="relative p-1 rounded-3xl bg-gradient-to-r from-primary via-accent to-primary animate-pulse">
                   <div className="bg-background/10 backdrop-blur-md rounded-3xl p-2">
-                    <img src={profileImage} alt="Muhammad Ibrahim Qasmi - AI Engineer" className="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover rounded-2xl transition-all duration-500 group-hover:scale-105" style={{
+                    <img src={profileImage} alt="Muhammad Ibrahim Qasmi, data scientist" className="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover rounded-2xl transition-all duration-500 group-hover:scale-105" style={{
                     animation: 'float 6s ease-in-out infinite',
                     filter: 'drop-shadow(0 20px 40px rgba(8, 145, 178, 0.3))'
                   }} loading="lazy" onError={e => {

@@ -33,7 +33,7 @@ const About = () => {
               <Card className="p-8 neon-border">
                 <div className="space-y-6">
                   <h3 className="font-playfair text-2xl font-semibold text-primary mb-3">
-                    AI Engineer & Kaggle Grandmaster
+                    Data Scientist & Kaggle Grandmaster
                   </h3>
                   
                   <p className="font-playfair text-base leading-relaxed text-muted-foreground/90 mb-4">
@@ -45,7 +45,7 @@ const About = () => {
                   </p>
                   
                   <p className="font-playfair text-base leading-relaxed text-muted-foreground/90">
-                    Currently, I'm a full-time AI Engineer at Blue Whale (US-based startup). When I'm not coding, I'm teaching the next generation of AI engineers who want to become well-rounded data scientists, not just prompt engineers.
+                    Currently, I'm a full-time Data Scientist at Blue Whale Studios (US-based startup). When I'm not coding, I'm teaching the next generation of AI engineers who want to become well-rounded data scientists, not just prompt engineers.
                   </p>
 
                   <div className="flex items-center gap-2 text-muted-foreground">

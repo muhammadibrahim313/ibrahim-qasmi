@@ -6,7 +6,8 @@ const Experience = () => {
   const experiences = [
     {
       title: "Data Scientist",
-      company: "BluWhale",
+      company: "Blue Whale Studios",
+      website: "https://www.bluwhalestudios.com/",
       location: "USA (Remote)",
       period: "March 2025 – Present",
       type: "Full-time",
@@ -99,7 +100,7 @@ const Experience = () => {
                         {experience.title}
                       </h3>
                       <p className="text-lg text-primary font-medium">
-                        {experience.company}
+                        {experience.website ? <a href={experience.website} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">{experience.company}</a> : experience.company}
                       </p>
                     </div>
                     <Badge className="bg-primary/10 text-primary self-start">
