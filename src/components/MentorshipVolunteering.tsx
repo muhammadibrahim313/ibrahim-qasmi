@@ -1,22 +1,21 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import CardLink from '@/components/CardLink';
 import RecordedClasses from '@/components/RecordedClasses';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { 
   Users, 
-  BookOpen, 
-  Video, 
-  Brain, 
   ExternalLink, 
-  Github, 
   Calendar,
   Award,
   Heart,
   TrendingUp
 } from 'lucide-react';
 
+const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
+
 const MentorshipVolunteering = () => {
-  const mentorshipActivities: { title: string; role: string; organization: string; duration: string; topics: string[]; impact: string; icon: JSX.Element; link: string; linkText: string; seal?: { src: string; alt: string }; second?: { href: string; text: string } }[] = [
+  const mentorshipActivities: { title: string; role: string; organization: string; duration: string; topics: string[]; impact: string; link: string; linkText: string; second?: { href: string; text: string } }[] = [
     {
       title: "Data Structures & Algorithms Bootcamp",
       role: "Moderator & Trainer",
@@ -24,7 +23,6 @@ const MentorshipVolunteering = () => {
       duration: "6 weeks intensive program",
       topics: ["DSA fundamentals", "Problem-solving", "Competitive programming"],
       impact: "50+ students trained",
-      icon: <BookOpen className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/Learn-Data-Structures-and-Algorithms-from-Scratch",
       linkText: "View Repository"
     },
@@ -35,7 +33,6 @@ const MentorshipVolunteering = () => {
       duration: "4 weeks, November and December 2025",
       topics: ["Python basics", "Strings", "Small projects"],
       impact: "30+ beginners started coding journey",
-      icon: <Brain className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/Python-for-beginners-bootcamp-iCodeGuru",
       linkText: "Course Materials"
     },
@@ -46,10 +43,9 @@ const MentorshipVolunteering = () => {
       duration: "4 sessions",
       topics: ["How to Start with Kaggle", "Path to Kaggle Grandmaster"],
       impact: "200+ data science enthusiasts",
-      icon: <Video className="h-6 w-6" />,
       link: "https://www.youtube.com/watch?v=gAiWzB0RuLs",
       linkText: "Watch the Kaggle Talk",
-      seal: { src: "/events/data-seekho-badge.png", alt: "Data Seekho badge: keynote speaker, Data Fest 2024" }
+      second: { href: "/events/data-seekho-badge.png", text: "Badge" }
     },
     {
       title: "Generative AI Workshop",
@@ -58,7 +54,6 @@ const MentorshipVolunteering = () => {
       duration: "2-day intensive workshop",
       topics: ["NLP", "Fine-tuning", "Text cleaning", "Practical applications"],
       impact: "Hands-on AI training for professionals",
-      icon: <Brain className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/genai-cohort-labs",
       linkText: "Workshop Materials"
     },
@@ -69,7 +64,6 @@ const MentorshipVolunteering = () => {
       duration: "5 weeks, from April 2026",
       topics: ["Listening", "Reading", "Writing"],
       impact: "For students applying abroad",
-      icon: <BookOpen className="h-6 w-6" />,
       link: "https://docs.google.com/spreadsheets/d/1yBLoG2HLaSK4049EbX3NKPrGURE1-tEoZ5X8R9HyLcg/edit?gid=1295405553#gid=1295405553",
       linkText: "Course Plan and Lectures"
     },
@@ -80,7 +74,6 @@ const MentorshipVolunteering = () => {
       duration: "7 recorded sessions, 2026",
       topics: ["Reading papers", "Finding a gap", "First experiment", "Publishing"],
       impact: "Free and open to everyone",
-      icon: <Users className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/btaji-crew-research-lab",
       linkText: "Slides and Recordings"
     },
@@ -91,19 +84,17 @@ const MentorshipVolunteering = () => {
       duration: "September and October 2025",
       topics: ["Generative AI", "AI agents", "Workflows"],
       impact: "With IEEE Women in Engineering and Women in STEM Pakistan",
-      icon: <Video className="h-6 w-6" />,
       link: "/certificates/uet.jpg",
       linkText: "UET Certificate",
       second: { href: "/certificates/itu.jpg", text: "ITU Certificate" }
     },
     {
-      title: "Python Deep Dive, Final Week",
+      title: "Python Deep Dive",
       role: "Trainer",
       organization: "I Code Guru",
-      duration: "I led the last of four weeks, 2024",
+      duration: "Last of four weeks, 2024",
       topics: ["Files and errors", "Apps with a GUI", "Git and GitHub", "Streamlit"],
       impact: "Finance tracker, weather checker, QR code maker",
-      icon: <Brain className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/Python-Deep-Dive-Course",
       linkText: "Course Materials"
     },
@@ -114,7 +105,6 @@ const MentorshipVolunteering = () => {
       duration: "Four Sunday workshops, December 2024",
       topics: ["Exploring data", "Charts", "A full analysis", "Preparing data for a model"],
       impact: "Taught with Asim Khan, Tayyab Sajjad and Muhammad Bilal",
-      icon: <BookOpen className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/Start-Your-Data-Science-Journey",
       linkText: "Workshop Materials"
     },
@@ -125,7 +115,6 @@ const MentorshipVolunteering = () => {
       duration: "90 minutes, 30 November 2024",
       topics: ["Classification", "Regression", "Live coding"],
       impact: "Asim Khan taught the ideas, I led the hands-on part",
-      icon: <Brain className="h-6 w-6" />,
       link: "https://github.com/muhammadibrahim313/Workshop-resources-November",
       linkText: "Slides and Notebooks"
     }
@@ -152,69 +141,28 @@ const MentorshipVolunteering = () => {
         </div>
 
         {/* Main Mentorship Activities */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-12 sm:mb-16">
-          {mentorshipActivities.map((activity, index) => (
-            <Card key={index} className="p-6 card-hover neon-border slide-up group transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 flex flex-col h-full">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
-              <CardHeader className="relative">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors">
-                    {activity.icon}
+        {[
+          { name: 'Courses and Workshops with iCodeGuru', list: mentorshipActivities.filter((a) => a.organization === 'I Code Guru') },
+          { name: 'Talks, Research and IELTS', list: mentorshipActivities.filter((a) => a.organization !== 'I Code Guru') },
+        ].map((group) => (
+          <div key={group.name} className="mb-12 sm:mb-16">
+            <h3 className="text-2xl font-bold mb-6">{group.name}</h3>
+            <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${group.list.length === 4 ? '' : 'lg:grid-cols-3'}`}>
+              {group.list.map((activity) => (
+                <article key={activity.title} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card transition-colors duration-300">
+                  <h4 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={activity.link} label={`${activity.title}, ${activity.linkText}`}>{activity.title}</CardLink></h4>
+                  <p className="text-sm text-primary mt-1">{activity.role}{group.list.length === 4 && ` ${/,$/.test(activity.role) ? '' : 'at '}${activity.organization}`}</p>
+                  <p className="text-sm text-muted-foreground mt-2">{activity.duration}. {activity.impact}.</p>
+                  <p className="text-sm text-muted-foreground mt-1">{activity.topics.join(' · ')}</p>
+                  <div className="mt-auto pt-2 flex flex-wrap gap-x-5">
+                    <a href={activity.link} target="_blank" rel="noopener noreferrer" className={link}>{activity.linkText}</a>
+                    {activity.second && <a href={activity.second.href} target="_blank" rel="noopener noreferrer" className={link}>{activity.second.text}</a>}
                   </div>
-                  <div className="flex-1">
-                    <CardTitle className="text-xl mb-2">{activity.title}</CardTitle>
-                    <CardDescription className="text-primary font-medium text-base">
-                      {activity.role} at {activity.organization}
-                    </CardDescription>
-                    <Badge variant="outline" className="mt-2 border-primary/20">
-                      {activity.duration}
-                    </Badge>
-                  </div>
-                  {activity.seal && (
-                    <img src={activity.seal.src} alt={activity.seal.alt} loading="lazy" className="w-16 sm:w-20 rounded-md bg-white p-1 flex-shrink-0" />
-                  )}
-                </div>
-              </CardHeader>
-              <CardContent className="relative flex-1 flex flex-col">
-                <div className="flex flex-col flex-1 gap-4">
-                  <div>
-                    <h4 className="font-medium text-foreground mb-2">Topics Covered:</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {activity.topics.map((topic, i) => (
-                        <Badge key={i} variant="secondary" className="text-xs">
-                          {topic}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-primary">
-                    <TrendingUp className="h-4 w-4" />
-                    <span className="font-medium">{activity.impact}</span>
-                  </div>
-
-                  <div className="mt-auto pt-2">
-                    <Button asChild variant="outline" size="sm" className="w-full border-primary/20 hover:bg-primary/10">
-                      <a href={activity.link} target="_blank" rel="noopener noreferrer">
-                        {activity.link.includes("github.com") && <Github className="mr-2 h-4 w-4" />}
-                        {activity.linkText}
-                        <ExternalLink className="ml-2 h-3 w-3" />
-                      </a>
-                    </Button>
-                    {activity.second && (
-                      <Button asChild variant="outline" size="sm" className="w-full mt-2 border-primary/20 hover:bg-primary/10">
-                        <a href={activity.second.href} target="_blank" rel="noopener noreferrer">
-                          {activity.second.text}
-                          <ExternalLink className="ml-2 h-3 w-3" />
-                        </a>
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
 
         <RecordedClasses />
 
