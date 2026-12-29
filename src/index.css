@@ -255,7 +255,7 @@ button {
 
 /* Pictures of the projects (ProjectPicture.tsx) */
 .flow { width: 100%; height: auto; border-radius: 10px; background: hsl(200 45% 16%); }
-.flow text { font: 500 11.6px Inter, sans-serif; fill: #0b2030; }
+.flow text { font: 500 11.6px 'Bricolage Grotesque', sans-serif; fill: #0b2030; }
 .flow .b { font-weight: 700; }
 .flow .big { font-size: 26px; font-weight: 700; }
 .flow .code { font: 500 13.4px ui-monospace, Menlo, Consolas, monospace; fill: #fff; }
