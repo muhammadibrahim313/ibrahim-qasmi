@@ -32,7 +32,7 @@ const Publications = () => {
       publisher: "Engineering Archive",
       tags: ["Biomechanics", "Healthcare", "Gait Analysis", "Temporal Modeling"],
       description:
-        "Two-stage solution for the CVPR 2026 Children Gait Challenge: a temporal convolutional network predicts gait subtypes from multi-view pose sequences, and a patient-level clinical feature ensemble predicts 34 bilateral EVGS labels. Final submission scored 0.54177 on the public leaderboard.",
+        "Two-stage solution for the CVPR 2026 Children Gait Challenge: a temporal convolutional network predicts gait subtypes from multi-view pose sequences, and a patient-level clinical feature ensemble predicts 34 bilateral EVGS labels. Final submission scored 0.54177 on the public leaderboard, and ranked 4th of the 7 teams in the organisers' final evaluation of the code.",
       link: "https://engrxiv.org/preprint/view/7975/version/10268",
     },
     {
