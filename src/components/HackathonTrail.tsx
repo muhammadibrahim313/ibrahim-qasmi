@@ -41,7 +41,7 @@ const onSite = [
     title: 'Agentic Startup RAG-a-thon',
     place: '500 Global, Palo Alto, California',
     result: '16 to 18 May 2025',
-    text: 'We entered Legal Buddy, which reads legal documents. Our teammate was in the room to pitch it, and the rest of us worked from Pakistan.',
+    text: 'One month after Stanford we took Legal Buddy to this event for AI startups. It had 215 participants, by application only.',
     photos: [
       { src: '/events/ragathon-1.jpg', alt: 'Poster of the Agentic Startup RAG-a-thon, May 16 to 18' },
       { src: '/events/ragathon-2.jpg', alt: 'Teams at work at the RAG-a-thon in Palo Alto' },
@@ -49,7 +49,7 @@ const onSite = [
     ],
     links: [
       { label: 'Code', href: REPO + 'legalbuddy-black-ponds-hack' },
-      { label: 'Event page', href: 'https://luma.com/ragathon' },
+      { label: 'Event page', href: 'https://agentic-rag-a-thon.devpost.com/' },
     ],
   },
 ];
