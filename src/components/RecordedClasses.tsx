@@ -28,7 +28,7 @@ const classes: {
     title: 'From raw text to a fine-tuned model',
     course: 'Pakistan Engineering Council, Cohort 3, week 3',
     who: 'I taught the full class.',
-    steps: ['50,000 film reviews', 'Clean the text', 'Fine-tune DistilBERT', 'Good or bad review?'],
+    steps: ['Film reviews from IMDb', 'Clean the text', 'Fine-tune DistilBERT', 'Good or bad review?'],
     text: 'Getting the data, cleaning it and fine-tuning a language model on it, from zero, in two hours.',
     videos: [{ label: 'Watch the class', length: '1:59', href: 'https://www.youtube.com/watch?v=k9wvxjB7Y-I' }],
     code: 'https://github.com/muhammadibrahim313/genai-cohort-labs',
