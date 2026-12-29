@@ -70,11 +70,11 @@ const Publications = () => {
               <span className="text-sm font-semibold text-primary">Research</span>
             </div>
             <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Published <span className="text-primary">Papers</span>
+              Research <span className="text-primary">Papers</span>
             </h2>
             <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
-              Selected peer-style preprints in Explainable AI and Biomedical Image Forensics.
-              More work is currently in progress and under review.
+              One paper in Scientific Reports, seven preprints, and four more papers in review.
+              All of them are on <a href="https://research.ibrahimqasmi.com/#research" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">my research site</a>.
             </p>
           </div>
 
