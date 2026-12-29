@@ -15,7 +15,7 @@ import wordSprintImage from '@/assets/wordsprint_hackathon.jfif';
 import mitInfornaticsImage from '@/assets/mit_infornatics.jfif';
 import nationalHackImage from '@/assets/national_hack_1.jfif';
 import top6HackImage from '@/assets/top6_hack.jfif';
-import womensHealthImage from '@/assets/womens_health.jfif';
+import womensHealthImage from '@/assets/womens_health_hackathon.jpg';
 import metaHackerCupImage from '@/assets/meta_hacker_cup.jpg';
 
 // Import Kaggle competition images
@@ -49,7 +49,7 @@ const Achievements = () => {
     }
   ];
 
-  const hackathonWins = [
+  const hackathonWins: { title: string; result: string; description: string; image: string; icon: JSX.Element; href?: string }[] = [
     {
       title: "Cursor × Replit Hackathon",
       result: "🥇 Gold Medal (1st/800+ teams)",
@@ -81,7 +81,8 @@ const Achievements = () => {
     {
       title: "Women's Health Hackathon",
       result: "🥈 2nd Place",
-      description: "🥈 2nd Place - Created PeriodCare platform among 100+ participants for women's health tracking",
+      description: "🥈 2nd Place with Team B-taji at the first Women's Health Hackathon, run by Auvra and Project Hysterica. We entered PeriodCare. The organisers wrote: “Impressed us with their understanding and efforts of breaking period stigma.”",
+      href: "/certificates/womens-health-result.jpg",
       image: womensHealthImage,
       icon: <Award className="h-5 w-5" />
     },
@@ -345,6 +346,12 @@ const Achievements = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">{win.description}</p>
+                  {win.href && (
+                    <a href={win.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-primary hover:underline">
+                      See the announcement
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
                 </CardContent>
               </Card>
             ))}
