@@ -6,7 +6,18 @@ import { Badge } from '@/components/ui/badge';
 type Publication = { title: string; authors: string; date: string; publisher: string; tags: string[]; description: string; link: string; reviewed?: boolean; also?: { text: string; link: string } };
 
 const Publications = () => {
-  const publications = [
+  const publications: Publication[] = [
+    {
+      title: "DATE: Domain-Aware Transformer Ensembles for Reliable Extremism Detection in Social Media",
+      authors: "Zulqarnain Ali, Muhammad Ibrahim Qasmi and five others",
+      date: "November 2026",
+      publisher: "Scientific Reports",
+      reviewed: true,
+      tags: ["NLP", "Transformers", "Calibration", "Online Safety"],
+      description:
+        "When can you trust a model that flags extremist posts? Ten BERTweet models vote together, and on held-out posts their calibration error drops to 0.030, against 0.064 for a single model. It began as our first-place entry among 164 teams on Kaggle.",
+      link: "https://doi.org/10.1038/s41598-026-80011-4",
+    },
     {
       title: "A Clinically-Aligned Multi-Family Explainable AI Framework for Diabetic Retinopathy Detection on Fundus Images",
       authors: "Muhammad Ibrahim Qasmi, Aqib Rehman Pirzada, Saira Akram Mughal",
@@ -98,6 +109,7 @@ const Publications = () => {
                       <span>•</span>
                       <span className="text-primary font-medium">{pub.publisher}</span>
                     </div>
+                      {pub.reviewed && <Badge className="bg-primary text-primary-foreground">Published, peer reviewed</Badge>}
                     <h3 className="font-playfair text-lg md:text-xl font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">
                       {pub.title}
                     </h3>
@@ -109,7 +121,6 @@ const Publications = () => {
                   <span>{pub.authors}</span>
                 </div>
 
-                      {pub.reviewed && <Badge className="bg-primary text-primary-foreground">Published, peer reviewed</Badge>}
                 <p className="text-sm text-muted-foreground/90 leading-relaxed mb-4 flex-1">
                   {pub.description}
                 </p>
