@@ -19,6 +19,7 @@ import CommunityLeadership from '@/components/CommunityLeadership';
 import Publications from '@/components/Publications';
 import ImageViewer from '@/components/ImageViewer';
 import ModeSwitch from '@/components/ModeSwitch';
+import { LOGOS } from '@/data/logos';
 import ScrollToTop from '@/components/ScrollToTop';
 
 
@@ -72,7 +73,7 @@ const Index = () => {
             {/* Profiles */}
             <nav aria-label="Profiles" className="flex flex-wrap justify-center gap-x-6 text-muted-foreground">
               {PROFILES.map(([name, url]) => (
-                <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] hover:text-primary hover:underline underline-offset-4">{name}</a>
+                <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[44px] hover:text-primary hover:underline underline-offset-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4 shrink-0"><path d={LOGOS[name]} /></svg>{name}</a>
               ))}
             </nav>
             
