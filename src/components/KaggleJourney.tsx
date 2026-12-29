@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Card } from '@/components/ui/card';
-import { ChevronLeft, ChevronRight, ExternalLink, Linkedin, Sprout, TrendingUp } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Heart, Linkedin, Notebook, Search, Sprout, TrendingUp, Youtube, type LucideIcon } from 'lucide-react';
 import expert from '@/assets/journey/2024-04-10.webp';
 import master2 from '@/assets/journey/2024-04-21.webp';
 import master3 from '@/assets/journey/2024-04-26.webp';
@@ -14,7 +14,7 @@ type Step = { title: string; mark: string; label: string; short: string; date: s
 const POST = 'https://www.linkedin.com/posts/ibrahimqasmi313_';
 // One step per LinkedIn post. The ranks are on the screenshot in that post, and the date is the day it was posted.
 const steps: Step[] = [
-  { title: 'Beginner', mark: '', label: 'Beginner', short: 'Autumn 2023', date: 'Autumn 2023', ranks: ['Not ranked yet'], words: 'I was curious about improving my skills. That’s when I discovered Kaggle and published my first notebook (which took 2 days because I was new to it!).', post: POST + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
+  { title: 'Beginner', mark: '', label: 'Beginner', short: '2023', date: '2023, how it began', ranks: ['Not ranked yet'], words: 'I was curious about improving my skills. That’s when I discovered Kaggle and published my first notebook (which took 2 days because I was new to it!).', post: POST + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
   { title: 'Datasets Expert', mark: '1×', label: 'Expert', short: '10 Apr 2024', date: '10 April 2024', image: expert, ranks: ['Datasets 392nd of 15,323'], words: 'This achievement feels really good, and I want to thank the friendly Kaggle community.', post: POST + 'kaggle-datasetexpert-keeplearning-share-7183846370456264706-vCpI/' },
   { title: '2× Master', mark: '2×', label: 'Master', short: '21 Apr', date: '21 April 2024', image: master2, ranks: ['Datasets 160th of 15,395', 'Notebooks 40th of 58,208'], words: 'From learning new skills to overcoming challenges, every step of the way has been made possible by the collective knowledge and encouragement of this amazing community!', post: POST + '2xmaster-share-7187654986653175809-OJ8o/' },
   { title: '3× Master', mark: '3×', label: 'Master', short: '26 Apr', date: '26 April 2024', image: master3, ranks: ['Datasets 97th', 'Notebooks 32nd', 'Discussions 32nd'], words: 'I’m thrilled to have been a part of this journey and can’t wait to see what the future holds! (GM)', post: POST + '3x-share-7189575829926924290-SKzj/' },
@@ -22,6 +22,14 @@ const steps: Step[] = [
   { title: '2× Grandmaster', mark: '2×', label: 'Grandmaster', short: '7 May', date: '7 May 2024', image: grandmaster2, ranks: ['Datasets 22nd', 'Notebooks 21st', 'Discussions 20th'], words: 'I’ve climbed the mountain and planted my flag on Kaggle - #2XGrandmaster!', post: POST + '2xgrandmaster-share-7193641222299627520-w4IC/' },
   { title: '3× Grandmaster', mark: '3×', label: 'Grandmaster', short: '30 May', date: '30 May 2024', image: grandmaster3, ranks: ['Datasets 18th', 'Notebooks 13th', 'Discussions 17th'], words: 'Stay consistent, determined, motivated and trust yourself. You’ll be amazed at what you can achieve!', post: POST + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
   { title: 'Number One in the World', mark: '#1', label: 'Number one', short: '4 June 2026', date: '4 June 2026', image: first, ranks: ['Datasets 1st', 'Notebooks 8th at best', 'Competitions Expert'], words: 'I remember every single day that built up to it. The days nobody cared. The uploads with zero views. The weeks where I questioned if any of it mattered. It all mattered.', post: POST + 'rank-1-globally-on-kaggle-i-am-a-youngest-activity-7468230944433340419-kPrz' },
+];
+
+// How it began, before the first title
+const BEGINNING: [LucideIcon, string][] = [
+  [Youtube, 'Codanics and CampusX taught me the basics'],
+  [Search, 'Then I found Kaggle'],
+  [Notebook, 'My first notebook took me two days'],
+  [Heart, 'I still remember it'],
 ];
 
 // Where each step stands, in percent of the drawing. The way goes up a little faster towards the end
@@ -93,7 +101,9 @@ const KaggleJourney = () => {
             <div className={`${step.image ? 'bg-[#1b1d20]' : 'bg-primary/10'} h-52 sm:h-64 rounded-lg overflow-hidden flex items-center justify-center`}>
               {step.image
                 ? <img src={step.image} alt={`Kaggle on ${step.date}: ${step.title}. ${step.ranks.join(', ')}`} className="max-w-full max-h-full object-contain" />
-                : <p className="px-8 text-center text-foreground"><span className="block text-5xl sm:text-6xl" style={{ fontFamily: 'Philosopher, Georgia, serif' }}>2 days</span><span className="block mt-3 text-muted-foreground">for my very first notebook</span></p>}
+                : <ol className="w-full px-6 sm:px-10 space-y-2.5 sm:space-y-4 text-foreground">
+                    {BEGINNING.map(([Icon, text]) => <li key={text} className="flex items-center gap-3 sm:gap-4 text-sm sm:text-lg"><Icon className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-primary" aria-hidden="true" />{text}</li>)}
+                  </ol>}
             </div>
             <p className="text-sm text-muted-foreground mt-5">{step.date}</p>
             <h4 className="text-xl font-bold text-foreground">{step.title}</h4>
@@ -104,7 +114,7 @@ const KaggleJourney = () => {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 mt-5">
             <a href={step.post} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline">
-              <Linkedin className="h-4 w-4" /> {step.image ? `See my post from ${step.date}` : 'The post where I tell it'}
+              <Linkedin className="h-4 w-4" /> {step.image ? `See my post from ${step.date}` : 'See the LinkedIn post where I wrote about it'}
             </a>
             <span className="flex gap-2">
               <button onClick={() => go(at - 1)} aria-label="Previous step" className="h-10 w-10 inline-flex items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary transition-colors"><ChevronLeft className="h-5 w-5" /></button>
