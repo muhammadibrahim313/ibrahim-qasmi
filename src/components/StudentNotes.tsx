@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import CardLink from './CardLink';
 
 const GITHUB = 'https://github.com/muhammadibrahim313/';
@@ -20,7 +21,7 @@ const StudentNotes = () => (
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {NOTES.map(([name, line, repo]) => (
           <article key={repo} className="group relative rounded-lg border border-border bg-card/50 p-5 hover:border-primary hover:bg-card transition-colors">
-            <h3 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={GITHUB + repo}>{name}</CardLink></h3>
+            <h3 className="flex items-start justify-between gap-3 text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={GITHUB + repo}>{name}</CardLink><ArrowUpRight className="h-4 w-4 mt-1.5 shrink-0 text-muted-foreground group-hover:text-primary transition-colors duration-300" aria-hidden="true" /></h3>
             <p className="text-sm text-muted-foreground mt-2">{line}</p>
           </article>
         ))}
