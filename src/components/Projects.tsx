@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import CardLink from './CardLink';
+import { Card } from '@/components/ui/card';
 
 const drawings = import.meta.glob('../assets/drawings/*.webp', { eager: true, import: 'default' }) as Record<string, string>;
 const GITHUB = 'https://github.com/muhammadibrahim313';
@@ -12,6 +13,15 @@ const PROJECTS: { name: string; line: string; picture: string; code: string; dem
   { name: 'Kaggle Kernel Clone', line: 'Kaggle notebooks on your own servers, one pod for each notebook.', picture: 'kernel-clone', code: `${GITHUB}/k8s-kaggle-kernel-clone` },
   { name: 'Kaggle MCP', line: 'Enter a Kaggle competition from a chat, without opening Kaggle.', picture: 'kaggle-mcp', code: `${GITHUB}/Kaggle-Competitions-mcp`, demo: 'https://medium.com/@ibrahim313/how-to-submit-to-kaggle-competitions-using-mcp-vs-code-9003bbb5af63', demoText: 'Guide' },
 ];
+// Six more in one line each: name, line, code, demo
+const MORE: [string, string, string, string?][] = [
+  ['Neural Hydrology Explorer', 'Rain in, river out: two models predict six American rivers.', 'neural-hydrology-explorer', 'https://neural-hydrology-explorer.streamlit.app/'],
+  ['CPM-Bench', 'Measures what the same meaning costs in 20 languages.', 'cpm-bench', 'https://doi.org/10.5281/zenodo.20380913'],
+  ['AI Post Creator', 'Takes a news topic, checks the story and writes the post.', 'AI-Post-Creator2', 'https://ai-post-creator2-btaji.streamlit.app/'],
+  ['DataVue', 'Upload a dataset, get a first analysis and learn on the way.', 'DataVue', 'https://data-vue.streamlit.app/'],
+  ['Examinator', 'Practice for entrance exams on WhatsApp, with real past questions.', 'Examinator', 'https://brilliant-praline-0da92f.netlify.app/'],
+  ['Clinic Que', 'Patients join the queue of a free clinic by text message.', 'Clinic_Que'],
+];
 const link = 'relative z-10 inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
 
 const Projects = () => (
@@ -22,21 +32,37 @@ const Projects = () => (
         <p className="font-playfair text-muted-foreground text-lg">Each picture shows the idea of the app.</p>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9">
+      {/* The same card as the hackathon wins: a picture that fills the top, the text below */}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {PROJECTS.map(p => (
-          <article key={p.name} className="group relative lg:[&:nth-child(3n+2)]:translate-y-10 lg:[&:nth-child(3n)]:translate-y-20">
-            <div className="rounded-xl border border-border bg-card px-6 py-4 transition-colors duration-300 group-hover:border-primary/60"><img src={drawings[`../assets/drawings/${p.picture}.webp`]} alt="" width="800" height="629" loading="lazy" className="w-full h-auto transition-transform duration-300 group-hover:scale-105" /></div>
-            <h3 className="font-playfair text-xl font-semibold text-foreground mt-4 group-hover:text-primary transition-colors"><CardLink href={p.demo ?? p.code} label={`${p.name}, ${p.demo ? (p.demoText ?? 'demo') : 'code'}`}>{p.name}</CardLink></h3>
-            <p className="font-playfair text-muted-foreground mt-1">{p.line}</p>
-            <div className="flex gap-5">
-              {p.demo && <a className={link} href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.demoText ?? 'Demo'} of ${p.name}`}>{p.demoText ?? 'Demo'} <ArrowUpRight className="h-4 w-4" /></a>}
-              <a className={link} href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`Code of ${p.name}`}>Code <ArrowUpRight className="h-4 w-4" /></a>
+          <Card key={p.name} className="group relative flex flex-col border-0 bg-card/50 hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+            <div className="aspect-video overflow-hidden rounded-t-lg bg-gradient-to-br from-[#17405a] to-[#0b2136]">
+              <img src={drawings[`../assets/drawings/${p.picture}.webp`]} alt="" width="800" height="629" loading="lazy" className="w-full h-full object-contain p-2 group-hover:scale-110 transition-transform duration-500" />
             </div>
+            <div className="flex flex-1 flex-col p-6 pb-4">
+              <h3 className="text-lg text-foreground"><CardLink href={p.demo ?? p.code} label={`${p.name}, ${p.demo ? (p.demoText ?? 'demo') : 'code'}`}>{p.name}</CardLink></h3>
+              <p className="text-sm text-muted-foreground mt-2">{p.line}</p>
+              <div className="flex gap-5 mt-auto pt-2">
+                {p.demo && <a className={link} href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.demoText ?? 'Demo'} of ${p.name}`}>{p.demoText ?? 'Demo'} <ArrowUpRight className="h-4 w-4" /></a>}
+                <a className={link} href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`Code of ${p.name}`}>Code <ArrowUpRight className="h-4 w-4" /></a>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <h3 className="text-2xl text-foreground mt-12 mb-6">Six more</h3>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {MORE.map(([name, line, repo, demo]) => (
+          <article key={name} className="group relative rounded-lg border border-border bg-card/50 px-5 py-4 hover:border-primary hover:bg-card transition-colors">
+            <h4 className="text-foreground group-hover:text-primary transition-colors"><CardLink href={demo ?? `${GITHUB}/${repo}`}>{name}</CardLink></h4>
+            <p className="text-sm text-muted-foreground mt-1">{line}</p>
+            <a className={link} href={`${GITHUB}/${repo}`} target="_blank" rel="noopener noreferrer" aria-label={`Code of ${name}`}>Code <ArrowUpRight className="h-4 w-4" /></a>
           </article>
         ))}
       </div>
 
-      <div className="text-center mt-8 lg:mt-28">
+      <div className="text-center mt-8">
         <a href={`${GITHUB}/ai-builder-evidence/blob/main/projects.md`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg border border-primary text-primary font-semibold hover:bg-primary/10 transition-colors">
           <Github className="h-5 w-5" /> All my projects on GitHub
         </a>
