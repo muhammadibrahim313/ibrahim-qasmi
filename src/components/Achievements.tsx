@@ -52,7 +52,7 @@ const Achievements = () => {
   const hackathonWins: { title: string; result: string; description: string; image: string; icon: JSX.Element; href?: string }[] = [
     {
       title: "Cursor × Replit Hackathon",
-      result: "🥇 Gold Medal (1st/800+ teams)",
+      result: "🥇 Gold Medal (1st of 109 teams)",
       description: "🥇 Gold Medal - 1st place among 836 participants and 109 competing teams in this AI-powered development tools competition",
       image: hackathonGoldImage,
       icon: <Medal className="h-5 w-5" />
