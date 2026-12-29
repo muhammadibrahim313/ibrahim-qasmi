@@ -1,8 +1,8 @@
 // The contact form of ibrahimqasmi.com. Sends one email through Resend.
 // In Vercel, Settings, Environment Variables: RESEND_API_KEY. Without it the form opens the visitor's own email app.
-// CONTACT_FROM is optional: an address of a domain that is verified in Resend.
+// CONTACT_FROM is optional: another address of a domain that is verified in Resend.
 const TO = process.env.CONTACT_TO || 'ibrahimqasmi00@gmail.com';
-const FROM = process.env.CONTACT_FROM || 'ibrahimqasmi.com <onboarding@resend.dev>';
+const FROM = process.env.CONTACT_FROM || 'Ibrahim Qasmi website <contact@mail.ibrahimqasmi.com>';
 const TOPICS = ['Research', 'Work or a project', 'Consultation', 'Judging or a talk', 'Mentoring', 'A question'];
 
 const answer = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -20,9 +20,11 @@ export async function POST(request) {
   // People do not see this field, only robots fill it. They get a friendly answer and no email is sent
   if (data.website) return answer(200, { ok: true });
 
-  const name = line(data.name, 100), email = line(data.email, 200), message = String(data.message ?? '').trim().slice(0, 5000);
-  const topic = TOPICS.includes(data.topic) ? data.topic : 'A question';
-  if (!name || message.length < 10 || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(email)) return answer(422, { error: 'incomplete' });
+  // The question box on /thoughts: name and email are not needed there
+  const question = data.kind === 'question';
+  const name = line(data.name, 100) || (question ? 'Someone' : ''), email = line(data.email, 200), message = String(data.message ?? '').trim().slice(0, 5000);
+  const topic = question ? 'Question for the thoughts page' : TOPICS.includes(data.topic) ? data.topic : 'A question';
+  if (!name || message.length < (question ? 5 : 10) || !(question && !email) && !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(email)) return answer(422, { error: 'incomplete' });
 
   if (!process.env.RESEND_API_KEY) return answer(503, { error: 'not set up' });
   try {
@@ -30,7 +32,7 @@ export async function POST(request) {
       method: 'POST',
       headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json' },
       // Plain text only, so nothing a visitor writes can act as a page
-      body: JSON.stringify({ from: FROM, to: [TO], reply_to: email, subject: `${topic}: ${name}`, text: `${message}\n\n${name}\n${email}` }),
+      body: JSON.stringify({ from: FROM, to: [TO], ...(email && { reply_to: email }), subject: `${topic}: ${name}`, text: `${message}\n\n${name}\n${email}` }),
     });
     if (sent.ok) return answer(200, { ok: true });
     console.error('Resend answered', sent.status);
