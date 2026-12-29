@@ -18,6 +18,7 @@ import MentorshipVolunteering from '@/components/MentorshipVolunteering';
 import CommunityLeadership from '@/components/CommunityLeadership';
 import Publications from '@/components/Publications';
 import ImageViewer from '@/components/ImageViewer';
+import LookPicker from '@/components/LookPicker';
 import ScrollToTop from '@/components/ScrollToTop';
 
 
@@ -39,6 +40,7 @@ const Index = () => {
       <Navigation />
       <SocialLinks />
       <ScrollToTop />
+      <LookPicker />
       <ImageViewer />
       
       <main id="main-content" className="pt-20">
