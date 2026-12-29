@@ -46,7 +46,7 @@ const Blogs = () => {
       title: "NLP | Where Machines Meet Meaning",
       description: "The Heart of Human-AI Communication",
       date: "Oct 22, 2024",
-      tags: ["NLP", "AI"],
+      tags: ["Natural Language Processing", "AI"],
       readTime: "6 min",
       link: "https://medium.com/@ibrahim313/nlp-where-machines-meet-meaning-1bc57b1d90d1",
       image: nlp,
