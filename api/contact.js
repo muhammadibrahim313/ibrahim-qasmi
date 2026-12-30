@@ -3,7 +3,9 @@
 // CONTACT_FROM is optional: another address of a domain that is verified in Resend.
 const TO = process.env.CONTACT_TO || 'ibrahimqasmi00@gmail.com';
 const FROM = process.env.CONTACT_FROM || 'Ibrahim Qasmi website <contact@mail.ibrahimqasmi.com>';
-const TOPICS = ['Research', 'Work or a project', 'Consultation', 'Judging or a talk', 'Mentoring', 'A question'];
+const TOPICS = ['Research', 'Work or a project', 'Consultation', 'Judging or a talk', 'Mentoring', 'A question',
+  // The services (src/data/services.ts)
+  'Kaggle mentoring', 'Research together', 'Data science and machine learning', 'CV and document review'];
 
 const answer = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const line = (value, max) => String(value ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
