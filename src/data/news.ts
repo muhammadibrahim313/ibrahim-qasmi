@@ -16,10 +16,12 @@ export const YEARS: Year[] = [
     { d: '', t: 'I learned more with CampusX', u: 'https://www.youtube.com/@campusx-official' },
     { d: '', t: 'I joined Kaggle and published my first notebook. See the LinkedIn post where I wrote about it', u: LINKEDIN + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
   ] },
-  { year: '2024', title: 'From beginner to Grandmaster', story: 'At the start of April I had no title at all. At the end of May I had three Grandmaster titles. Then I wanted to build things, so I went to my first hackathons.', list: [
-    { d: 'April', t: 'My first Kaggle title: Datasets Expert', u: LINKEDIN + 'kaggle-datasetexpert-keeplearning-share-7183846370456264706-vCpI/' },
+  { year: '2024', title: 'From beginner to Grandmaster', story: 'In February I got my first two Expert titles. In March I was a Master, and at the end of May I had three Grandmaster titles. Then I wanted to build things, so I went to my first hackathons.', list: [
+    { d: 'February', t: 'My first two Kaggle titles: Expert in notebooks and in discussions', u: '/journey/2024-02-10.webp' },
+    { d: 'March', t: 'Notebooks Master', text: 'I started as number 311 of 55,997. Six days later I was 199th, after 60 days in a row on Kaggle.', u: '/journey/2024-03-09.webp' },
+    { d: 'April', t: 'Expert in datasets too', u: LINKEDIN + 'kaggle-datasetexpert-keeplearning-share-7183846370456264706-vCpI/' },
     { d: 'April', t: 'Master in datasets, notebooks and discussions', u: LINKEDIN + '3x-share-7189575829926924290-SKzj/' },
-    { d: 'May', t: '3× Kaggle Grandmaster', text: 'The first from Pakistan and the 88th in the world with all three titles, 50 days after my first one.', u: LINKEDIN + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
+    { d: 'May', t: '3× Kaggle Grandmaster', text: 'The first from Pakistan and the 88th in the world. All three Grandmaster titles came in May.', u: LINKEDIN + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
     { d: 'September', t: 'My first hackathon project: DataVue, an app that explores a dataset with you', u: 'https://github.com/muhammadibrahim313/DataVue' },
     { d: 'October', t: 'First place at the Cursor × Replit Hackathon', text: '109 teams and 836 people. We built PeriodCare.', u: LINKEDIN + 'hackathonchampions-techforchange-innovationunleashed-ugcPost-7275193524453568512-xaMk/' },
     { d: 'October', t: 'Round 2 of the Meta Hacker Cup', u: PROOF + 'proof-9.jpg' },
