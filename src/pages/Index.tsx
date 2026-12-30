@@ -15,6 +15,7 @@ import News from '@/components/News';
 import Achievements from '@/components/Achievements';
 import Education from '@/components/Education';
 import MentorshipVolunteering from '@/components/MentorshipVolunteering';
+import Names from '@/components/Names';
 import ServicesBand from '@/components/ServicesBand';
 import CommunityLeadership from '@/components/CommunityLeadership';
 import Publications from '@/components/Publications';
@@ -62,6 +63,7 @@ const Index = () => {
       <main id="main-content" className="pt-20">
         <Hero />
         <About />
+        <Names />
         <News />
         <Achievements />
         <Skills />
