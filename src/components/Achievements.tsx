@@ -5,12 +5,12 @@ import KaggleJourney from '@/components/KaggleJourney';
 import CardLink from '@/components/CardLink';
 import { ArrowRight, Trophy, Award, Medal, Code, Globe } from 'lucide-react';
 
-import periodCare from '@/assets/projects/periodcare.jpg';
+import periodCare from '@/assets/projects/hackathons/periodcare.webp';
 import humansToMars from '@/assets/projects/humans-to-mars.jpg';
-import wordSprint from '@/assets/projects/wordsprint.jpg';
-import drWell from '@/assets/projects/dr-well.jpg';
-import aurora from '@/assets/projects/aurora-ai.jpg';
-import pulsePrism from '@/assets/projects/pulse-prism.jpg';
+import wordSprint from '@/assets/projects/hackathons/wordsprint.webp';
+import drWell from '@/assets/projects/hackathons/dr-well.webp';
+import aurora from '@/assets/projects/hackathons/aurora-ai.webp';
+import pulsePrism from '@/assets/projects/hackathons/pulse-prism.webp';
 
 // Import achievement images
 import newyorkImage from '@/assets/newyork.jpg';
@@ -251,20 +251,29 @@ const Achievements = () => {
         {/* Hackathon Victories */}
         <div id="hackathon-wins" className="mb-16">
           <h3 className="text-2xl mb-2 flex items-center gap-3">
-            <Trophy className="h-6 w-6 text-primary" />
+            <Trophy aria-hidden="true" className="h-6 w-6 text-primary" />
             Hackathon Victories (7× International Winner)
           </h3>
-          <p className="mb-7 text-muted-foreground">What we built to win. A click opens the certificate or the announcement.</p>
+          <p className="mb-7 text-muted-foreground">Seven projects we built. A click opens the certificate or the announcement.</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {hackathonWins.map(win => (
-              <article key={win.title} className={`group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card ${win.big ? 'sm:col-span-2' : ''}`}>
-                <div className={`relative overflow-hidden ${win.big ? 'aspect-[16/9] sm:aspect-auto sm:h-56' : 'aspect-[16/9] sm:aspect-auto sm:h-56'}`}>
-                  <img src={win.image} alt="" loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <span className="absolute left-3 top-3 rounded-full bg-background/90 px-3.5 py-1.5 text-sm font-bold text-primary">{win.result}</span>
+            {hackathonWins.map((win, index) => (
+              <article key={win.title} className={`group relative overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card focus-within:border-primary ${win.big
+                ? index === 0
+                  ? 'grid sm:col-span-2 sm:grid-cols-[58fr_42fr]'
+                  : 'flex flex-col lg:col-span-2 lg:grid lg:grid-cols-[58fr_42fr]'
+                : 'flex flex-col'}`}>
+                {/* The whole picture. In the wide boxes a soft copy of it fills the space above and below */}
+                <div className={`relative w-full overflow-hidden bg-[#171615] ${win.big ? (index === 0 ? 'aspect-video sm:aspect-auto sm:h-full' : 'aspect-video lg:aspect-auto lg:h-full') : 'aspect-video'}`}>
+                  {win.big && <img src={win.image} alt="" loading="lazy" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl" />}
+                  <img src={win.image} alt="" loading="lazy" className={`relative block h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] ${win.big ? 'soft-edges' : ''}`} />
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h4 className="flex items-start justify-between gap-3 text-xl leading-snug text-foreground"><CardLink href={win.proof} label={`${win.title}, open the proof`}>{win.title}</CardLink><Go /></h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">{win.built}.</span> {win.text}</p>
+                <div className={`flex flex-1 flex-col items-start p-5 ${win.big ? 'justify-center lg:p-7' : ''}`}>
+                  <span className="mb-2 text-sm font-semibold text-primary">{win.result}</span>
+                  <h4 className={`leading-snug text-foreground text-xl ${win.big ? 'lg:text-2xl' : ''}`}>
+                    <CardLink href={win.proof} label={`${win.title}, view result`}>{win.title}</CardLink>
+                  </h4>
+                  <p className="mt-2 mb-4 text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">{win.built}.</span> {win.text}</p>
+                  <span aria-hidden="true" className={`${win.big ? '' : 'mt-auto'} inline-flex items-center gap-2.5 text-sm font-semibold text-primary`}>View result <Go /></span>
                 </div>
               </article>
             ))}
