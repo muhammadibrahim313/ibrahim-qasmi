@@ -15,6 +15,7 @@ import News from '@/components/News';
 import Achievements from '@/components/Achievements';
 import Education from '@/components/Education';
 import MentorshipVolunteering from '@/components/MentorshipVolunteering';
+import ServicesBand from '@/components/ServicesBand';
 import CommunityLeadership from '@/components/CommunityLeadership';
 import Publications from '@/components/Publications';
 import ImageViewer from '@/components/ImageViewer';
@@ -68,6 +69,7 @@ const Index = () => {
         <KaggleGallery />
         
         <Experience />
+        <ServicesBand />
         <MentorshipVolunteering />
         <StudentNotes />
         <CommunityLeadership />
