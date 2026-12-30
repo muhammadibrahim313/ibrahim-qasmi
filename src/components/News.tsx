@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { YEARS } from '@/data/news';
 
-// The three newest lines of my story (src/data/news.ts). Research news has its own list on research.ibrahimqasmi.com
+// The three newest lines of my story (src/data/news.ts).
 const LATEST = YEARS.flatMap(y => y.list.map(n => ({ ...n, when: `${n.d} ${y.year}`.trim() }))).slice(-3).reverse();
 
 const News = () => (
@@ -17,8 +17,7 @@ const News = () => (
         ))}
       </ul>
       <p className="mt-3 flex flex-wrap gap-x-8">
-        <a href="/news" className="group inline-flex items-center gap-2 min-h-[44px] text-primary font-medium hover:underline underline-offset-4">My whole story, from the first notebook on <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
-        <a href="https://research.ibrahimqasmi.com/#news" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 min-h-[44px] text-primary font-medium hover:underline underline-offset-4">Research news <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
+        <a href="/news" className="group inline-flex items-center gap-2 min-h-[44px] text-primary font-medium hover:underline underline-offset-4">Read my story <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
       </p>
     </div>
   </section>
