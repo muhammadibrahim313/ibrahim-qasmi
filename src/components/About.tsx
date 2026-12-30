@@ -51,7 +51,7 @@ const About = () => {
               <ol className="years relative grid sm:grid-cols-4 gap-x-8 gap-y-7 max-sm:pl-7">
                 {YEARS.map(([y, t], i) => <li key={y} className="relative sm:pt-9"><span aria-hidden="true" className="dot absolute top-2 -left-7 sm:top-0 sm:left-0 h-[15px] w-[15px] rounded-full border-2 border-primary bg-background" style={{ animationDelay: `${0.25 + i * 0.28}s` }} /><h3 className="text-3xl text-foreground">{y}</h3><p className="mt-1.5 text-muted-foreground">{t}</p></li>)}
               </ol>
-              <a href="/news" className="group mt-7 inline-flex items-center gap-2 min-h-[44px] font-semibold text-primary hover:underline underline-offset-4">Read my complete story <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
+              <a href="/news" className="group mt-7 inline-flex items-center gap-2 min-h-[44px] font-semibold text-primary hover:underline underline-offset-4">All news, year by year <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
             </div>
           )}
         </div>
