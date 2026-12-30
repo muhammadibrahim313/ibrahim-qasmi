@@ -170,6 +170,8 @@ const Navigation = () => {
                       {item.label}
                     </button>)}
                   
+                  <a href="/services" onClick={e => e.stopPropagation()} className="px-3 py-2 text-sm font-medium rounded-md text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-200" style={{ animation: 'slideInRight 0.3s ease-out 0.3s both' }}>Services</a>
+
                   {/* More dropdown */}
                   <div className="relative">
                     <button id="nav-more-button" onClick={e => {
@@ -201,7 +203,7 @@ const Navigation = () => {
 
                 {/* Mobile Menu Items */}
                 <div className="lg:hidden flex flex-wrap items-center gap-2 max-w-xs">
-                  {primaryNavItems.slice(0, 3).map((item, index) => <button key={item.id} onClick={e => {
+                  {primaryNavItems.slice(0, 2).map((item, index) => <button key={item.id} onClick={e => {
                 e.stopPropagation();
                 scrollToSection(item.id);
               }} className={`px-2 py-1 text-xs font-medium rounded transition-all duration-200 ${activeSection === item.id ? 'text-primary bg-primary/10' : 'text-foreground hover:text-primary hover:bg-primary/5'}`} aria-label={`Navigate to ${item.label} section`} style={{
@@ -209,6 +211,7 @@ const Navigation = () => {
               }}>
                       {item.label}
                     </button>)}
+                  <a href="/services" onClick={e => e.stopPropagation()} className="px-2 py-1 text-xs font-medium rounded text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-200" style={{ animation: 'slideInRight 0.3s ease-out 0.22s both' }}>Services</a>
                   <button onClick={e => {
                 e.stopPropagation();
                 setIsDropdownOpen(!isDropdownOpen);
@@ -223,7 +226,7 @@ const Navigation = () => {
               {/* Mobile Dropdown */}
               {isDropdownOpen && <div className="lg:hidden border-t border-border bg-card/95 backdrop-blur-sm rounded-b-2xl">
                   <div className="py-4 px-6 space-y-1 max-h-60 overflow-y-auto">
-                    {[...primaryNavItems.slice(3), ...secondaryNavItems].map((item, index) => <button key={item.id} onClick={e => {
+                    {[...primaryNavItems.slice(2), ...secondaryNavItems].map((item, index) => <button key={item.id} onClick={e => {
                 e.stopPropagation();
                 scrollToSection(item.id);
                 setIsDropdownOpen(false);
