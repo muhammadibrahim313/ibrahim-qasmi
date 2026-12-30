@@ -4,6 +4,8 @@
 const TO = process.env.CONTACT_TO || 'ibrahimqasmi00@gmail.com';
 const FROM = process.env.CONTACT_FROM || 'Ibrahim Qasmi website <contact@mail.ibrahimqasmi.com>';
 const TOPICS = ['Research', 'Work or a project', 'Consultation', 'Judging or a talk', 'Mentoring', 'A question',
+  // The form on kaggle.ibrahimqasmi.com
+  'Datasets', 'Code', 'Competitions', 'Something else',
   // The services (src/data/services.ts)
   'Kaggle mentoring', 'Career questions', 'Research together', 'Data science and machine learning', 'CV and document review'];
 
@@ -25,7 +27,7 @@ export async function POST(request) {
   // The question box on /thoughts: name and email are not needed there
   const question = data.kind === 'question';
   const name = line(data.name, 100) || (question ? 'Someone' : ''), email = line(data.email, 200), message = String(data.message ?? '').trim().slice(0, 5000);
-  const about = question ? line(data.about, 200) : '';
+  const about = line(data.about, 300);
   const topic = question ? (about ? 'Reply to a thought' : 'Question for the thoughts page') : TOPICS.includes(data.topic) ? data.topic : 'A question';
   if (!name || message.length < (question ? 5 : 10) || !(question && !email) && !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(email)) return answer(422, { error: 'incomplete' });
 
