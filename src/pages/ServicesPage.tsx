@@ -8,7 +8,7 @@ import ModeSwitch from '@/components/ModeSwitch';
 import { SERVICES } from '@/data/services';
 import portrait from '@/assets/profile-image.png';
 
-const STEPS = [['You write to me', 'A few questions, nothing long.'], ['I read it myself', 'If I can help, I tell you how. If not, I say so.'], ['We talk', 'By video, mostly on a weekend. The first 15 minutes are free.'], ['We go on, if you like', 'First we agree on what, when and how much.']];
+const STEPS = [['You write to me', 'A few questions, nothing long.'], ['I read it myself', 'If I can help, I tell you how. If not, I say so.'], ['We talk', 'By video, mostly on a weekend. The first 23 minutes are free.'], ['We go on, if you like', 'First we agree on what, when and how much.']];
 
 /** Where the mouse is in the box, for the soft light under it */
 const light = (e: React.PointerEvent<HTMLElement>) => {
