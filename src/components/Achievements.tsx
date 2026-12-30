@@ -81,7 +81,7 @@ const Achievements = () => {
   ];
 
   const contests: { title: string; result: string; detail: string; logo: ReactNode; image: string; links: [string, string][] }[] = [
-    { title: 'Harvard CS50x Puzzle Day', result: 'All 9 puzzles', detail: 'solved in 2025, and I took part again in 2026', logo: <img src={harvardLogo} alt="" className="h-9 w-auto" />, image: harvardCertImage, links: [['Certificate 2025', harvardCertImage], ['Certificate 2026', '/certificates/cs50-2026.jpg']] },
+    { title: 'Harvard CS50x Puzzle Day', result: 'All 9 puzzles', detail: 'solved, in 2025 and again in 2026', logo: <img src={harvardLogo} alt="" className="h-9 w-auto" />, image: harvardCertImage, links: [['Certificate 2025', harvardCertImage], ['Certificate 2026', '/certificates/cs50-2026.jpg'], ['My post', 'https://www.linkedin.com/feed/update/urn:li:share:7454807938944208896/']] },
     { title: 'MIT Winter Informatics Tournament', result: '65th', detail: 'of 500+ teams, with BeTa Degree', logo: <img src={mitLogo} alt="" className="h-9 w-9" />, image: mitInfornaticsImage, links: [['Ranking', mitInfornaticsImage]] },
     { title: 'UC Berkeley CALICO, Fall 2024', result: 'Bronze tier', detail: 'with team BeTa Force', logo: <img src={berkeleyLogo} alt="" className="h-9 w-9" />, image: calcioCertImage, links: [['Certificate', calcioCertImage]] },
     { title: 'Meta Hacker Cup', result: 'Round 2', detail: 'in 2024, and Round 1 in 2025', logo: <Mark d={LOGOS.Meta} color={BRAND.Meta} />, image: metaHackerCupImage, links: [['Certificate', metaHackerCupImage]] },
