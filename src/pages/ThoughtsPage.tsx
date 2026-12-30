@@ -36,10 +36,11 @@ const ThoughtsPage = () => {
             <h2 id="now" className="text-xl text-foreground">Current thoughts</h2>
             <div className="mt-4 space-y-5">
               {THOUGHTS.map((n, i) => (
-                <article key={n.d} className="note group relative rounded-lg border border-border px-5 pb-4 pt-4 pl-12 hover:border-primary">
+                <article key={n.t} className="note group relative rounded-lg border border-border px-5 pb-4 pt-4 pl-12 hover:border-primary">
                   <p className="text-xs text-muted-foreground">{n.d}</p>
                   {/* The newest one is written while you look at it */}
-                  <p aria-label={n.t} className="hand mt-1 text-[1.6rem] text-foreground">{i ? n.t : n.t.split(' ').map((w, k) => <span key={k} aria-hidden="true" className="written" style={{ animationDelay: `${0.35 + k * 0.16}s` }}>{w} </span>)}</p>
+                  <p aria-label={n.t} className="hand mt-1 text-[1.4rem] text-foreground">{i ? n.t : n.t.split(' ').map((w, k) => <span key={k} aria-hidden="true" className="written" style={{ animationDelay: `${0.35 + k * 0.07}s` }}>{w} </span>)}</p>
+                  {n.p && <img src={n.p[0]} alt={n.p[1]} loading="lazy" className="my-3 max-h-72 w-full rounded-md object-cover" />}
                   <p className="-mb-3 flex items-center gap-6 text-xs font-semibold text-muted-foreground">
                     <button type="button" onClick={() => setAbout(n.t)} className="relative z-10 inline-flex items-center gap-1.5 min-h-[44px] hover:text-primary transition-colors duration-300"><Reply className="h-3.5 w-3.5" aria-hidden="true" /> Reply</button>
                     {n.u && <CardLink href={n.u}><span className="inline-flex items-center gap-1.5 group-hover:text-primary transition-colors duration-500"><Linkedin className="h-3.5 w-3.5" aria-hidden="true" /> From my LinkedIn</span></CardLink>}
