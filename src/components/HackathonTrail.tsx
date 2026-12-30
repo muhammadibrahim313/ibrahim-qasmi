@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Award, Baby, Banana, Clapperboard, ChevronDown, Github, GraduationCap, HeartHandshake, HeartPulse, Landmark, Megaphone, MessageCircle, MapPin, Network, PenLine, RadioTower, Rocket, Satellite, ScanLine, Scale, SlidersHorizontal, Target, Trophy, Users, Video, Waves, ChartColumn, type LucideIcon } from 'lucide-react';
 import lablabLogo from '@/assets/lablab-logo.png';
 import stanfordLogo from '@/assets/contests/stanford.webp';
@@ -117,15 +117,6 @@ const FEW = 6;
 const HackathonTrail = () => {
   const [open, setOpen] = useState<string[]>([]);
   const toggle = (name: string) => setOpen(open.includes(name) ? open.filter(n => n !== name) : [...open, name]);
-  // The page is drawn by React, so a link to #hackathons has to be followed once the section exists.
-  useEffect(() => {
-    if (window.location.hash === '#hackathons') {
-      const go = () => document.getElementById('hackathons')?.scrollIntoView();
-      go();
-      window.addEventListener('load', go, { once: true });
-      return () => window.removeEventListener('load', go);
-    }
-  }, []);
 
   return (
     <div id="hackathons" className="mb-16 scroll-mt-24">

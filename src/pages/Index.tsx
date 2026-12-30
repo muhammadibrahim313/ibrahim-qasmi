@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
@@ -39,6 +40,16 @@ const PROFILES = [
 ];
 
 const Index = () => {
+  // The page is drawn by React, so a link such as /#mentorship has to be followed once the section exists
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    go();
+    if (document.readyState === 'complete') return;
+    window.addEventListener('load', go, { once: true });
+    return () => window.removeEventListener('load', go);
+  }, []);
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
