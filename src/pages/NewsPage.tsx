@@ -4,22 +4,12 @@ import ImageViewer from '@/components/ImageViewer';
 import ModeSwitch from '@/components/ModeSwitch';
 import ScrollToTop from '@/components/ScrollToTop';
 import portrait from '@/assets/profile-image.png';
-import { YEARS, type NewsItem } from '@/data/news';
-
-const known = new Set(YEARS.flatMap(y => y.list).map(n => n.u));
+import { YEARS } from '@/data/news';
 
 const NewsPage = () => {
-  const [newest, setNewest] = useState(true), [extra, setExtra] = useState<(NewsItem & { year: string })[]>([]);
-  useEffect(() => { document.title = 'News | Ibrahim Qasmi'; }, []);
-  // A line that is only in the list of my research site (site/data.js, NEWS) shows here too
-  useEffect(() => {
-    fetch('https://research.ibrahimqasmi.com/news.json').then(r => (r.ok ? r.json() : [])).then((list: { y: string; t: string; u: string }[]) => {
-      if (!Array.isArray(list)) return;
-      setExtra(list.filter(n => [n?.y, n?.t, n?.u].every(v => typeof v === 'string') && /^https:\/\//.test(n.u) && /^\w+ \d{4}$/.test(n.y) && !known.has(n.u)).reverse().map(n => ({ d: n.y.split(' ')[0], year: n.y.split(' ')[1], t: n.t, u: n.u })));
-    }).catch(() => undefined);
-  }, []);
-  const years = [...YEARS, ...[...new Set(extra.map(n => n.year))].filter(y => !YEARS.some(o => o.year === y)).map(year => ({ year, title: '', story: '', list: [] }))]
-    .map(y => ({ ...y, list: [...y.list, ...extra.filter(n => n.year === y.year)] }));
+  const [newest, setNewest] = useState(true);
+  useEffect(() => { document.title = 'My Story | Ibrahim Qasmi'; }, []);
+  const years = YEARS;
   const order = <T,>(list: T[]) => (newest ? [...list].reverse() : list);
 
   return (
@@ -32,7 +22,7 @@ const NewsPage = () => {
 
         <header className="mt-14 sm:mt-20 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h1 className="text-4xl sm:text-6xl text-foreground">News</h1>
+            <h1 className="text-4xl sm:text-6xl text-foreground">My Story</h1>
             <p className="text-lg text-muted-foreground pt-4">From my first notebook to number one in the world.</p>
           </div>
           <div role="group" aria-label="Order" className="inline-flex rounded-full border border-border p-1">
