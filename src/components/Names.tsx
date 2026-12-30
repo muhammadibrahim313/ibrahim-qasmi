@@ -6,6 +6,7 @@ import stanford from '@/assets/contests/stanford.webp';
 import arcPrize from '@/assets/logos/arc-prize.webp';
 import csiro from '@/assets/logos/csiro.webp';
 import deepPast from '@/assets/logos/deep-past.webp';
+import groq from '@/assets/logos/groq.webp';
 import ijcai from '@/assets/logos/ijcai.webp';
 import physionet from '@/assets/logos/physionet.webp';
 import recod from '@/assets/logos/recod.webp';
@@ -64,6 +65,7 @@ const NAMES: [string, ReactNode, string, string][] = [
   ['Mistral AI', mark('Mistral AI'), 'Partner of Internet of Agents', LAB + 'internet-of-agents'],
   ['Solana', mark('Solana'), 'Pitched at the Shark Tank', 'https://lablab.build/u/@qasmi92/ai-hackathons/internet-of-agents/certificate'],
   ['SAP', mark('SAP'), 'Sponsor of the RAG-a-thon', '/events/ragathon-1.jpg'],
+  ['Groq', picture(groq), 'Sponsor of the RAG-a-thon', '/events/ragathon-1.jpg'],
   ['Trae', mark('Trae'), 'Zero Limits Hackathon', LAB + 'code-craft-ai-x-dev-hackathon'],
 ];
 
