@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Award, Baby, Banana, Clapperboard, ChevronDown, Github, GraduationCap, HeartHandshake, HeartPulse, Landmark, Megaphone, MessageCircle, MapPin, Network, PenLine, RadioTower, Rocket, Satellite, ScanLine, Scale, SlidersHorizontal, Target, Trophy, Users, Video, Waves, ChartColumn, type LucideIcon } from 'lucide-react';
 import lablabLogo from '@/assets/lablab-logo.png';
+import stanfordLogo from '@/assets/contests/stanford.webp';
+import fastLogo from '@/assets/contests/fast.webp';
 import { BRAND, LOGOS } from '@/data/logos';
 import { Badge } from '@/components/ui/badge';
 
@@ -11,6 +13,7 @@ const onSite = [
   {
     title: 'LLM x Law Hackathon @ Stanford #5',
     place: 'Stanford Law School, California',
+    logo: stanfordLogo,
     result: 'VC Track, 6 April 2025',
     text: 'Legal Buddy reads a contract, finds the risks and answers questions. Rosanna Mannan stood there for our team, three of us worked from Pakistan.',
     photos: [
@@ -29,6 +32,7 @@ const onSite = [
   {
     title: 'Daira 2025, Google Developer Hackathon',
     place: 'FAST University, Chiniot-Faisalabad',
+    logo: fastLogo,
     result: 'Finalist',
     text: 'My first hackathon on site. Global Buyer Scout finds buyers for a business in other countries.',
     photos: [
@@ -152,7 +156,7 @@ const HackathonTrail = () => {
             </div>
             <div className="p-6 flex flex-col flex-1">
               <h4 className="text-lg font-semibold leading-tight">{event.title}</h4>
-              <p className="text-sm text-primary mt-1">{event.place}</p>
+              <p className="text-sm text-primary mt-2 flex items-center gap-2.5">{event.logo ? <img src={event.logo} alt="" className="h-7 w-7 shrink-0 rounded" /> : <MapPin className="h-7 w-7 p-1 shrink-0" aria-hidden="true" />}{event.place}</p>
               <Badge variant="secondary" className="mt-3 text-xs w-fit">{event.result}</Badge>
               <p className="text-sm text-muted-foreground mt-3 mb-4">{event.text}</p>
               <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2">
