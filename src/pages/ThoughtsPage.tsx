@@ -1,12 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronDown, Linkedin, MessageCircle, Reply, X } from 'lucide-react';
 import AskBox from '@/components/AskBox';
 import ImageViewer from '@/components/ImageViewer';
+import ScrollToTop from '@/components/ScrollToTop';
 import ModeSwitch from '@/components/ModeSwitch';
 import portrait from '@/assets/profile-image.png';
 import { ANSWERS, THOUGHTS } from '@/data/thoughts';
 
 const FIRST = 9;
+
+/** The pens a visitor can write with: name, font, its weight, and its size next to the first one (index.css has the files) */
+const PENS: [string, string, number, number][] = [['Architect', 'Architects Daughter', 400, 1], ['Friendly', 'Playpen Sans', 300, 0.96], ['Letter', 'Homemade Apple', 400, 0.86], ['Neat', 'Handlee', 400, 1.06], ['Thin pen', 'Kalam', 300, 1.06]];
+const saved = () => { try { return Math.min(PENS.length - 1, Math.max(0, Number(localStorage.getItem('pen')) || 0)); } catch { return 0; } };
 
 /** One entry in the notebook: the day in the margin, the words, and small prints of the photos at the right */
 const Entry = ({ n, newest, onReply }: { n: typeof THOUGHTS[number]; newest?: boolean; onReply: () => void }) => (
@@ -14,7 +19,8 @@ const Entry = ({ n, newest, onReply }: { n: typeof THOUGHTS[number]; newest?: bo
     <span aria-hidden="true" className={`absolute left-0 md:left-[8.5rem] top-[2.35rem] sm:top-[2.85rem] -translate-x-1/2 rounded-full border-2 border-primary transition-transform duration-500 ease-out group-hover:scale-150 ${newest ? 'h-3.5 w-3.5 bg-primary' : 'h-2.5 w-2.5 bg-background'}`} />
     <p className="text-sm text-muted-foreground md:pt-1.5 md:pr-4">{n.d}</p>
     <div className="min-w-0 max-md:mt-1">
-      <p className={`pen text-foreground ${newest ? 'text-2xl sm:text-[1.7rem]' : 'text-lg sm:text-xl'}`}>{n.t}</p>
+      {/* The newest one is written while you look at it */}
+      <p aria-label={newest ? n.t : undefined} className={`pen text-foreground ${newest ? 'large' : ''}`}>{newest ? n.t.split(' ').map((w, k) => <span key={k} aria-hidden="true" className="written" style={{ animationDelay: `${0.3 + k * 0.09}s` }}>{w} </span>) : n.t}</p>
       <p className="mt-1.5 flex items-center gap-6 text-sm text-muted-foreground">
         <button type="button" onClick={onReply} className="inline-flex items-center gap-1.5 min-h-[44px] hover:text-primary transition-colors duration-300"><Reply className="h-4 w-4" aria-hidden="true" /> Reply</button>
         {n.u && <a href={n.u} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 min-h-[44px] hover:text-primary transition-colors duration-300"><Linkedin className="h-4 w-4" aria-hidden="true" /> My post</a>}
@@ -29,20 +35,30 @@ const ThoughtsPage = () => {
   const panel = useRef<HTMLDialogElement>(null);
   useEffect(() => { document.title = 'Thoughts | Ibrahim Qasmi'; }, []);
   const ask = (t = '') => { setAbout(t); panel.current?.showModal(); };
-  const [all, setAll] = useState(false);
+  const [all, setAll] = useState(false), [pen, setPen] = useState(saved);
+  const take = (i: number) => { setPen(i); try { localStorage.setItem('pen', String(i)); } catch { /* it works without saving too */ } };
+  const [, font, weight, size] = PENS[pen];
   return (
     <div className="min-h-screen bg-background">
       <ModeSwitch />
       <ImageViewer />
+      <ScrollToTop />
       <main className="px-4 sm:px-6 lg:px-8 pt-7 pb-32"><div className="max-w-6xl mx-auto">
         <a href="/" className="inline-flex items-center gap-3 min-h-[48px] font-semibold text-foreground hover:text-primary transition-colors"><ArrowLeft className="h-5 w-5" /><img src={portrait} alt="" className="h-10 w-10 rounded-full object-cover object-top" />Ibrahim Qasmi</a>
-        <h1 className="mt-10 sm:mt-14 text-4xl sm:text-6xl text-foreground">Thoughts</h1>
-        <p className="pt-3 text-lg text-muted-foreground">What is on my mind. Short, and not perfect.</p>
+        <div className="mt-10 sm:mt-14 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <div><h1 className="text-4xl sm:text-6xl text-foreground">Thoughts</h1><p className="pt-3 text-lg text-muted-foreground">What is on my mind. Short, and not perfect.</p></div>
+          <div role="group" aria-label="Choose a handwriting" className="flex items-center gap-1.5">
+            <span className="mr-2 text-sm text-muted-foreground">Change the pen</span>
+            {PENS.map(([name, f, w], i) => <button key={f} type="button" onClick={() => take(i)} aria-pressed={pen === i} aria-label={name} title={name} style={{ '--pen': `"${f}"`, fontWeight: w } as React.CSSProperties} className={`pen-choice flex h-11 w-11 items-center justify-center rounded-full border text-base transition-colors duration-500 ${pen === i ? 'border-primary bg-primary/10 text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>Aa</button>)}
+          </div>
+        </div>
 
-        <ol className="journal relative mt-8 sm:mt-10">
+        <ol className="journal relative mt-8 sm:mt-10" style={{ '--pen': `"${font}"`, '--pen-weight': weight, '--pen-size': size } as React.CSSProperties}>
           {THOUGHTS.slice(0, all ? undefined : FIRST).map((n, i) => <Entry key={n.t} n={n} newest={!i} onReply={() => ask(n.t)} />)}
         </ol>
         {!all && THOUGHTS.length > FIRST && <button type="button" onClick={() => setAll(true)} className="group mt-2 ml-8 md:ml-[11rem] inline-flex min-h-[48px] items-center gap-2 font-semibold text-primary"><span className="grow-line">See more</span><ChevronDown className="h-5 w-5 transition-transform duration-500 group-hover:translate-y-1" aria-hidden="true" /></button>}
+
+        <p className="signature mt-12 ml-8 md:ml-[11rem] text-primary" aria-label="Ibrahim"><span aria-hidden="true">Ibrahim</span></p>
 
         {ANSWERS.length > 0 && <section aria-labelledby="answers" className="mt-14">
           <h2 id="answers" className="text-3xl text-foreground">You asked</h2>

@@ -398,9 +398,20 @@ a:hover>.grow-line,button:hover>.grow-line,.group:hover>p>.grow-line{background-
 @media (max-width:639px){.ask-panel{inset:auto 0 0 0;width:100vw;height:auto;max-height:88dvh;border-left:0;border-top:1px solid hsl(var(--border));border-radius:1.25rem 1.25rem 0 0}@keyframes ask-in{from{transform:translateY(100%)}}}
 @media (prefers-reduced-motion:reduce){.ask-panel[open]{animation:none}}
 
-/* The notebook of /thoughts: a pen (Kalam Light, Open Font License), one line through all days, and small prints at the right */
+/* The notebook of /thoughts: a pen (Architects Daughter), one line through all days, and small prints at the right. The other pens are free fonts too */
 @font-face{font-family:Kalam;font-weight:300;font-display:swap;src:url(./assets/kalam-300.woff2) format('woff2')}
-.pen{font-family:Kalam,'Segoe Print',cursive!important;font-weight:300!important;line-height:1.62!important;letter-spacing:.003em}
+@font-face{font-family:'Architects Daughter';font-weight:400;font-display:swap;src:url(./assets/architects-daughter.woff2) format('woff2')}
+@font-face{font-family:'Playpen Sans';font-weight:300;font-display:swap;src:url(./assets/playpen-sans.woff2) format('woff2')}
+@font-face{font-family:'Homemade Apple';font-weight:400;font-display:swap;src:url(./assets/homemade-apple.woff2) format('woff2')}
+@font-face{font-family:'Handlee';font-weight:400;font-display:swap;src:url(./assets/handlee.woff2) format('woff2')}
+.pen{font-family:var(--pen,'Architects Daughter'),cursive!important;font-weight:var(--pen-weight,400)!important;font-size:calc(1.03rem * var(--pen-size,1));line-height:1.75!important}
+.pen.large{font-size:calc(1.3rem * var(--pen-size,1));line-height:1.65!important}
+.pen-choice{font-family:var(--pen),cursive!important}
+.pen .written{font-family:inherit!important;font-weight:inherit!important}
+.written{opacity:0;animation:written .4s ease-out forwards}
+@keyframes written{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(-30% -10% -30% 0)}}
+.signature{font-family:'Homemade Apple',cursive!important;font-size:1.7rem;line-height:1.6}.signature span{font-family:inherit!important;display:inline-block;rotate:-4deg}
+@media (prefers-reduced-motion:reduce){.written{animation:none;opacity:1}}
 .journal::before{content:'';position:absolute;top:2.6rem;bottom:0;left:0;width:1px;background:linear-gradient(hsl(var(--primary)),hsl(var(--primary) / .28) 12rem,hsl(var(--primary) / .28) calc(100% - 6rem),transparent)}
 @media (min-width:768px){.journal::before{left:8.5rem}.entry>div:nth-of-type(1){padding-left:0}}
 .prints{display:flex;align-items:center;justify-content:flex-start;height:9.5rem}
@@ -418,3 +429,6 @@ a:hover>.grow-line,button:hover>.grow-line,.group:hover>p>.grow-line{background-
 .lit::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .7s;background:radial-gradient(22rem circle at var(--x,50%) var(--y,0%),hsl(var(--primary) / .13),transparent 70%)}
 @media (hover:hover){.lit:hover::before{opacity:1}}
 .lit .lit-icon{transition:rotate .8s cubic-bezier(.22,1,.36,1),scale .8s cubic-bezier(.22,1,.36,1)}.lit:hover .lit-icon{rotate:-8deg;scale:1.18}
+
+/* A click on a card opens it, and its words can be marked */
+article:has(a[data-card]){cursor:pointer}
