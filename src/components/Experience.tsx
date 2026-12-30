@@ -45,6 +45,7 @@ const Experience = () => {
     {
       title: "Health Data Analyst / AI Engineer",
       company: "Eminent Enterprise Pakistan",
+      website: "https://www.linkedin.com/company/eminent-enterprise-pakistan/",
       location: "Pakistan",
       period: "January 2024 – July 2024",
       type: "Full-time",
@@ -81,7 +82,7 @@ const Experience = () => {
                   <h3 className="text-3xl lg:text-[2.4rem] text-foreground mt-2 leading-tight">{job.title}</h3>
                   <p className="flex items-center gap-3 text-lg text-foreground mt-4">{LOGO[job.company] && <img src={LOGO[job.company]} alt="" className="h-12 w-12 rounded-lg" />}<span>{job.company}, {job.location}</span></p>
                   <p className="text-muted-foreground mt-3">{job.description}</p>
-                  {job.website && <SiteLink href={job.website} />}
+                  {job.website && <SiteLink href={job.website} label={job.website.includes('linkedin.com') ? 'Company page on LinkedIn' : undefined} />}
                 </div>
                 <div>
                   <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground marker:text-primary">{job.responsibilities.map(r => <li key={r}>{r}</li>)}</ul>
@@ -97,7 +98,7 @@ const Experience = () => {
                   <p className="flex items-center gap-2.5 min-h-[2rem] text-foreground">{LOGO[job.company] && <img src={LOGO[job.company]} alt="" loading="lazy" className="h-7 w-7 rounded" />}{job.company}</p>
                   <p className="text-sm text-muted-foreground mt-2 md:min-h-[3.75rem]">{job.description}</p>
                   <div className="pt-2">
-                    {job.website ? <SiteLink href={job.website} /> : <span className="hidden md:block h-11" />}
+                    {job.website ? <SiteLink href={job.website} label={job.website.includes('linkedin.com') ? 'Company page on LinkedIn' : undefined} /> : <span className="hidden md:block h-11" />}
                     <MoreList label="What I did" items={job.responsibilities} />
                   </div>
                 </article>
