@@ -1,10 +1,11 @@
 import CardLink from '@/components/CardLink';
 import RecordedClasses from '@/components/RecordedClasses';
-import { Github, Languages, Users, Youtube } from 'lucide-react';
+import { Github, Users, Youtube } from 'lucide-react';
 import topmateLogo from '@/assets/topmate-logo.jpg';
 import dataKindLogo from '@/assets/logos/datakind.webp';
 import dataSeekhoLogo from '@/assets/logos/data-seekho.webp';
 import iCodeGuruLogo from '@/assets/logos/icodeguru.webp';
+import ieltsLogo from '@/assets/logos/icodeguru-ielts.webp';
 import ituLogo from '@/assets/logos/itu.webp';
 import uetLogo from '@/assets/logos/uet.webp';
 
@@ -15,7 +16,7 @@ const SIGNS: Record<string, JSX.Element> = {
   'Data Seekho': <img src={dataSeekhoLogo} alt="" className={badge} />,
   'UET Lahore and ITU': <><img src={uetLogo} alt="" className={badge} /><img src={ituLogo} alt="" className={badge} /></>,
   'BTAJI Crew': <Users className={sign} />,
-  'an online evening course': <Languages className={sign} />,
+  'iCodeGuru': <img src={ieltsLogo} alt="" className="-mb-3 h-12 w-12 rounded-md" />,
 };
 /** GitHub and YouTube links show where they lead */
 const Where = ({ href }: { href: string }) => href.includes('github.com') ? <Github className="mr-1.5 h-4 w-4" aria-hidden="true" /> : /youtu\.?be/.test(href) ? <Youtube className="mr-1.5 h-4 w-4" aria-hidden="true" /> : null;
@@ -68,8 +69,8 @@ const MentorshipVolunteering = () => {
     {
       title: "IELTS for Fully Funded Scholarships",
       role: "Trainer",
-      organization: "an online evening course",
-      duration: "5 weeks, from April 2026",
+      organization: "iCodeGuru",
+      duration: "Online evening course, 5 weeks from April 2026",
       topics: ["Listening", "Reading", "Writing"],
       impact: "For students applying abroad",
       link: "https://docs.google.com/spreadsheets/d/1yBLoG2HLaSK4049EbX3NKPrGURE1-tEoZ5X8R9HyLcg/edit?gid=1295405553#gid=1295405553",
