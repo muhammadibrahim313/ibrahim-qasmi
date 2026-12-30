@@ -6,7 +6,8 @@ const EMAIL = 'ibrahimqasmi00@gmail.com';
 const TOPICS = ['Research', 'Work or a project', 'Consultation', 'Judging or a talk', 'Mentoring', 'A question'];
 const field = 'w-full rounded-lg border border-border bg-background px-4 min-h-[48px] text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors';
 
-const Contact = () => {
+/** `topic` is what the visitor chose on the services page */
+const Contact = ({ topic, title = 'Have a Question or an Idea?', text = 'Research, work, a talk, or just something you want to ask. Write to me here, I read every message.' }: { topic?: string; title?: string; text?: string }) => {
   const [copied, setCopied] = useState(false);
   const [state, setState] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready');
   const [name, setName] = useState('');
@@ -28,8 +29,8 @@ const Contact = () => {
       <div className="container-custom">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-x-14 gap-y-10 rounded-2xl border border-border bg-card/60 px-5 py-9 sm:p-12">
         <div className="flex flex-col">
-          <h2 className="text-3xl md:text-4xl !leading-[1.12] text-foreground">Have a Question or an Idea?</h2>
-          <p className="text-muted-foreground text-lg pt-4">Research, work, a talk, or just something you want to ask. Write to me here, I read every message.</p>
+          <h2 className="text-3xl md:text-4xl !leading-[1.12] text-foreground">{title}</h2>
+          <p className="text-muted-foreground text-lg pt-4">{text}</p>
           <div className="mt-8 lg:mt-auto lg:pt-10">
             <p className="text-sm text-muted-foreground">Or by email</p>
             <p className="flex flex-wrap items-center gap-x-3 text-lg sm:text-xl text-foreground">
@@ -46,7 +47,7 @@ const Contact = () => {
           <form onSubmit={send} className="grid sm:grid-cols-2 gap-4">
             <label className="text-sm text-foreground">Your name<input name="name" required maxLength={100} autoComplete="name" className={`${field} mt-1.5`} /></label>
             <label className="text-sm text-foreground">Your email<input name="email" type="email" required maxLength={200} autoComplete="email" className={`${field} mt-1.5`} /></label>
-            <label className="text-sm text-foreground sm:col-span-2">What is it about?<select name="topic" className={`${field} mt-1.5`}>{TOPICS.map(t => <option key={t}>{t}</option>)}</select></label>
+            <label className="text-sm text-foreground sm:col-span-2">What is it about?<select key={topic} name="topic" defaultValue={topic} className={`${field} mt-1.5`}>{TOPICS.map(t => <option key={t}>{t}</option>)}</select></label>
             <label className="text-sm text-foreground sm:col-span-2">Your message<textarea name="message" required minLength={10} maxLength={5000} rows={5} className={`${field} mt-1.5 py-3 resize-y`} /></label>
             {/* For robots only */}
             <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />

@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 
 const NewsPage = lazy(() => import("./pages/NewsPage"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 const ThoughtsPage = lazy(() => import("./pages/ThoughtsPage"));
 
 const queryClient = new QueryClient();
@@ -21,6 +22,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/news" element={<Suspense fallback={null}><NewsPage /></Suspense>} />
+          <Route path="/services" element={<Suspense fallback={null}><ServicesPage /></Suspense>} />
           <Route path="/thoughts" element={<Suspense fallback={null}><ThoughtsPage /></Suspense>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
