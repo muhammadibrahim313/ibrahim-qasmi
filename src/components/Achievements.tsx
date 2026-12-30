@@ -1,4 +1,9 @@
 import Go from '@/components/Go';
+import type { ReactNode } from 'react';
+import harvardLogo from '@/assets/contests/harvard.webp';
+import mitLogo from '@/assets/contests/mit.webp';
+import berkeleyLogo from '@/assets/contests/berkeley.webp';
+import { BRAND, LOGOS } from '@/data/logos';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import HackathonTrail from '@/components/HackathonTrail';
 import KaggleJourney from '@/components/KaggleJourney';
@@ -37,6 +42,8 @@ import forgeryDetectionImage from '@/assets/kaggle-forgery-detection.jpeg';
 import deepPastImage from '@/assets/kaggle-competitions/deep-past.jpg';
 
 
+const Mark = ({ d, color }: { d: string; color: string }) => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-7 w-7" style={{ color }}><path d={d} /></svg>;
+
 const LABLAB = 'https://lablab.build/ai-hackathons/';
 
 const Achievements = () => {
@@ -68,13 +75,12 @@ const Achievements = () => {
     { title: 'Generative AI Hackathon, Pak Angels', result: '1st at ULEFUSA, 2nd overall', built: 'Dr. Well', text: 'A health dashboard with AI advice. Run by Pak Angels, iCodeGuru and ASPIRE Pakistan.', image: drWell, proof: nationalHackImage },
   ];
 
-  const contests: { title: string; result: string; detail: string; image: string; links: [string, string][] }[] = [
-    { title: 'Harvard CS50x Puzzle Day 2025', result: 'All 9 puzzles', detail: 'solved, by Harvard University', image: harvardCertImage, links: [['Certificate', harvardCertImage], ['Check it at Harvard', 'https://cs50.harvard.edu/certificates/e9f7c238-bbd4-4277-94fe-a6b30836cc7f']] },
-    { title: 'MIT Winter Informatics Tournament', result: '65th', detail: 'of 500+ teams, with BeTa Degree', image: mitInfornaticsImage, links: [['Ranking', mitInfornaticsImage]] },
-    { title: 'UC Berkeley CALICO, Fall 2024', result: 'Bronze tier', detail: 'with team BeTa Force', image: calcioCertImage, links: [['Certificate', calcioCertImage]] },
-    { title: 'Meta Hacker Cup', result: 'Round 2', detail: 'in 2024, and Round 1 in 2025', image: metaHackerCupImage, links: [['Certificate', metaHackerCupImage]] },
-    { title: 'Advent of Code 2024', result: '2nd', detail: 'in Pakistan', image: adventImage, links: [['Ranking', adventImage]] },
-    { title: 'Harvard CS50x Puzzle Day 2026', result: 'Took part again', detail: 'online, by Harvard University', image: '/certificates/cs50-2026.jpg', links: [['Certificate', '/certificates/cs50-2026.jpg'], ['Check it at Harvard', 'https://cs50.harvard.edu/certificates/ff3d0540-d4fc-4fe5-a7f4-7b90f08d1810']] },
+  const contests: { title: string; result: string; detail: string; logo: ReactNode; image: string; links: [string, string][] }[] = [
+    { title: 'Harvard CS50x Puzzle Day', result: 'All 9 puzzles', detail: 'solved in 2025, and I took part again in 2026', logo: <img src={harvardLogo} alt="" className="h-7 w-auto" />, image: harvardCertImage, links: [['Certificate 2025', harvardCertImage], ['Certificate 2026', '/certificates/cs50-2026.jpg']] },
+    { title: 'MIT Winter Informatics Tournament', result: '65th', detail: 'of 500+ teams, with BeTa Degree', logo: <img src={mitLogo} alt="" className="h-7 w-7" />, image: mitInfornaticsImage, links: [['Ranking', mitInfornaticsImage]] },
+    { title: 'UC Berkeley CALICO, Fall 2024', result: 'Bronze tier', detail: 'with team BeTa Force', logo: <img src={berkeleyLogo} alt="" className="h-7 w-7" />, image: calcioCertImage, links: [['Certificate', calcioCertImage]] },
+    { title: 'Meta Hacker Cup', result: 'Round 2', detail: 'in 2024, and Round 1 in 2025', logo: <Mark d={LOGOS.Meta} color={BRAND.Meta} />, image: metaHackerCupImage, links: [['Certificate', metaHackerCupImage]] },
+    { title: 'Advent of Code 2024', result: '2nd', detail: 'in Pakistan', logo: <Mark d={LOGOS['Advent of Code']} color={BRAND['Advent of Code']} />, image: adventImage, links: [['Ranking', adventImage]] },
   ];
 
   const kaggleCompetitions = [
@@ -259,11 +265,11 @@ const Achievements = () => {
           <p className="mb-7 text-muted-foreground">Seven projects we built. A click opens the certificate or the announcement.</p>
           {/* Laptop: two boxes, three, two, so that every row is full. The outer rows have one wider box. On a tablet all of them stand in pairs */}
           <div className="grid gap-4 sm:grid-cols-2 lg:block lg:space-y-4">
-            {[[0, 2, 'lg:grid-cols-[55fr_45fr]'], [2, 5, 'lg:grid-cols-3'], [5, 7, 'lg:grid-cols-[45fr_55fr]']].map(([from, to, columns]) => (
+            {[[0, 2, 'lg:grid-cols-[61fr_39fr]'], [2, 5, 'lg:grid-cols-3'], [5, 7, 'lg:grid-cols-[39fr_61fr]']].map(([from, to, columns]) => (
               <div key={columns} className={`contents lg:grid lg:gap-4 ${columns}`}>
                 {hackathonWins.slice(+from, +to).map((win, i) => (
                   <article key={win.title} className={`group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card focus-within:border-primary ${+from + i === 6 ? 'sm:max-lg:col-span-2' : ''}`}>
-                    <div className={`overflow-hidden bg-[#171615] aspect-video ${from === 2 ? '' : 'lg:aspect-auto lg:h-[17rem]'} ${+from + i === 6 ? 'sm:aspect-auto sm:h-[17rem]' : ''}`}>
+                    <div className={`overflow-hidden bg-[#171615] aspect-video ${from === 2 ? '' : 'lg:aspect-auto lg:h-[18.5rem]'} ${+from + i === 6 ? 'sm:aspect-auto sm:h-[17rem]' : ''}`}>
                       <img src={win.image} alt="" loading="lazy" className="block h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
                     </div>
                     <div className="flex flex-1 flex-col p-5">
@@ -292,11 +298,12 @@ const Achievements = () => {
             Competitive Programming & Contests
           </h3>
           {/* The same box as the Kaggle competitions below */}
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
-            {contests.map(c => (
-              <article key={c.title} className="group relative flex gap-4 rounded-lg border border-border bg-card/50 p-3 hover:border-primary hover:bg-card">
+          <div className="grid md:grid-cols-2 xl:grid-cols-6 gap-4">
+            {contests.map((c, i) => (
+              <article key={c.title} className={`group relative flex gap-4 rounded-lg border border-border bg-card/50 p-3 hover:border-primary hover:bg-card ${i ? '' : 'md:max-xl:col-span-2'} ${i < 2 ? 'xl:col-span-3' : 'xl:col-span-2'}`}>
                 <a href={c.image} target="_blank" rel="noopener noreferrer" aria-label={`${c.title}, open the picture`} className="relative z-10 w-32 h-24 shrink-0 rounded-md overflow-hidden cursor-zoom-in"><img src={c.image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /></a>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
+                  <span aria-hidden="true" className="float-right ml-3 flex h-7 items-center">{c.logo}</span>
                   <h4 className="text-lg leading-tight text-foreground group-hover:text-primary transition-colors"><CardLink href={c.links[0][1]} label={`${c.title}, ${c.links[0][0]}`}>{c.title}</CardLink></h4>
                   <p className="mt-1 text-sm text-muted-foreground"><span className="font-semibold text-foreground">{c.result}</span> {c.detail}</p>
                   <p className="mt-1 flex flex-wrap gap-x-4">{c.links.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} for ${c.title}`} className="relative z-10 py-1 text-sm font-medium text-primary"><span className="grow-line">{label}</span></a>)}</p>
