@@ -20,7 +20,7 @@ const News = () => {
   }, []);
   return (
     <section id="news" className="py-10 px-3 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="flex items-baseline justify-between gap-4 mb-4">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground">News</h2>
         </div>
