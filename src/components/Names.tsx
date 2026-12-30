@@ -3,6 +3,7 @@ import berkeley from '@/assets/contests/berkeley.webp';
 import harvard from '@/assets/contests/harvard.webp';
 import mit from '@/assets/contests/mit.webp';
 import stanford from '@/assets/contests/stanford.webp';
+import csiro from '@/assets/logos/csiro.webp';
 import physionet from '@/assets/logos/physionet.webp';
 import { LOGOS } from '@/data/logos';
 
@@ -20,6 +21,7 @@ const NAMES: [string, ReactNode, string, string][] = [
   ['Harvard', picture(harvard), 'CS50x Puzzle Day', 'https://cs50.harvard.edu/certificates/e9f7c238-bbd4-4277-94fe-a6b30836cc7f'],
   ['Cursor', mark('Cursor'), '1st place', LAB + 'replit-and-cursor-hackathon'],
   ['Replit', mark('Replit'), '1st place', LAB + 'replit-and-cursor-hackathon'],
+  ['CSIRO', picture(csiro), 'Silver medal', 'https://kaggle.ibrahimqasmi.com/competitions/csiro-biomass'],
   ['MIT', picture(mit), 'Informatics Tournament', PROOF + 'proof-10.jpg'],
   ['NVIDIA', mark('NVIDIA'), 'ODSC Hackathon', PROOF + 'proof-nvidia.jpg'],
   ['UC Berkeley', picture(berkeley), 'CALICO, bronze tier', PROOF + 'proof-7.jpg'],
