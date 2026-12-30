@@ -27,7 +27,7 @@ const Projects = () => {
   const count = (name: string) => name === 'All' ? MORE_PROJECTS.length : MORE_PROJECTS.filter(p => p.field === name).length;
   return (
   <section id="projects" className="section-padding bg-card/30 overflow-x-clip">
-    <div className="container-custom max-w-6xl mx-auto">
+    <div className="container-custom">
       <div className="text-center mb-10 fade-in">
         <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mb-3">Featured <span className="text-primary">Projects</span></h2>
         <p className="font-playfair text-muted-foreground text-lg">Apps and tools I built, alone or with a team.</p>
