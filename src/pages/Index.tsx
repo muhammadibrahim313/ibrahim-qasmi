@@ -23,6 +23,7 @@ import Publications from '@/components/Publications';
 import ImageViewer from '@/components/ImageViewer';
 import ModeSwitch from '@/components/ModeSwitch';
 import { BRAND, LOGOS, WHITE_INSIDE } from '@/data/logos';
+import { CardClicks } from '@/components/CardLink';
 import ScrollToTop from '@/components/ScrollToTop';
 
 
@@ -60,6 +61,7 @@ const Index = () => {
       <ScrollToTop />
       <ModeSwitch />
       <ImageViewer />
+      <CardClicks />
       
       <main id="main-content" className="pt-20">
         <Hero />
