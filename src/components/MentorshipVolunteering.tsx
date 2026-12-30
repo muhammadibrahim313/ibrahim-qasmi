@@ -102,16 +102,6 @@ const MentorshipVolunteering = () => {
       second: { href: "https://github.com/YasirQurashi/bioskillz_codestart_batch_01", text: "Notes" }
     },
     {
-      title: "Research from Zero, in Urdu",
-      role: "Founder & Trainer",
-      organization: "BTAJI Crew",
-      duration: "7 recorded sessions, 2026",
-      topics: ["Reading papers", "Finding a gap", "First experiment", "Publishing"],
-      impact: "Free and open to everyone",
-      link: "https://github.com/muhammadibrahim313/btaji-crew-research-lab",
-      linkText: "Slides and Recordings"
-    },
-    {
       title: "Latest Trends in Technology 2025",
       role: "Guest Speaker",
       organization: "UET Lahore and ITU",
