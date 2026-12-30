@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import harvardLogo from '@/assets/contests/harvard.webp';
 import mitLogo from '@/assets/contests/mit.webp';
 import berkeleyLogo from '@/assets/contests/berkeley.webp';
+import csiroLogo from '@/assets/logos/csiro.webp';
 import ijcaiLogo from '@/assets/logos/ijcai.webp';
 import recodLogo from '@/assets/logos/recod.webp';
 import deepPastLogo from '@/assets/logos/deep-past.webp';
@@ -88,7 +89,7 @@ const Achievements = () => {
   ];
 
   // The logo of the host. A competition without one of its own has the sign of Kaggle
-  const hosts: Record<string, string> = { 'The 2026 NeuroGolf Championship': ijcaiLogo, 'Recod.ai/LUC - Scientific Image Forgery Detection': recodLogo, 'The Deep Past Challenge': deepPastLogo, 'PhysioNet - Digitization of ECG Images': physionetLogo };
+  const hosts: Record<string, string> = { 'The 2026 NeuroGolf Championship': ijcaiLogo, 'CSIRO - Image2Biomass Prediction': csiroLogo, 'Recod.ai/LUC - Scientific Image Forgery Detection': recodLogo, 'The Deep Past Challenge': deepPastLogo, 'PhysioNet - Digitization of ECG Images': physionetLogo };
 
   const kaggleCompetitions = [
     {
