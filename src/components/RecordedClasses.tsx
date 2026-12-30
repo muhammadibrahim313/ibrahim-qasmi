@@ -3,6 +3,7 @@ import CardLink from '@/components/CardLink';
 import voice from '@/assets/classes/voice.webp';
 import fineTuning from '@/assets/classes/fine-tuning.webp';
 import agents from '@/assets/classes/agents.webp';
+import researchLab from '@/assets/classes/research-lab.webp';
 import { Card } from '@/components/ui/card';
 
 const classes: {
@@ -53,13 +54,15 @@ const classes: {
 
 const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
 
+const PLAYLIST = 'https://www.youtube.com/playlist?list=PLJPlXj5tLhiE';
+
 /** "Watch", or "Watch part 2" where a class has more than one video */
 const watch = (label: string) => label === 'Watch' ? label : `Watch ${label.toLowerCase()}`;
 
 const RecordedClasses = () => (
   <div className="mb-12 sm:mb-16">
     <h3 className="sub mb-3">Watch My Lectures</h3>
-    <p className="text-muted-foreground mb-8 max-w-3xl">Classes from Pakistan's national Generative AI courses, taught with Hassan Mehmood.</p>
+    <p className="text-muted-foreground mb-8 max-w-3xl">Classes from Pakistan's national Generative AI courses, taught with Hassan Mehmood, and my own research series.</p>
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
       {classes.map((c) => (
         <Card key={c.title} className="group relative flex flex-col overflow-hidden border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
@@ -84,6 +87,19 @@ const RecordedClasses = () => (
         </Card>
       ))}
     </div>
+    {/* My own series: six evenings and one extra, in one wide box */}
+    <Card className="group relative mt-4 sm:mt-6 grid lg:grid-cols-[1.15fr_1fr] items-center overflow-hidden border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
+      <img src={researchLab} alt="The covers of the six research sessions" width={784} height={294} loading="lazy" className="w-full bg-white" />
+      <div className="p-6 lg:px-8">
+        <h4 className="text-xl text-foreground"><CardLink href={PLAYLIST} label="Research from Zero, watch the playlist on YouTube">Research from Zero, in Urdu</CardLink></h4>
+        <p className="text-sm text-primary mt-1">BTAJI Crew Research Lab, June and July 2026, with Zulqarnain Ali</p>
+        <p className="text-sm text-muted-foreground mt-2">Six Saturdays, free for everyone: read a paper, find a real gap, run the first experiment, publish. With one extra session on LaTeX.</p>
+        <div className="pt-2 flex flex-wrap gap-x-5">
+          <a href={PLAYLIST} target="_blank" rel="noopener noreferrer" className={link}><Play className="mr-1.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />Watch all sessions</a>
+          <a href="https://github.com/muhammadibrahim313/btaji-crew-research-lab" target="_blank" rel="noopener noreferrer" className={link}>Slides and notebooks</a>
+        </div>
+      </div>
+    </Card>
     <p className="mt-6 text-muted-foreground">
       All my classes, with the code and the steps, are in one place:{' '}
       <a href="https://github.com/muhammadibrahim313/teaching-sessions" target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:underline">teaching-sessions on GitHub</a>.
