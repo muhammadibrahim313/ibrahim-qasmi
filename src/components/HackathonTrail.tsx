@@ -125,9 +125,9 @@ const HackathonTrail = () => {
 
   return (
     <div id="hackathons" className="mb-16 scroll-mt-24">
-      <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
+      <h3 className="sub mb-7 flex items-center gap-3">
         <MapPin className="h-6 w-6 text-primary flex-shrink-0" />
-        In the Room
+        On-Site Hackathons
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 mb-12">
         {onSite.map((event) => (
@@ -173,7 +173,7 @@ const HackathonTrail = () => {
         ))}
       </div>
 
-      <h3 className="text-2xl font-bold mb-3 flex items-center gap-3">
+      <h3 className="sub mb-3 flex items-center gap-3">
         <Award className="h-6 w-6 text-primary flex-shrink-0" />
         {lablab.length + elsewhere.length + CARDS_ABOVE} Hackathons You Can Check
       </h3>
