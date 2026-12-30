@@ -148,7 +148,7 @@ const MentorshipVolunteering = () => {
           { name: 'Talks, Research and IELTS', list: mentorshipActivities.filter((a) => a.organization !== 'I Code Guru') },
         ].map((group) => (
           <div key={group.name} className="mb-12 sm:mb-16">
-            <h3 className="sub mb-6 flex items-center gap-3">{group.list[0].organization === 'I Code Guru' && <img src={iCodeGuruLogo} alt="" className="h-10 w-10 rounded-md" />}{group.name}</h3>
+            <h3 className="sub mb-6 flex items-center gap-3">{group.list[0].organization === 'I Code Guru' && <img src={iCodeGuruLogo} alt="" className="h-12 w-12 rounded-lg" />}{group.name}</h3>
             <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${group.list.length === 4 ? '' : 'lg:grid-cols-3'}`}>
               {group.list.map((activity) => (
                 <article key={activity.title} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card transition-colors duration-300">
