@@ -1,5 +1,24 @@
 import CardLink from '@/components/CardLink';
 import RecordedClasses from '@/components/RecordedClasses';
+import { Github, Languages, Users, Youtube } from 'lucide-react';
+import topmateLogo from '@/assets/topmate-logo.jpg';
+import dataKindLogo from '@/assets/logos/datakind.webp';
+import dataSeekhoLogo from '@/assets/logos/data-seekho.webp';
+import iCodeGuruLogo from '@/assets/logos/icodeguru.webp';
+import ituLogo from '@/assets/logos/itu.webp';
+import uetLogo from '@/assets/logos/uet.webp';
+
+const badge = 'h-9 w-9 rounded-md';
+const sign = `${badge} bg-primary/10 p-2 text-primary`;
+/** The sign of the place, at the right of the title. The classes with iCodeGuru have one logo, next to the heading */
+const SIGNS: Record<string, JSX.Element> = {
+  'Data Seekho': <img src={dataSeekhoLogo} alt="" className={badge} />,
+  'UET Lahore and ITU': <><img src={uetLogo} alt="" className={badge} /><img src={ituLogo} alt="" className={badge} /></>,
+  'BTAJI Crew': <Users className={sign} />,
+  'an online evening course': <Languages className={sign} />,
+};
+/** GitHub and YouTube links show where they lead */
+const Where = ({ href }: { href: string }) => href.includes('github.com') ? <Github className="mr-1.5 h-4 w-4" aria-hidden="true" /> : /youtu\.?be/.test(href) ? <Youtube className="mr-1.5 h-4 w-4" aria-hidden="true" /> : null;
 
 const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
 
@@ -129,16 +148,19 @@ const MentorshipVolunteering = () => {
           { name: 'Talks, Research and IELTS', list: mentorshipActivities.filter((a) => a.organization !== 'I Code Guru') },
         ].map((group) => (
           <div key={group.name} className="mb-12 sm:mb-16">
-            <h3 className="sub mb-6">{group.name}</h3>
+            <h3 className="sub mb-6 flex items-center gap-3">{group.list[0].organization === 'I Code Guru' && <img src={iCodeGuruLogo} alt="" className="h-10 w-10 rounded-md" />}{group.name}</h3>
             <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${group.list.length === 4 ? '' : 'lg:grid-cols-3'}`}>
               {group.list.map((activity) => (
                 <article key={activity.title} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card transition-colors duration-300">
-                  <h4 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={activity.link} label={`${activity.title}, ${activity.linkText}`}>{activity.title}</CardLink></h4>
+                  <div className="flex items-start justify-between gap-3">
+                    <h4 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={activity.link} label={`${activity.title}, ${activity.linkText}`}>{activity.title}</CardLink></h4>
+                    {SIGNS[activity.organization] && <span aria-hidden="true" className="flex shrink-0 gap-1.5">{SIGNS[activity.organization]}</span>}
+                  </div>
                   <p className="text-sm text-primary mt-1">{activity.role}{group.list.length === 4 && ` ${/,$/.test(activity.role) ? '' : 'at '}${activity.organization}`}</p>
                   <p className="text-sm text-muted-foreground mt-2">{activity.duration}. {activity.impact}.</p>
                   <p className="text-sm text-muted-foreground mt-1">{activity.topics.join(' · ')}</p>
                   <div className="mt-auto pt-2 flex flex-wrap gap-x-5">
-                    <a href={activity.link} target="_blank" rel="noopener noreferrer" className={link}>{activity.linkText}</a>
+                    <a href={activity.link} target="_blank" rel="noopener noreferrer" className={link}><Where href={activity.link} />{activity.linkText}</a>
                     {activity.second && <a href={activity.second.href} target="_blank" rel="noopener noreferrer" className={link}>{activity.second.text}</a>}
                   </div>
                 </article>
@@ -152,11 +174,14 @@ const MentorshipVolunteering = () => {
         <h3 className="sub mb-6">One to One, and Volunteer Work</h3>
         <div className="grid md:grid-cols-2 gap-4">
           {[
-            { title: 'Mentoring on Topmate', role: 'Top 0.1% mentor', text: 'You bring the question, we solve it together: Kaggle, careers, hackathons and interviews.', label: 'Book a session', href: 'https://topmate.io/ibrahim_qasmi' },
-            { title: 'DataKind, Financial Inclusion DataKit', role: 'Data science volunteer, March and April 2025', text: 'I analysed data about economic opportunity, to help bring financial services to people who are left out.', label: 'Certificate', href: '/certificates/datakind.jpg' },
+            { title: 'Mentoring on Topmate', logo: topmateLogo, role: 'Top 0.1% mentor', text: 'You bring the question, we solve it together: Kaggle, careers, hackathons and interviews.', label: 'Book a session', href: 'https://topmate.io/ibrahim_qasmi' },
+            { title: 'DataKind, Financial Inclusion DataKit', logo: dataKindLogo, role: 'Data science volunteer, March and April 2025', text: 'I analysed data about economic opportunity, to help bring financial services to people who are left out.', label: 'Certificate', href: '/certificates/datakind.jpg' },
           ].map(b => (
             <article key={b.title} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card">
-              <h4 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={b.href} label={`${b.title}, ${b.label}`}>{b.title}</CardLink></h4>
+              <div className="flex items-start justify-between gap-3">
+                <h4 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={b.href} label={`${b.title}, ${b.label}`}>{b.title}</CardLink></h4>
+                <img src={b.logo} alt="" className={`${badge} shrink-0`} />
+              </div>
               <p className="text-sm text-primary mt-1">{b.role}</p>
               <p className="text-sm text-muted-foreground mt-2">{b.text}</p>
               <p className="mt-auto pt-2 flex items-center min-h-[44px] text-sm font-semibold text-primary"><span className="grow-line">{b.label}</span></p>
