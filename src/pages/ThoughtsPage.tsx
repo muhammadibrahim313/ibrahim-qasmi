@@ -58,15 +58,13 @@ const ThoughtsPage = () => {
         </ol>
         {!all && THOUGHTS.length > FIRST && <button type="button" onClick={() => setAll(true)} className="group mt-2 ml-8 md:ml-[11rem] inline-flex min-h-[48px] items-center gap-2 font-semibold text-primary"><span className="grow-line">See more</span><ChevronDown className="h-5 w-5 transition-transform duration-500 group-hover:translate-y-1" aria-hidden="true" /></button>}
 
-        <p className="signature mt-12 ml-8 md:ml-[11rem] text-primary" aria-label="Ibrahim"><span aria-hidden="true">Ibrahim</span></p>
-
         {ANSWERS.length > 0 && <section aria-labelledby="answers" className="mt-14">
           <h2 id="answers" className="text-3xl text-foreground">You asked</h2>
           <div className="mt-5 grid gap-5 md:grid-cols-2">{ANSWERS.map(n => <article key={n.q} className="rounded-2xl border border-border bg-card/50 p-6"><p className="text-sm text-primary">{n.d}</p><h3 className="mt-2 text-xl text-foreground">{n.q}</h3><p className="mt-2 text-muted-foreground">{n.a}</p></article>)}</div>
         </section>}
       </div></main>
 
-      <button type="button" onClick={() => ask()} className="fixed bottom-6 right-4 sm:right-8 z-30 inline-flex min-h-[56px] items-center gap-3 rounded-full bg-primary px-6 font-semibold text-primary-foreground shadow-xl shadow-black/30 transition-transform duration-500 ease-out hover:-translate-y-1"><MessageCircle className="h-5 w-5" aria-hidden="true" /> Ask me anything</button>
+      <button type="button" onClick={() => ask()} aria-label="Ask me anything" className="group fixed bottom-6 right-4 sm:right-8 z-30 inline-flex min-h-[48px] sm:min-h-[56px] items-center gap-2.5 rounded-full border-[1.5px] border-primary bg-card px-5 sm:px-6 sm:text-lg font-semibold text-foreground shadow-xl shadow-black/30 transition duration-500 ease-out hover:-translate-y-1 hover:bg-primary hover:text-primary-foreground"><MessageCircle className="h-5 w-5 text-primary transition-colors duration-500 group-hover:text-primary-foreground" aria-hidden="true" /><span>Ask me<span className="max-sm:hidden"> anything</span></span></button>
 
       <dialog ref={panel} aria-labelledby="ask" onClick={e => { if (e.target === panel.current) panel.current.close(); }} className="ask-panel">
         <div className="flex items-start justify-between gap-4">
