@@ -35,12 +35,13 @@ const KaggleGallery = () => (
       {/* The same card as the projects: a photo on top, the words below */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {NOTEBOOKS.map(([field, name, line, image, page]) => (
-          <article key={page} className="group relative overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
+          <article key={page} className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
             <div className="aspect-[2/1] overflow-hidden"><img src={image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
-            <div className="p-4">
+            <div className="flex flex-1 flex-col p-4 pb-3 [&>p:last-child]:mt-auto">
               <p className="text-sm font-semibold text-primary">{field}</p>
-              <h3 className="flex items-start justify-between gap-3 text-lg text-foreground"><CardLink href={`${SITE}code/${page}`}>{name}</CardLink><Go /></h3>
-              <p className="text-sm text-muted-foreground mt-1">{line}</p>
+              <h3 className="mt-0.5 text-lg text-foreground"><CardLink href={`${SITE}code/${page}`} label={`${name}, open the notebook`}>{name}</CardLink></h3>
+              <p className="text-sm text-muted-foreground mt-1 mb-3">{line}</p>
+              <p aria-hidden="true" className="flex items-center justify-between border-t border-border/70 pt-3 text-sm font-semibold text-primary"><span className="grow-line">Open notebook</span><Go /></p>
             </div>
           </article>
         ))}
