@@ -1,11 +1,12 @@
 import CardLink from '@/components/CardLink';
 import RecordedClasses from '@/components/RecordedClasses';
-import { Github, Users, Youtube } from 'lucide-react';
+import { Dna, Github, Users, Youtube } from 'lucide-react';
 import topmateLogo from '@/assets/topmate-logo.jpg';
 import dataKindLogo from '@/assets/logos/datakind.webp';
 import dataSeekhoLogo from '@/assets/logos/data-seekho.webp';
 import iCodeGuruLogo from '@/assets/logos/icodeguru.webp';
 import ieltsLogo from '@/assets/logos/icodeguru-ielts.webp';
+import stanfordLogo from '@/assets/contests/stanford.webp';
 import ituLogo from '@/assets/logos/itu.webp';
 import uetLogo from '@/assets/logos/uet.webp';
 
@@ -15,6 +16,8 @@ const sign = `${badge} bg-primary/10 p-2 text-primary`;
 const SIGNS: Record<string, JSX.Element> = {
   'Data Seekho': <img src={dataSeekhoLogo} alt="" className={badge} />,
   'UET Lahore and ITU': <><img src={uetLogo} alt="" className={badge} /><img src={ituLogo} alt="" className={badge} /></>,
+  'Stanford University': <img src={stanfordLogo} alt="" className={badge} />,
+  'BioSkillz': <Dna className={sign} />,
   'BTAJI Crew': <Users className={sign} />,
   'iCodeGuru': <img src={ieltsLogo} alt="" className="-mb-3 h-12 w-12 rounded-md" />,
 };
@@ -75,6 +78,28 @@ const MentorshipVolunteering = () => {
       impact: "For students applying abroad",
       link: "https://docs.google.com/spreadsheets/d/1yBLoG2HLaSK4049EbX3NKPrGURE1-tEoZ5X8R9HyLcg/edit?gid=1295405553#gid=1295405553",
       linkText: "Course Plan and Lectures"
+    },
+    {
+      title: "Code in Place X, Python",
+      role: "Section Leader",
+      organization: "Stanford University",
+      duration: "Six weeks, from October 2026",
+      topics: ["Python", "Problem solving", "Debugging"],
+      impact: "I was selected to teach and mentor a group of students",
+      link: "https://www.linkedin.com/feed/update/urn:li:share:7513423977185366016/",
+      linkText: "My Post",
+      second: { href: "https://codeinplace.stanford.edu/", text: "Website" }
+    },
+    {
+      title: "Python Foundations, CodeStart",
+      role: "Trainer of the last two sessions",
+      organization: "BioSkillz",
+      duration: "December 2026",
+      topics: ["NumPy and pandas", "Cleaning data", "Git and GitHub"],
+      impact: "A four-week course for beginners",
+      link: "https://www.youtube.com/playlist?list=PLOMPeCDSq-kc",
+      linkText: "Watch the Course",
+      second: { href: "https://github.com/YasirQurashi/bioskillz_codestart_batch_01", text: "Notes" }
     },
     {
       title: "Research from Zero, in Urdu",
@@ -146,18 +171,18 @@ const MentorshipVolunteering = () => {
         {/* Main Mentorship Activities */}
         {[
           { name: 'Courses and Workshops with iCodeGuru', list: mentorshipActivities.filter((a) => a.organization === 'I Code Guru') },
-          { name: 'Talks, Research and IELTS', list: mentorshipActivities.filter((a) => a.organization !== 'I Code Guru') },
+          { name: 'Teaching, Talks and Research', list: mentorshipActivities.filter((a) => a.organization !== 'I Code Guru') },
         ].map((group) => (
           <div key={group.name} className="mb-12 sm:mb-16">
             <h3 className="sub mb-6 flex items-center gap-3">{group.list[0].organization === 'I Code Guru' && <img src={iCodeGuruLogo} alt="" className="h-12 w-12 rounded-lg" />}{group.name}</h3>
-            <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${group.list.length === 4 ? '' : 'lg:grid-cols-3'}`}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {group.list.map((activity) => (
                 <article key={activity.title} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card transition-colors duration-300">
                   <div className="flex items-start justify-between gap-3">
                     <h4 className="text-lg text-foreground group-hover:text-primary transition-colors"><CardLink href={activity.link} label={`${activity.title}, ${activity.linkText}`}>{activity.title}</CardLink></h4>
                     {SIGNS[activity.organization] && <span aria-hidden="true" className="flex shrink-0 gap-1.5">{SIGNS[activity.organization]}</span>}
                   </div>
-                  <p className="text-sm text-primary mt-1">{activity.role}{group.list.length === 4 && ` ${/,$/.test(activity.role) ? '' : 'at '}${activity.organization}`}</p>
+                  <p className="text-sm text-primary mt-1">{activity.role}{activity.organization !== 'I Code Guru' && ` ${/,$/.test(activity.role) ? '' : 'at '}${activity.organization}`}</p>
                   <p className="text-sm text-muted-foreground mt-2">{activity.duration}. {activity.impact}.</p>
                   <p className="text-sm text-muted-foreground mt-1">{activity.topics.join(' · ')}</p>
                   <div className="mt-auto pt-2 flex flex-wrap gap-x-5">
