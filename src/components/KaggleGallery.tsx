@@ -27,7 +27,7 @@ const NOTEBOOKS: [string, string, string, string, string][] = [
 
 const KaggleGallery = () => (
   <section id="kaggle-site" className="section-padding">
-    <div className="container-custom max-w-6xl mx-auto">
+    <div className="container-custom">
       <div className="text-center mb-10">
         <h2 className="text-3xl md:text-4xl text-foreground mb-3">Kaggle <span className="text-primary">Gallery</span></h2>
         <p className="text-muted-foreground text-lg">Some of my Kaggle work that you can check out.</p>
