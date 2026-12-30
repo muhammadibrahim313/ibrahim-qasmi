@@ -29,7 +29,7 @@ import womensHealthImage from '@/assets/womens_health_hackathon.jpg';
 import metaHackerCupImage from '@/assets/meta_hacker_cup.jpg';
 
 // Import Kaggle competition images
-import extremismDetectionImage from '@/assets/kaggle-competitions/extremism-detection.png';
+import extremismDetectionImage from '@/assets/kaggle-competitions/extremism-detection.webp';
 import neurogolfImage from '@/assets/kaggle-competitions/neurogolf-2026.png';
 import image2BiomassImage from '@/assets/kaggle-competitions/image2biomass.jpeg';
 import ecgDigitizationImage from '@/assets/kaggle-competitions/ecg-digitization.jpeg';
