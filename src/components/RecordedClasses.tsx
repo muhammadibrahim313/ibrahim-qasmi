@@ -13,6 +13,8 @@ const classes: {
   videos: { label: string; length: string; href: string }[];
   code: string;
   codeLabel?: string;
+  /** One more link: its text and its address */
+  second?: [string, string];
   slides?: string;
 }[] = [
   {
@@ -32,7 +34,10 @@ const classes: {
     image: fineTuning,
     text: 'From film reviews to your own language model in two hours. People ended with 87%+ accuracy and their model online.',
     videos: [{ label: 'Watch', length: '1 h 59 min', href: 'https://www.youtube.com/watch?v=k9wvxjB7Y-I' }],
-    code: 'https://github.com/muhammadibrahim313/genai-cohort-labs',
+    code: 'https://kaggle.ibrahimqasmi.com/code/distilbert-fine-tuning-on-imdb-50k-nlp-tutorial',
+    codeLabel: 'Fine-tuning notebook',
+    second: ['Cleaning notebook', 'https://kaggle.ibrahimqasmi.com/code/imdb-50k-reviews-cleaning-tutorial-beginner-level'],
+    slides: 'https://docs.google.com/presentation/d/1TEmqvzENlDClR8lWQ3naNp6eG4zYiJnK6x946FGuup4/edit?usp=sharing',
   },
   {
     title: 'AI agents that read your email',
@@ -66,6 +71,7 @@ const RecordedClasses = () => (
             <div className="mt-auto pt-2 flex flex-wrap gap-x-5">
               {c.videos.map((v) => <a key={v.href} href={v.href} target="_blank" rel="noopener noreferrer" className={link}>{v.label}, {v.length}</a>)}
               <a href={c.code} target="_blank" rel="noopener noreferrer" className={link}>{c.codeLabel ?? 'Notebooks'}</a>
+              {c.second && <a href={c.second[1]} target="_blank" rel="noopener noreferrer" className={link}>{c.second[0]}</a>}
               {c.slides && <a href={c.slides} target="_blank" rel="noopener noreferrer" className={link}>Slides</a>}
             </div>
           </div>
