@@ -14,7 +14,7 @@ const GROUPS: { title: string; list: Box[] }[] = [
     { name: 'Teens in AI Global Challenge', role: 'Judge, 2026 to 2027', text: 'A challenge for young people who build with AI. Projects are due in February 2027.', links: [['Devpost', 'https://teens-in-ai.devpost.com/']] },
     { name: 'NASA Space Apps Challenge', role: 'Local judge, 2026', text: 'The yearly hackathon of NASA. I judged in Faisalabad, with 500+ people in 110+ teams.', links: [['Certificate', '/certificates/nasa-judge.jpg'], ['Event', 'https://www.spaceappschallenge.org/']] },
     { name: 'HEC Generative AI, Cohort 3', role: 'Judge, instructor and mentor, March to May 2026', text: 'The largest round, with 400+ projects from engineers, teachers and researchers.', links: [['Certificate', '/certificates/hec.jpg'], ['Check it', CHECK + '215c0ff5a37accd3']] },
-    { name: 'HEC Generative AI, Cohort 2', role: 'Judge', text: 'The second round of the same training. 170+ projects came in.' },
+    { name: 'HEC Generative AI, Cohort 2', role: 'Judge', text: 'The second round of the same training. 170+ projects came in.', links: [['My post', 'https://www.linkedin.com/posts/ibrahimqasmi313_generative-ai-instructor-mentor-4x-judge-share-7471519137865854976-I2HU/']] },
     { name: 'HEC Generative AI, Cohort 1', role: 'Judge, instructor and mentor, October and November 2025', text: 'National AI training of the Higher Education Commission. 330+ projects came in.', links: [['Certificate', '/certificates/hec-cohort-1.jpg'], ['Check it', CHECK + 'b3383151ca4c64a0']] },
     { name: 'PEC Generative AI, Cohort 1', role: 'Judge', text: 'I judged 100+ projects in the national AI training of the Pakistan Engineering Council.' },
   ] },
