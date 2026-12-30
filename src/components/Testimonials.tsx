@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Coffee, Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Coffee, Star, Quote, ChevronLeft, ChevronRight, Calendar as CalendarIcon } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
