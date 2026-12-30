@@ -53,23 +53,29 @@ const classes: {
 
 const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
 
+/** "Watch", or "Watch part 2" where a class has more than one video */
+const watch = (label: string) => label === 'Watch' ? label : `Watch ${label.toLowerCase()}`;
+
 const RecordedClasses = () => (
   <div className="mb-12 sm:mb-16">
     <h3 className="sub mb-3">Watch My Lectures</h3>
     <p className="text-muted-foreground mb-8 max-w-3xl">Classes from Pakistan's national Generative AI courses, taught with Hassan Mehmood.</p>
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
       {classes.map((c) => (
-        <Card key={c.title} className="group relative flex flex-col border-0 bg-card/50 hover:bg-card/70 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+        <Card key={c.title} className="group relative flex flex-col overflow-hidden border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
           <div className="relative aspect-video overflow-hidden rounded-t-lg">
-            <img src={c.image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-            <span className="absolute right-3 bottom-3 h-12 w-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center opacity-90 group-hover:scale-110 transition-transform duration-300"><Play className="h-5 w-5 ml-0.5 fill-current" /></span>
+            <img src={c.image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            {/* Where a click goes. It comes only under a mouse: on a phone the links below say it */}
+            <span aria-hidden="true" className="absolute inset-0 hidden items-center justify-center bg-black/55 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [@media(hover:hover)]:flex">
+              <span className="inline-flex translate-y-2 items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 shadow-lg transition-transform duration-500 ease-out group-hover:translate-y-0"><Play className="h-4 w-4 fill-current text-[#e11d1d]" /> {watch(c.videos[c.videos.length - 1].label)} on YouTube</span>
+            </span>
           </div>
           <div className="flex flex-1 flex-col p-6 pb-4">
-            <h4 className="text-lg text-foreground"><CardLink href={c.videos[c.videos.length - 1].href} label={`${c.title}, watch the class`}>{c.title}</CardLink></h4>
+            <h4 className="text-lg text-foreground"><CardLink href={c.videos[c.videos.length - 1].href} label={`${c.title}, ${watch(c.videos[c.videos.length - 1].label).toLowerCase()} on YouTube`}>{c.title}</CardLink></h4>
             <p className="text-sm text-primary mt-1">{c.course}</p>
             <p className="text-sm text-muted-foreground mt-2">{c.text}</p>
             <div className="mt-auto pt-2 flex flex-wrap gap-x-5">
-              {c.videos.map((v) => <a key={v.href} href={v.href} target="_blank" rel="noopener noreferrer" className={link}>{v.label}, {v.length}</a>)}
+              {c.videos.map((v) => <a key={v.href} href={v.href} target="_blank" rel="noopener noreferrer" className={link}><Play className="mr-1.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />{v.label}, {v.length}</a>)}
               <a href={c.code} target="_blank" rel="noopener noreferrer" className={link}>{c.codeLabel ?? 'Notebooks'}</a>
               {c.second && <a href={c.second[1]} target="_blank" rel="noopener noreferrer" className={link}>{c.second[0]}</a>}
               {c.slides && <a href={c.slides} target="_blank" rel="noopener noreferrer" className={link}>Slides</a>}
