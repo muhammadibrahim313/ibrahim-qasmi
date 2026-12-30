@@ -1,3 +1,4 @@
+import { Flag } from 'lucide-react';
 import SiteLink from '@/components/SiteLink';
 import bzu from '@/assets/companies/bzu.webp';
 import cohere from '@/assets/companies/cohere.webp';
@@ -53,6 +54,16 @@ const Education = () => {
       focus: "Machine learning",
       description: "Two weeks of machine learning with the open science community of Cohere Labs.",
       link: ["See the certificate", "/certificates/cohere-ml-summer-school.jpg"]
+    },
+    {
+      degree: "Aspire Leaders Program",
+      institution: "Aspire Institute",
+      location: "Online",
+      period: "2026",
+      status: "Nine weeks",
+      focus: "Leadership",
+      description: "Goals, communication and critical thinking, designed by professors of Harvard Business School. 10,588 people of my cohort finished it.",
+      link: ["See my post", "https://www.linkedin.com/feed/update/urn:li:ugcPost:7481250798665007105/"]
     }
   ];
 
@@ -82,12 +93,12 @@ const Education = () => {
                 <ul className="flex flex-wrap content-center gap-2">{edu.coursework?.map(c => <li key={c} className="rounded bg-muted/60 px-3 py-1.5 text-sm text-foreground">{c}</li>)}</ul>
               </article>
             ))}
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {education.slice(1).map(edu => (
                 <article key={edu.degree} className="flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary transition-colors duration-500">
                   <p className="text-sm text-primary font-semibold">{edu.period} · {edu.status}</p>
                   <h3 className="text-xl text-foreground mt-1">{edu.degree}</h3>
-                  <p className="flex items-center gap-2.5 min-h-[2rem] text-foreground"><img src={edu.institution.startsWith('Cohere') ? cohere : ucIrvine} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md" />{edu.institution}</p>
+                  <p className="flex items-center gap-2.5 min-h-[2rem] text-foreground">{edu.institution.startsWith('Aspire') ? <Flag className="h-9 w-9 shrink-0 rounded-md bg-primary/10 p-2 text-primary" aria-hidden="true" /> : <img src={edu.institution.startsWith('Cohere') ? cohere : ucIrvine} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md" />}{edu.institution}</p>
                   <p className="text-sm text-muted-foreground mt-2">{edu.description}</p>
                   {edu.link && <a href={edu.link[1]} target="_blank" rel="noopener noreferrer" className="self-start inline-flex items-center min-h-[44px] mt-auto text-sm font-semibold text-primary hover:underline underline-offset-4">{edu.link[0]}</a>}
                 </article>
