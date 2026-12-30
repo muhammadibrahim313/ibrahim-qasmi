@@ -15,8 +15,7 @@ const GROUPS: { title: string; list: Box[] }[] = [
     { name: 'NASA Space Apps Challenge', role: 'Local judge, 2026', text: 'The yearly hackathon of NASA. I judged in Faisalabad, with 500+ people in 110+ teams.', links: [['Certificate', '/certificates/nasa-judge.jpg'], ['Event', 'https://www.spaceappschallenge.org/']] },
     { name: 'HEC Generative AI, Cohort 3', role: 'Judge, instructor and mentor, March to May 2026', text: 'The largest round, with 400+ projects from engineers, teachers and researchers.', links: [['Certificate', '/certificates/hec.jpg'], ['Check it', CHECK + '215c0ff5a37accd3']] },
     { name: 'HEC Generative AI, Cohort 2', role: 'Judge', text: 'The second round of the same training. 170+ projects came in.', links: [['My post', 'https://www.linkedin.com/posts/ibrahimqasmi313_generative-ai-instructor-mentor-4x-judge-share-7471519137865854976-I2HU/']] },
-    { name: 'HEC Generative AI, Cohort 1', role: 'Judge, instructor and mentor, October and November 2025', text: 'National AI training of the Higher Education Commission. 330+ projects came in.', links: [['Certificate', '/certificates/hec-cohort-1.jpg'], ['Check it', CHECK + 'b3383151ca4c64a0']] },
-    { name: 'PEC Generative AI, Cohort 1', role: 'Judge', text: 'I judged 100+ projects in the national AI training of the Pakistan Engineering Council.' },
+    { name: 'HEC Generative AI, Cohort 1', role: 'Judge, instructor and mentor, October and November 2025', text: 'National AI training of the Higher Education Commission. 330+ projects came in, and I judged 100+ of them.', links: [['Certificate', '/certificates/hec-cohort-1.jpg'], ['Check it', CHECK + 'b3383151ca4c64a0']] },
   ] },
   { title: 'Founder and Trainer', list: [
     { name: 'BTAJI Crew', role: 'Founder', text: 'My community. We learn together: Kaggle, research and shared projects. Seven research sessions in Urdu are free to watch.', links: [['Website', 'https://btaji-crew.ibrahimqasmi.com/'], ['Research sessions', 'https://github.com/muhammadibrahim313/btaji-crew-research-lab']] },
@@ -29,9 +28,9 @@ const times = (role: RegExp) => GROUPS.flatMap(g => g.list).filter(b => role.tes
 const COUNTS: [number, string][] = [[times(/host/i), 'Host'], [times(/organiser/i), 'Organiser'], [times(/judge/i), 'Judge']];
 
 const Boxes = ({ list }: { list: Box[] }) => (
-  <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${list.length === 2 ? '' : 'lg:grid-cols-3'}`}>
-    {list.map(({ name, role, text, links = [] }) => (
-      <article key={name} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card transition-colors duration-300">
+  <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${list.length === 2 ? '' : list.length === 5 ? 'lg:grid-cols-6' : 'lg:grid-cols-3'}`}>
+    {list.map(({ name, role, text, links = [] }, i) => (
+      <article key={name} className={`group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card transition-colors duration-300 ${list.length !== 5 ? '' : i < 2 ? 'lg:col-span-3' : i === 4 ? 'md:max-lg:col-span-2 lg:col-span-2' : 'lg:col-span-2'}`}>
         <h4 className="text-lg text-foreground">{links[0] ? <CardLink href={links[0][1]} label={`${name}, ${links[0][0]}`}>{name}</CardLink> : name}</h4>
         <p className="text-sm text-primary mt-1">{role}</p>
         <p className="text-sm text-muted-foreground mt-2">{text}</p>

@@ -8,7 +8,7 @@ const FACTS: [string, string, string][] = [
   ['3×', 'Kaggle Grandmaster', '#kaggle-journey'],
   ['#1', 'In the world, Kaggle Datasets', '#kaggle-journey'],
   ['7×', 'Hackathon Winner', '#hackathon-wins'],
-  ['9×', 'Hackathon Judge', '#community-leadership'],
+  ['8×', 'Hackathon Judge', '#community-leadership'],
   ['3×', 'Competition Host', '#community-leadership'],
   ['50+', 'Hackathons and competitions', '#hackathons'],
   ['100+', 'AI Projects', '#projects'],
