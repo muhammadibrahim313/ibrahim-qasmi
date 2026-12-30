@@ -13,8 +13,8 @@ import rsna from '@/assets/logos/rsna.webp';
 import { LOGOS } from '@/data/logos';
 
 const KAGGLE = 'https://kaggle.ibrahimqasmi.com/competitions', PROOF = 'https://research.ibrahimqasmi.com/assets/', LAB = 'https://lablab.build/ai-hackathons/';
-/** The brand colours, a little lighter where they are too dark for the dark page. OpenAI and Cursor are black or white, so they take the colour of the text */
-const COLOURS: Record<string, string> = { Meta: '#0a8cff', NASA: '#fc3d21', Replit: '#f26207', NVIDIA: '#76b900', IBM: '#2f7bff', 'Google DeepMind': '#4285f4', Solana: 'url(#solana)' };
+/** The brand colours, a little lighter where they are too dark for the dark page. OpenAI, Cursor, GitHub and ElevenLabs are black or white, so they take the colour of the text */
+const COLOURS: Record<string, string> = { Meta: '#0a8cff', NASA: '#fc3d21', Replit: '#f26207', NVIDIA: '#76b900', IBM: '#2f7bff', 'Google DeepMind': '#4285f4', Solana: 'url(#solana)', Kaggle: '#20beff', DeepSeek: '#4d6bfe', Trae: '#22c56e', Perplexity: '#1fa3b5', SAP: '#0faaff', 'Mistral AI': '#fa520f' };
 const mark = (name: string) => (
   <svg viewBox="0 0 24 24" className="h-8 w-8 text-foreground">
     {name === 'Solana' && <linearGradient id="solana" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#9945ff" /><stop offset="1" stopColor="#14f195" /></linearGradient>}
@@ -34,46 +34,62 @@ const picture = (src: string) => <img src={src} alt="" className="h-8 w-auto rou
 
 /** Name, logo, what I did there, and the page that shows it. Only events with a proof, and never "worked with" */
 const NAMES: [string, ReactNode, string, string][] = [
+  // The first line
   ['OpenAI', mark('OpenAI'), 'Hackathon with GPT-5', LAB + 'co-creating-with-gpt-5'],
   ['Stanford', picture(stanford), 'LLM x Law Hackathon', 'https://lnkd.in/p/d3sZtV2d'],
+  ['Kaggle', mark('Kaggle'), '3× Grandmaster', 'https://kaggle.ibrahimqasmi.com/journey'],
   ['CSIRO', picture(csiro), 'Silver medal', KAGGLE + '/csiro-biomass'],
   ['Meta', mark('Meta'), 'Hacker Cup, Round 2', PROOF + 'proof-9.jpg'],
   ['NASA', mark('NASA'), 'Space Apps, builder and judge', PROOF + 'proof-nasa-2026.jpg'],
   ['Harvard', picture(harvard), 'CS50x Puzzle Day', 'https://cs50.harvard.edu/certificates/e9f7c238-bbd4-4277-94fe-a6b30836cc7f'],
-  ['Google', google, 'Nano Banana Hackathon', KAGGLE + '#banana'],
   ['IJCAI', picture(ijcai), 'Silver medal, NeuroGolf', KAGGLE + '/neurogolf-2026'],
   ['Cursor', mark('Cursor'), '1st place', LAB + 'replit-and-cursor-hackathon'],
-  ['Replit', mark('Replit'), '1st place', LAB + 'replit-and-cursor-hackathon'],
-  ['MIT', picture(mit), 'Informatics Tournament', PROOF + 'proof-10.jpg'],
   ['NVIDIA', mark('NVIDIA'), 'ODSC Hackathon', PROOF + 'proof-nvidia.jpg'],
   ['Recod.ai', picture(recod), 'Silver medal', KAGGLE + '/recodai-luc-scientific-image-forgery-detection'],
-  ['UC Berkeley', picture(berkeley), 'CALICO, bronze tier', PROOF + 'proof-7.jpg'],
   ['Google DeepMind', mark('Google DeepMind'), 'MedGemma Challenge', KAGGLE + '#med-gemma-impact-challenge'],
-  ['Deep Past', picture(deepPast), 'Silver medal', KAGGLE + '/deep-past-initiative-machine-translation'],
-  ['IBM', mark('IBM'), 'watsonx and Granite', 'https://lablab.build/u/@qasmi92/ai-hackathons/generative-ai-hackathon-with-ibm-granite/certificate'],
+  ['Perplexity', mark('Perplexity'), 'Sponsor of the RAG-a-thon', '/events/ragathon-1.jpg'],
+  ['ElevenLabs', mark('ElevenLabs'), 'Partner of Internet of Agents', LAB + 'internet-of-agents'],
   ['RSNA', picture(rsna), 'Aneurysm Detection', KAGGLE + '#rsna-intracranial-aneurysm-detection'],
+  // The second line
+  ['Google', google, 'Nano Banana Hackathon', KAGGLE + '#banana'],
+  ['MIT', picture(mit), 'Informatics Tournament', PROOF + 'proof-10.jpg'],
+  ['Replit', mark('Replit'), '1st place', LAB + 'replit-and-cursor-hackathon'],
+  ['IBM', mark('IBM'), 'watsonx and Granite', 'https://lablab.build/u/@qasmi92/ai-hackathons/generative-ai-hackathon-with-ibm-granite/certificate'],
+  ['Deep Past', picture(deepPast), 'Silver medal', KAGGLE + '/deep-past-initiative-machine-translation'],
+  ['GitHub', mark('GitHub'), 'The code of my projects', 'https://github.com/muhammadibrahim313'],
+  ['UC Berkeley', picture(berkeley), 'CALICO, bronze tier', PROOF + 'proof-7.jpg'],
+  ['DeepSeek', mark('DeepSeek'), 'Hackathon with DeepSeek', LAB + 'fall-in-love-with-deepseek'],
   ['PhysioNet', picture(physionet), 'Bronze medal', KAGGLE + '/physionet-ecg-image-digitization'],
   ['ARC Prize', picture(arcPrize), 'ARC-AGI-2', KAGGLE + '#arc-prize-2026-arc-agi-2'],
+  ['Mistral AI', mark('Mistral AI'), 'Partner of Internet of Agents', LAB + 'internet-of-agents'],
   ['Solana', mark('Solana'), 'Pitched at the Shark Tank', 'https://lablab.build/u/@qasmi92/ai-hackathons/internet-of-agents/certificate'],
+  ['SAP', mark('SAP'), 'Sponsor of the RAG-a-thon', '/events/ragathon-1.jpg'],
+  ['Trae', mark('Trae'), 'Zero Limits Hackathon', LAB + 'code-craft-ai-x-dev-hackathon'],
 ];
 
-/** One slow line of names that never ends. It stops under the mouse and for the keyboard, and stands still for people who want no motion */
+const LINES = [NAMES.slice(0, 15), NAMES.slice(15)];
+
+/** Two slow lines of names that never end, one to the left and one to the right. A line stops under the mouse and for the keyboard, and both stand still for people who want no motion */
 const Names = () => (
   <section aria-labelledby="names-title" className="names border-y border-border bg-card/30 py-7">
     <h2 id="names-title" className="px-4 text-center text-base text-muted-foreground">Names from the hackathons, contests and competitions I took part in</h2>
-    <div className="names-window mt-5 overflow-hidden">
-      <div className="names-line flex w-max">
-        {[0, 1].map(copy => (
-          <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex shrink-0">
-            {NAMES.map(([name, logo, what, href]) => (
-              <li key={name}><a href={href} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined} className="group mx-6 sm:mx-8 flex min-h-[48px] items-center gap-3 text-muted-foreground transition-colors duration-500 hover:text-foreground">
-                <span aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:scale-110">{logo}</span>
-                <span className="whitespace-nowrap"><span className="block text-lg leading-tight text-foreground">{name}</span><span className="block text-xs">{what}</span></span>
-              </a></li>
+    <div className="mt-5 space-y-3">
+      {LINES.map((names, i) => (
+        <div key={i} className="names-window overflow-hidden">
+          <div className={`names-line flex w-max ${i ? 'names-back' : ''}`}>
+            {[0, 1].map(copy => (
+              <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex shrink-0">
+                {names.map(([name, logo, what, href]) => (
+                  <li key={name}><a href={href} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined} className="group mx-6 sm:mx-8 flex min-h-[48px] items-center gap-3 text-muted-foreground transition-colors duration-500 hover:text-foreground">
+                    <span aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:scale-110">{logo}</span>
+                    <span className="whitespace-nowrap"><span className="block text-lg leading-tight text-foreground">{name}</span><span className="block text-xs">{what}</span></span>
+                  </a></li>
+                ))}
+              </ul>
             ))}
-          </ul>
-        ))}
-      </div>
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 );

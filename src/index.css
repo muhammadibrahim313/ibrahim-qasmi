@@ -388,7 +388,7 @@ a:hover>.grow-line,button:hover>.grow-line,.group:hover>p>.grow-line{background-
 
 /* The running names (src/components/Names.tsx) */
 .names-window{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.names-line{animation:names 110s linear infinite}
+.names-line{animation:names 85s linear infinite}.names-back{animation-direction:reverse}
 .names-window:hover .names-line,.names-window:focus-within .names-line{animation-play-state:paused}
 @keyframes names{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.names-window{-webkit-mask-image:none;mask-image:none}.names-line{animation:none;width:auto}.names-line ul{flex-wrap:wrap;justify-content:center;flex-shrink:1}.names-line ul+ul{display:none}}
