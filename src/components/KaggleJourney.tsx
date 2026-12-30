@@ -9,14 +9,14 @@ import grandmaster2 from '@/assets/journey/2024-05-07.webp';
 import grandmaster3 from '@/assets/journey/2024-05-30.webp';
 import first from '@/assets/journey/2026-06-04.webp';
 
-type Step = { title: string; mark: string; label: string; short: string; date: string; pictures: [src: string, text: string][]; ranks: string[]; words: string; post?: string };
+type Step = { title: string; mark: string; label: string; short: string; date: string; pictures: [src: string, text: string][]; ranks: string[]; words: string; own?: true; post?: string };
 
 const POST = 'https://www.linkedin.com/posts/ibrahimqasmi313_';
-// The ranks are on the pictures. A step with a LinkedIn post has its date and a sentence from it. The two before that come from my own screenshots (public/journey), named by their day.
+// The ranks are on the pictures. A step with a LinkedIn post has its date and a sentence from it (own: the words are not from the post). The pictures before April 2024 come from my own screenshots (public/journey), named by their day.
 const steps: Step[] = [
   { title: 'Beginner', mark: '', label: 'Beginner', short: '2023', date: '2023, how it began', pictures: [], ranks: ['Not ranked yet'], words: 'I was curious about improving my skills. That’s when I discovered Kaggle and published my first notebook (which took 2 days because I was new to it!).', post: POST + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
   { title: '2× Expert', mark: '2×', label: 'Expert', short: '10 Feb 2024', date: '10 February 2024', pictures: [['/journey/2024-02-10.webp', '10 February 2024'], ['/journey/2024-02-01.webp', '1 February 2024: top 6% in a competition with 3,632 teams'], ['/journey/2024-03-03.webp', '3 March 2024: 383rd in notebooks, and my first gold medal for a notebook']], ranks: ['Notebooks 768th of 328,289', 'Discussions 1,321st of 383,344'], words: 'My first two titles, for notebooks and for discussions. My notebook Decoding Customer Dynamics had 77 votes.' },
-  { title: 'Notebooks Master', mark: '1×', label: 'Master', short: '9 Mar', date: '9 March 2024', pictures: [['/journey/2024-03-09.webp', '9 March 2024'], ['/journey/2024-03-15.webp', '15 March 2024: 199th in notebooks'], ['/journey/2024-03-15-streak.webp', '15 March 2024: 60 days on Kaggle without a break']], ranks: ['Notebooks 311th of 55,997'], words: 'Six days later I was 199th. By then I had opened Kaggle 60 days in a row.' },
+  { title: 'Notebooks Master', mark: '1×', label: 'Master', short: '9 Mar', date: '9 March 2024', pictures: [['/journey/2024-03-09.webp', '9 March 2024'], ['/journey/2024-03-15.webp', '15 March 2024: 199th in notebooks'], ['/journey/2024-03-15-streak.webp', '15 March 2024: 60 days on Kaggle without a break']], ranks: ['Notebooks 311th of 55,997'], words: 'Six days later I was 199th. By then I had opened Kaggle 60 days in a row.', own: true, post: 'https://www.linkedin.com/feed/update/urn:li:share:7172026398709170176/' },
   { title: '2× Master', mark: '2×', label: 'Master', short: '21 Apr', date: '21 April 2024', pictures: [[master2, '21 April 2024'], [expert, '10 April 2024: Datasets Expert, 392nd of 15,323'], ['/journey/2024-04-20.webp', '20 April 2024: the email from Kaggle']], ranks: ['Datasets 160th of 15,395', 'Notebooks 40th of 58,208'], words: 'From learning new skills to overcoming challenges, every step of the way has been made possible by the collective knowledge and encouragement of this amazing community!', post: POST + '2xmaster-share-7187654986653175809-OJ8o/' },
   { title: '3× Master', mark: '3×', label: 'Master', short: '26 Apr', date: '26 April 2024', pictures: [[master3, '26 April 2024'], ['/journey/2024-04-21-discussions.webp', '21 April 2024: 44th in discussions, still an Expert']], ranks: ['Datasets 97th', 'Notebooks 32nd', 'Discussions 32nd'], words: 'I’m thrilled to have been a part of this journey and can’t wait to see what the future holds! (GM)', post: POST + '3x-share-7189575829926924290-SKzj/' },
   { title: 'Grandmaster', mark: '1×', label: 'Grandmaster', short: '1 May', date: '1 May 2024', pictures: [[grandmaster, '1 May 2024']], ranks: ['Discussions 25th of 30,458'], words: 'I’m grateful for the exceptional support and mentorship from the Kaggle community, and the comprehensive 6-month AI and Data Science course by Dr. Muhammad Aammar Tufail that helped me excel.', post: POST + 'grandmaster-kagglegrandmaster-ai-share-7191536475446927360-XBEZ/' },
@@ -117,7 +117,7 @@ const KaggleJourney = () => {
             <ul className="flex flex-wrap gap-2 mt-3">
               {step.ranks.map((r) => <li key={r} className="text-xs rounded-full bg-muted px-3 py-1 text-foreground">{r}</li>)}
             </ul>
-            <p className="text-muted-foreground mt-4 min-h-[9rem] sm:min-h-[6rem]">{step.post ? `“${step.words}”` : step.words}</p>
+            <p className="text-muted-foreground mt-4 min-h-[9rem] sm:min-h-[6rem]">{step.post && !step.own ? `“${step.words}”` : step.words}</p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 mt-5">
             {step.post ? <a href={step.post} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline">
