@@ -2,9 +2,10 @@ import MoreList from '@/components/MoreList';
 import SiteLink from '@/components/SiteLink';
 import bluWhale from '@/assets/companies/blu-whale-studios.webp';
 import grinda from '@/assets/companies/grinda.webp';
+import eminent from '@/assets/companies/eminent.webp';
 
 // The logos are the ones on the companies' own websites
-const LOGO: Record<string, string> = { 'Blu Whale Studios': bluWhale, 'Grinda.ai': grinda };
+const LOGO: Record<string, string> = { 'Blu Whale Studios': bluWhale, 'Grinda.ai': grinda, 'Eminent Enterprise Pakistan': eminent };
 const Experience = () => {
   const experiences = [
     {
