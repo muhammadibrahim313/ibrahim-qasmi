@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Star, Quote, ChevronLeft, ChevronRight, Calendar as CalendarIcon } from 'lucide-react';
+import { Coffee, Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -141,9 +141,9 @@ const Testimonials = () => {
           {/* CTA Button */}
           <div className="text-center mt-7">
             <Button asChild size="lg" className="h-12 bg-primary hover:bg-primary/90 text-primary-foreground neon-glow hover:scale-105 transition-all duration-300">
-              <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer">
-                <CalendarIcon className="mr-2 h-5 w-5" />
-                Book Your Session
+              <a href="https://topmate.io/ibrahim_qasmi/1438919" target="_blank" rel="noopener noreferrer">
+                <Coffee className="mr-2 h-5 w-5" />
+                Chai with Ibrahim
               </a>
             </Button>
             <p className="mt-5 text-muted-foreground">
