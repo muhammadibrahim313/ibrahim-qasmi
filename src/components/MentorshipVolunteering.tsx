@@ -200,7 +200,7 @@ const MentorshipVolunteering = () => {
         <h3 className="sub mb-6">One to One, and Volunteer Work</h3>
         <div className="grid md:grid-cols-2 gap-4">
           {[
-            { title: 'Mentoring on Topmate', logo: topmateLogo, role: 'Top 0.1% mentor', text: 'You bring the question, we solve it together: Kaggle, careers, hackathons and interviews.', label: 'Book a session', href: 'https://topmate.io/ibrahim_qasmi' },
+            { title: 'Mentoring on Topmate', logo: topmateLogo, role: 'Top 0.1% mentor, 281 bookings, rated 4.9 of 5', text: 'You bring the question, we solve it together: Kaggle, careers, hackathons and interviews.', label: 'Book a session', href: 'https://topmate.io/ibrahim_qasmi' },
             { title: 'DataKind, Financial Inclusion DataKit', logo: dataKindLogo, role: 'Data science volunteer, March and April 2025', text: 'I analysed data about economic opportunity, to help bring financial services to people who are left out.', label: 'Certificate', href: '/certificates/datakind.jpg' },
           ].map(b => (
             <article key={b.title} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card">
