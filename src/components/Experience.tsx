@@ -72,7 +72,7 @@ const Experience = () => {
             </p>
           </div>
 
-          <div className="max-w-6xl mx-auto space-y-4">
+          <div className="space-y-4">
             {experiences.slice(0, 1).map(job => (
               <article key={job.company} className="grid lg:grid-cols-[1fr_1.15fr] gap-x-12 gap-y-6 rounded-xl border border-border bg-card/50 p-6 sm:p-9 hover:border-primary transition-colors duration-500">
                 <div>
