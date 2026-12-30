@@ -57,12 +57,12 @@ const Achievements = () => {
 
   // The picture shows what we built. A click opens the proof: the certificate or the announcement
   const hackathonWins: { title: string; result: string; built: string; text: string; image: string; proof: string; big?: boolean }[] = [
-    { title: 'Cursor × Replit Hackathon', result: '1st of 100+ teams', built: 'PeriodCare', text: '800+ people took part. We built a tracker for the cycle that gives personal health advice.', image: periodCare, proof: hackathonGoldImage, big: true },
-    { title: 'AIstronauts: Space Agents', result: '2nd of 120+ teams', built: 'Humans to Mars', text: 'AI agents that plan a life on Mars. 1,000+ people took part.', image: humansToMars, proof: aiAstronatImage },
+    { title: 'Cursor × Replit Hackathon', result: '1st of 109 teams', built: 'PeriodCare', text: '836 people took part. We built a tracker for the cycle that gives personal health advice.', image: periodCare, proof: hackathonGoldImage, big: true },
+    { title: 'AIstronauts: Space Agents', result: '2nd of 126 teams', built: 'Humans to Mars', text: 'AI agents that plan a life on Mars. 1,056 people took part.', image: humansToMars, proof: aiAstronatImage },
     { title: 'WordSprint', result: '2nd place', built: 'WordSprint plugin', text: 'A WordPress plugin that shows a maintenance notice, page by page.', image: wordSprint, proof: wordSprintImage },
     { title: 'Women’s Health Hackathon', result: '2nd place', built: 'HerPeriod', text: 'The organisers wrote: “Impressed us with their understanding and efforts of breaking period stigma.”', image: womensHealthImage, proof: '/certificates/womens-health-result.jpg' },
-    { title: 'Co-Creating with GPT-5', result: 'Most liked post', built: 'Aurora AI', text: '780+ teams and 3,700+ people took part.', image: aurora, proof: gpt5HackImage },
-    { title: 'Aria & Allegro Hackathon', result: 'Top 6 of 60+ teams', built: 'Pulse & Prism', text: 'It turns a few words into a video: a poem, a voice and the pictures.', image: pulsePrism, proof: top6HackImage },
+    { title: 'Co-Creating with GPT-5', result: 'Most liked post', built: 'Aurora AI', text: '785 teams and 3,736 people took part.', image: aurora, proof: gpt5HackImage },
+    { title: 'Aria & Allegro Hackathon', result: 'Top 6 of 63 teams', built: 'Pulse & Prism', text: 'It turns a few words into a video: a poem, a voice and the pictures.', image: pulsePrism, proof: top6HackImage },
     { title: 'Generative AI Hackathon, Pak Angels', result: '1st at ULEFUSA, 2nd overall', built: 'Dr. Well', text: 'A health dashboard with AI advice. Run by Pak Angels, iCodeGuru and ASPIRE Pakistan.', image: drWell, proof: nationalHackImage, big: true },
   ];
 
