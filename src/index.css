@@ -378,9 +378,6 @@ main article.note{transition-property:transform,rotate,border-color!important}
 .grow-line{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .5s cubic-bezier(.22,1,.36,1)}
 a:hover>.grow-line,button:hover>.grow-line,.group:hover>p>.grow-line{background-size:100% 1.5px}
 
-/* Wide hackathon boxes: the picture fades into the soft copy behind it (it is 16:9, so its edges are known) */
-@media (min-width:640px){.soft-edges{height:auto;aspect-ratio:16/9;position:absolute;inset:0;margin:auto;-webkit-mask:linear-gradient(transparent,#000 14% 86%,transparent);mask:linear-gradient(transparent,#000 14% 86%,transparent)}}
-
 /* The heading of a part inside a section */
 .sub{font-size:1.75rem;line-height:1.2;color:hsl(var(--foreground))}
 @media (min-width:640px){.sub{font-size:2.2rem}}

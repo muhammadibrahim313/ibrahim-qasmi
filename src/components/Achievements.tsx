@@ -37,6 +37,8 @@ import forgeryDetectionImage from '@/assets/kaggle-forgery-detection.jpeg';
 import deepPastImage from '@/assets/kaggle-competitions/deep-past.jpg';
 
 
+const LABLAB = 'https://lablab.build/ai-hackathons/';
+
 const Achievements = () => {
   const majorAchievements = [
     {
@@ -56,14 +58,14 @@ const Achievements = () => {
   ];
 
   // The picture shows what we built. A click opens the proof: the certificate or the announcement
-  const hackathonWins: { title: string; result: string; built: string; text: string; image: string; proof: string; big?: boolean }[] = [
-    { title: 'Cursor × Replit Hackathon', result: '1st of 109 teams', built: 'PeriodCare', text: '836 people took part. We built a tracker for the cycle that gives personal health advice.', image: periodCare, proof: hackathonGoldImage, big: true },
-    { title: 'AIstronauts: Space Agents', result: '2nd of 126 teams', built: 'Humans to Mars', text: 'AI agents that plan a life on Mars. 1,056 people took part.', image: humansToMars, proof: aiAstronatImage },
+  const hackathonWins: { title: string; result: string; built: string; text: string; image: string; proof: string; event?: string }[] = [
+    { title: 'Cursor × Replit Hackathon', result: '1st of 109 teams', built: 'PeriodCare', text: '836 people took part. We built a tracker for the cycle that gives personal health advice.', image: periodCare, proof: hackathonGoldImage, event: LABLAB + 'replit-and-cursor-hackathon' },
+    { title: 'AIstronauts: Space Agents', result: '2nd of 126 teams', built: 'Humans to Mars', text: 'AI agents that plan a life on Mars. 1,056 people took part.', image: humansToMars, proof: aiAstronatImage, event: LABLAB + 'aistronauts-space-agents-on-a-mission' },
     { title: 'WordSprint', result: '2nd place', built: 'WordSprint plugin', text: 'A WordPress plugin that shows a maintenance notice, page by page.', image: wordSprint, proof: wordSprintImage },
     { title: 'Women’s Health Hackathon', result: '2nd place', built: 'HerPeriod', text: 'The organisers wrote: “Impressed us with their understanding and efforts of breaking period stigma.”', image: womensHealthImage, proof: '/certificates/womens-health-result.jpg' },
-    { title: 'Co-Creating with GPT-5', result: 'Most liked post', built: 'Aurora AI', text: '785 teams and 3,736 people took part.', image: aurora, proof: gpt5HackImage },
-    { title: 'Aria & Allegro Hackathon', result: 'Top 6 of 63 teams', built: 'Pulse & Prism', text: 'It turns a few words into a video: a poem, a voice and the pictures.', image: pulsePrism, proof: top6HackImage },
-    { title: 'Generative AI Hackathon, Pak Angels', result: '1st at ULEFUSA, 2nd overall', built: 'Dr. Well', text: 'A health dashboard with AI advice. Run by Pak Angels, iCodeGuru and ASPIRE Pakistan.', image: drWell, proof: nationalHackImage, big: true },
+    { title: 'Co-Creating with GPT-5', result: 'Most liked post', built: 'Aurora AI', text: '785 teams and 3,736 people took part.', image: aurora, proof: gpt5HackImage, event: LABLAB + 'co-creating-with-gpt-5' },
+    { title: 'Aria & Allegro Hackathon', result: 'Top 6 of 63 teams', built: 'Pulse & Prism', text: 'It turns a few words into a video: a poem, a voice and the pictures.', image: pulsePrism, proof: top6HackImage, event: LABLAB + 'aria-multimodal-hackathon' },
+    { title: 'Generative AI Hackathon, Pak Angels', result: '1st at ULEFUSA, 2nd overall', built: 'Dr. Well', text: 'A health dashboard with AI advice. Run by Pak Angels, iCodeGuru and ASPIRE Pakistan.', image: drWell, proof: nationalHackImage },
   ];
 
   const contests: { title: string; result: string; detail: string; image: string; links: [string, string][] }[] = [
@@ -255,27 +257,28 @@ const Achievements = () => {
             Hackathon Victories (7× International Winner)
           </h3>
           <p className="mb-7 text-muted-foreground">Seven projects we built. A click opens the certificate or the announcement.</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {hackathonWins.map((win, index) => (
-              <article key={win.title} className={`group relative overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card focus-within:border-primary ${win.big
-                ? index === 0
-                  ? 'grid sm:col-span-2 sm:grid-cols-[58fr_42fr]'
-                  : 'flex flex-col lg:col-span-2 lg:grid lg:grid-cols-[58fr_42fr]'
-                : 'flex flex-col'}`}>
-                {/* The whole picture. In the wide boxes a soft copy of it fills the space above and below */}
-                <div className={`relative w-full overflow-hidden bg-[#171615] ${win.big ? (index === 0 ? 'aspect-video sm:aspect-auto sm:h-full' : 'aspect-video lg:aspect-auto lg:h-full') : 'aspect-video'}`}>
-                  {win.big && <img src={win.image} alt="" loading="lazy" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl" />}
-                  <img src={win.image} alt="" loading="lazy" className={`relative block h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] ${win.big ? 'soft-edges' : ''}`} />
-                </div>
-                <div className={`flex flex-1 flex-col items-start p-5 ${win.big ? 'justify-center lg:p-7' : ''}`}>
-                  <span className="mb-2 text-sm font-semibold text-primary">{win.result}</span>
-                  <h4 className={`leading-snug text-foreground text-xl ${win.big ? 'lg:text-2xl' : ''}`}>
-                    <CardLink href={win.proof} label={`${win.title}, view result`}>{win.title}</CardLink>
-                  </h4>
-                  <p className="mt-2 mb-4 text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">{win.built}.</span> {win.text}</p>
-                  <span aria-hidden="true" className={`${win.big ? '' : 'mt-auto'} inline-flex items-center gap-2.5 text-sm font-semibold text-primary`}>View result <Go /></span>
-                </div>
-              </article>
+          {/* Laptop: two boxes, three, two, so that every row is full. The outer rows have one wider box. On a tablet all of them stand in pairs */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:block lg:space-y-4">
+            {[[0, 2, 'lg:grid-cols-[55fr_45fr]'], [2, 5, 'lg:grid-cols-3'], [5, 7, 'lg:grid-cols-[45fr_55fr]']].map(([from, to, columns]) => (
+              <div key={columns} className={`contents lg:grid lg:gap-4 ${columns}`}>
+                {hackathonWins.slice(+from, +to).map((win, i) => (
+                  <article key={win.title} className={`group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card focus-within:border-primary ${+from + i === 6 ? 'sm:max-lg:col-span-2' : ''}`}>
+                    <div className={`overflow-hidden bg-[#171615] aspect-video ${from === 2 ? '' : 'lg:aspect-auto lg:h-[17rem]'} ${+from + i === 6 ? 'sm:aspect-auto sm:h-[17rem]' : ''}`}>
+                      <img src={win.image} alt="" loading="lazy" className="block h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <span className="text-sm font-semibold text-primary">{win.result}</span>
+                      <h4 className="mt-1 text-xl leading-snug text-foreground"><CardLink href={win.proof} label={`${win.title}, see the proof`}>{win.title}</CardLink></h4>
+                      <p className="mt-1.5 mb-3 text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">{win.built}.</span> {win.text}</p>
+                      <p className="mt-auto flex items-center gap-6 min-h-[44px] text-sm font-semibold text-primary">
+                        <span aria-hidden="true" className="grow-line">See the proof</span>
+                        {win.event && <a href={win.event} target="_blank" rel="noopener noreferrer" aria-label={`Event page of ${win.title}`} className="relative z-10 inline-flex items-center min-h-[44px]"><span className="grow-line">Event page</span></a>}
+                        <span className="ml-auto"><Go /></span>
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
             ))}
           </div>
         </div>
