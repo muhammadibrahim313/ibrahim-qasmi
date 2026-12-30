@@ -1,5 +1,5 @@
 import { FormEvent, ReactNode, useState } from 'react';
-import { Calendar, Check, Copy, Send } from 'lucide-react';
+import { Coffee, Check, Copy, Send } from 'lucide-react';
 import { field } from '@/components/field';
 import Thanks from '@/components/Thanks';
 
@@ -39,7 +39,7 @@ const Contact = ({ topic, questions, children, title = 'Have a Question or an Id
               <a href={`mailto:${EMAIL}`} className="py-2 hover:text-primary">{EMAIL}</a>
               <button type="button" onClick={copy} aria-label="Copy the email address" className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}<span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span></button>
             </p>
-            {!questions && <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] mt-4 px-5 rounded-lg border border-border text-foreground font-semibold hover:border-primary hover:text-primary transition-colors"><Calendar className="h-5 w-5" /> Book a session</a>}
+            {!questions && <a href="https://topmate.io/ibrahim_qasmi/1438919" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] mt-4 px-5 rounded-lg border border-border text-foreground font-semibold hover:border-primary hover:text-primary transition-colors"><Coffee className="h-5 w-5" /> Chai with Ibrahim, a free 23-minute call</a>}
           </div>
         </div>
 
