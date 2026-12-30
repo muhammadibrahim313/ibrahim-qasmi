@@ -8,7 +8,7 @@ import { YEARS } from '@/data/news';
 
 const NewsPage = () => {
   const [newest, setNewest] = useState(true);
-  useEffect(() => { document.title = 'My Story | Ibrahim Qasmi'; }, []);
+  useEffect(() => { document.title = 'News | Ibrahim Qasmi'; }, []);
   const years = YEARS;
   const order = <T,>(list: T[]) => (newest ? [...list].reverse() : list);
 
@@ -22,8 +22,8 @@ const NewsPage = () => {
 
         <header className="mt-14 sm:mt-20 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h1 className="text-4xl sm:text-6xl text-foreground">My Story</h1>
-            <p className="text-lg text-muted-foreground pt-4">From my first notebook to number one in the world.</p>
+            <h1 className="text-4xl sm:text-6xl text-foreground">News</h1>
+            <p className="text-lg text-muted-foreground pt-4">What happened, year by year. Every line has a link.</p>
           </div>
           <div role="group" aria-label="Order" className="inline-flex rounded-full border border-border p-1">
             {[true, false].map(v => <button key={String(v)} type="button" aria-pressed={newest === v} onClick={() => setNewest(v)} className={`min-h-[44px] px-5 rounded-full text-sm font-semibold transition-colors duration-300 ${newest === v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}>{v ? 'Newest first' : 'From the start'}</button>)}
@@ -35,7 +35,6 @@ const NewsPage = () => {
           return (
             <section key={y.year} aria-labelledby={`y${y.year}`} className="mt-16 sm:mt-20">
               <h2 id={`y${y.year}`} className="flex flex-wrap items-baseline gap-x-5 text-foreground"><span className="text-5xl sm:text-6xl">{y.year}</span><span className="text-2xl sm:text-3xl">{y.title}</span></h2>
-              {y.story && <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{y.story}</p>}
               {/* One line from month to month. The big moments have a full dot and larger letters */}
               <ol className="relative mt-8 ml-[7px] border-l border-border">
                 {list.map((n, i) => (

@@ -6,17 +6,17 @@ import newyork from '@/assets/newyork.jpg';
  *   text  only for the big moments: they are written larger
  */
 export type NewsItem = { d: string; t: string; u: string; text?: string };
-export type Year = { year: string; title: string; story?: string; list: NewsItem[] };
+export type Year = { year: string; title: string; list: NewsItem[] };
 
 const LINKEDIN = 'https://www.linkedin.com/posts/ibrahimqasmi313_', PROOF = 'https://research.ibrahimqasmi.com/assets/', KAGGLE = 'https://kaggle.ibrahimqasmi.com/';
 
 export const YEARS: Year[] = [
-  { year: '2023', title: 'How it began', story: 'I was studying IT in Sahiwal, and I was curious. I learned data science from videos. Then I found Kaggle. My first notebook took me two days, and I still remember it.', list: [
+  { year: '2023', title: 'How it began', list: [
     { d: '', t: 'I started to learn data science with Codanics', u: 'https://www.youtube.com/@Codanics' },
     { d: '', t: 'I learned more with CampusX', u: 'https://www.youtube.com/@campusx-official' },
     { d: '', t: 'I joined Kaggle and published my first notebook. See the LinkedIn post where I wrote about it', u: LINKEDIN + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
   ] },
-  { year: '2024', title: 'From beginner to Grandmaster', story: 'In February I got my first two Expert titles. In March I was a Master, and at the end of May I had three Grandmaster titles. Then I wanted to build things, so I went to my first hackathons.', list: [
+  { year: '2024', title: 'From beginner to Grandmaster', list: [
     { d: 'January', t: 'My first job with data: health data analyst at Eminent Enterprise', u: 'https://www.linkedin.com/company/eminent-enterprise-pakistan/' },
     { d: 'February', t: 'My first two Kaggle titles: Expert in notebooks and in discussions', u: '/journey/2024-02-10.webp' },
     { d: 'March', t: 'Notebooks Master', text: 'I started as number 311 of 55,997. Six days later I was 199th, after 60 days in a row on Kaggle.', u: 'https://www.linkedin.com/feed/update/urn:li:share:7172026398709170176/' },
@@ -35,7 +35,7 @@ export const YEARS: Year[] = [
     { d: 'December', t: '22nd in the world at Advent of Code', text: '25 days of puzzles. On the overall leaderboard I was 22nd, and second from Pakistan.', u: 'https://adventofcode.com/2024/leaderboard' },
     { d: 'December', t: 'I taught four workshops for people who start with data science', u: 'https://github.com/muhammadibrahim313/Start-Your-Data-Science-Journey' },
   ] },
-  { year: '2025', title: 'Hackathons, teaching and Times Square', story: 'A year of teams. We built through the night, I taught my own classes, and in August my face was on a billboard in New York.', list: [
+  { year: '2025', title: 'Hackathons, teaching and Times Square', list: [
     { d: 'January', t: '65th at the MIT Informatics Tournament, of 500+ teams', u: PROOF + 'proof-10.jpg' },
     { d: 'February', t: 'Second place at AIstronauts, of 126 teams, with Humans to Mars', u: LINKEDIN + 'what-if-anyone-could-explore-mars-using-ai-share-7297660726217699328-uwl6/' },
     { d: 'February', t: 'First at ULEFUSA and second overall at the Generative AI Hackathon of Pak Angels, with Dr. Well', u: LINKEDIN + 'generativeai-healthcaretech-aihackathon-ugcPost-7304962276833333248-7aXh/' },
@@ -55,7 +55,7 @@ export const YEARS: Year[] = [
     { d: 'November', t: '20th of 3,724 teams in Predicting Loan Payback on Kaggle', u: KAGGLE + 'competitions/playground-series-s5e11' },
     { d: 'December', t: '100 days of showing up on Kaggle', u: 'https://www.linkedin.com/feed/update/urn:li:share:7409583400036270082/' },
   ] },
-  { year: '2026', title: 'Research, and number one in the world', story: 'A first place on Kaggle became a paper, and the paper came out in Scientific Reports. In between, my datasets reached number one in the world.', list: [
+  { year: '2026', title: 'Research, and number one in the world', list: [
     { d: 'January', t: 'First place on Kaggle, of 164 teams', text: 'The Social Media Extremism Detection Challenge. Our paper began here.', u: KAGGLE + 'competitions/social-media-extremism-detection-challenge' },
     { d: 'January', t: 'Empty Jar, my small app for the good moments of a year', u: 'https://empty-jar.ibrahimqasmi.com/' },
     { d: 'January', t: 'Silver medal in CSIRO Image2Biomass, 33rd of 3,802 teams', u: KAGGLE + 'competitions/csiro-biomass' },
@@ -83,5 +83,6 @@ export const YEARS: Year[] = [
     { d: 'December', t: 'I taught Python for BioSkillz: pandas, Git and GitHub', u: 'https://www.linkedin.com/feed/update/urn:li:share:7536598957431558144/' },
     { d: 'December', t: 'I am one of the judges of the Teens in AI Global Challenge 2027', u: 'https://teens-in-ai.devpost.com/' },
     { d: 'December', t: 'This website is new, and it has a page with my services', u: '/services' },
+    { d: 'December', t: 'Chai with Ibrahim: a free call of 23 minutes, for any question', u: 'https://topmate.io/ibrahim_qasmi/1438919' },
   ] },
 ];
