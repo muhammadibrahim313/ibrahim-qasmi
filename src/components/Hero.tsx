@@ -1,5 +1,5 @@
 import { THOUGHTS } from '@/data/thoughts';
-import { FileText, Calendar, MapPin } from 'lucide-react';
+import { FileText, Coffee, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AnimatedGridBackground from './AnimatedGridBackground';
 import profileImage from '@/assets/profile-image.png';
@@ -53,9 +53,9 @@ const Hero = () => {
             {/* Call to Action */}
             <div className="flex flex-col sm:flex-row gap-4 items-start slide-up">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground neon-glow transition-all duration-300 hover:scale-105">
-                <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer" aria-label="Book a session with Ibrahim on Topmate">
-                  <Calendar className="mr-2 h-5 w-5" />
-                  Book a Session
+                <a href="https://topmate.io/ibrahim_qasmi/1438919" target="_blank" rel="noopener noreferrer" aria-label="Chai with Ibrahim, book a free 23-minute call on Topmate" title="A free 23-minute call">
+                  <Coffee className="mr-2 h-5 w-5" />
+                  Chai with Ibrahim
                 </a>
               </Button>
               
