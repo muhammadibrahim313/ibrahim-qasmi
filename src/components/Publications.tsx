@@ -17,7 +17,7 @@ const PREPRINTS: { icon: LucideIcon; question: string; title: string; at: string
 const Publications = () => (
   <section id="publications" className="section-padding bg-card/30">
     <div className="container-custom">
-      <div className="max-w-6xl mx-auto">
+      <div>
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl text-foreground mb-4">Research Papers</h2>
           <p className="text-muted-foreground text-lg">Every paper starts with one question.</p>
@@ -34,7 +34,7 @@ const Publications = () => (
           <div className="aspect-[16/9] md:aspect-auto md:min-h-[21rem] overflow-hidden"><img src={phone} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
         </article>
 
-        <h3 className="text-2xl text-foreground mt-10 mb-4">Preprints</h3>
+        <h3 className="sub mt-12 mb-5">Preprints</h3>
         <ul className="space-y-3">
           {PREPRINTS.map(({ icon: Icon, question, title, at, date, link }) => (
             <li key={link} className="group relative flex items-center gap-4 sm:gap-5 rounded-lg border border-border bg-card/50 px-4 sm:px-5 py-4 hover:border-primary hover:bg-card transition-colors duration-300">
