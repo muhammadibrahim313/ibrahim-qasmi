@@ -8,6 +8,8 @@ const FACTS: [string, string, string][] = [
   ['3×', 'Kaggle Grandmaster', '#kaggle-journey'],
   ['#1', 'In the world, Kaggle Datasets', '#kaggle-journey'],
   ['7×', 'Hackathon Winner', '#hackathon-wins'],
+  ['9×', 'Hackathon Judge', '#community-leadership'],
+  ['3×', 'Competition Host', '#community-leadership'],
   ['50+', 'Hackathons and competitions', '#hackathons'],
   ['100+', 'AI Projects', '#projects'],
   ['500+', 'Mentorship Hours', '#mentorship'],
@@ -39,7 +41,7 @@ const About = () => {
           {time === 1 && (
             <div className="grid md:grid-cols-3 gap-8 text-base leading-relaxed text-muted-foreground">
               <p>At 19, I became Pakistan's youngest and first-ever 3× Kaggle Grandmaster, and in June 2026 my datasets ranked <span className="text-primary font-semibold">#1 in the world</span>. I've entered 50+ hackathons and competitions, won several of them, and I judge, host and organize AI events.</p>
-              <p>I've participated in prestigious coding competitions including UC Berkeley CALICO, Meta Hacker Cup, Advent of Code, MIT Winter Informatics, and Harvard CS50. I work across the full AI stack—from classical ML and deep learning to modern LLMs, RAG systems, and agentic AI.</p>
+              <p>I've participated in prestigious coding competitions including UC Berkeley CALICO, Meta Hacker Cup, MIT Winter Informatics and Harvard CS50, and in Advent of Code 2024 I was <span className="text-primary font-semibold">22nd in the world</span>. I work across the full AI stack—from classical ML and deep learning to modern LLMs, RAG systems, and agentic AI.</p>
               <p>Currently, I'm a full-time Data Scientist at Blu Whale Studios (US-based startup). When I'm not coding, I'm teaching the next generation of AI engineers who want to become well-rounded data scientists, not just prompt engineers.</p>
             </div>
           )}
@@ -54,7 +56,7 @@ const About = () => {
           )}
         </div>
 
-        <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
           {FACTS.map(([number, label, to]) => (
             <a key={label} href={to} className="group relative rounded-lg border border-border bg-card/60 p-4 hover:border-primary hover:-translate-y-1 transition-[transform,border-color] duration-500 ease-out">
               <span className="absolute right-2.5 top-2.5"><Go /></span>
