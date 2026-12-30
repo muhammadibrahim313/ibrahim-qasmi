@@ -50,7 +50,7 @@ const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-s
 
 const RecordedClasses = () => (
   <div className="mb-12 sm:mb-16">
-    <h3 className="text-2xl font-bold mb-3">Watch My Lectures</h3>
+    <h3 className="sub mb-3">Watch My Lectures</h3>
     <p className="text-muted-foreground mb-8 max-w-3xl">Classes from Pakistan's national Generative AI courses, taught with Hassan Mehmood.</p>
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
       {classes.map((c) => (

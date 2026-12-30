@@ -57,7 +57,7 @@ const KaggleJourney = () => {
 
   return (
     <div id="kaggle-journey" className="mb-16 scroll-mt-24">
-      <h3 className="text-2xl font-bold mb-3 flex items-center gap-3">
+      <h3 className="sub mb-3 flex items-center gap-3">
         <TrendingUp className="h-6 w-6 text-primary shrink-0" />
         My Kaggle Journey: From Not Even Ranked to Number One in the World
       </h3>

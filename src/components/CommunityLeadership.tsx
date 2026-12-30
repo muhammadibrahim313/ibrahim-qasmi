@@ -61,7 +61,7 @@ const CommunityLeadership = () => {
 
         {GROUPS.map(({ title, list }) => (
           <div key={title} className="mb-10">
-            <h3 className="text-2xl font-bold mb-4">{title}</h3>
+            <h3 className="sub mb-5">{title}</h3>
             <Boxes list={list} />
           </div>
         ))}

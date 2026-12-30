@@ -129,7 +129,7 @@ const MentorshipVolunteering = () => {
           { name: 'Talks, Research and IELTS', list: mentorshipActivities.filter((a) => a.organization !== 'I Code Guru') },
         ].map((group) => (
           <div key={group.name} className="mb-12 sm:mb-16">
-            <h3 className="text-2xl font-bold mb-6">{group.name}</h3>
+            <h3 className="sub mb-6">{group.name}</h3>
             <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${group.list.length === 4 ? '' : 'lg:grid-cols-3'}`}>
               {group.list.map((activity) => (
                 <article key={activity.title} className="group relative flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary hover:bg-card transition-colors duration-300">
@@ -149,7 +149,7 @@ const MentorshipVolunteering = () => {
 
         <RecordedClasses />
 
-        <h3 className="text-2xl mb-6">One to One, and Volunteer Work</h3>
+        <h3 className="sub mb-6">One to One, and Volunteer Work</h3>
         <div className="grid md:grid-cols-2 gap-4">
           {[
             { title: 'Mentoring on Topmate', role: 'Top 0.1% mentor', text: 'You bring the question, we solve it together: Kaggle, careers, hackathons and interviews.', label: 'Book a session', href: 'https://topmate.io/ibrahim_qasmi' },
