@@ -25,7 +25,8 @@ const Contact = () => {
 
   return (
     <section id="contact" className="section-padding">
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-x-14 gap-y-10 rounded-2xl border border-border bg-card/60 px-5 py-9 sm:p-12">
+      <div className="container-custom">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-x-14 gap-y-10 rounded-2xl border border-border bg-card/60 px-5 py-9 sm:p-12">
         <div className="flex flex-col">
           <h2 className="text-3xl md:text-4xl !leading-[1.12] text-foreground">Have a Question or an Idea?</h2>
           <p className="text-muted-foreground text-lg pt-4">Research, work, a talk, or just something you want to ask. Write to me here, I read every message.</p>
@@ -55,6 +56,7 @@ const Contact = () => {
             </div>
           </form>
         )}
+      </div>
       </div>
     </section>
   );
