@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Check } from 'lucide-react';
 import Contact from '@/components/Contact';
 import Go from '@/components/Go';
 import ImageViewer from '@/components/ImageViewer';
@@ -7,7 +7,7 @@ import ModeSwitch from '@/components/ModeSwitch';
 import { SERVICES } from '@/data/services';
 import portrait from '@/assets/profile-image.png';
 
-const STEPS = [['You answer', 'Three short questions, so that I understand you before we talk.'], ['I read it', 'You get an answer from me by email. If I am not the right person, I say so.'], ['We talk', 'I send you a link to book a time on Topmate.'], ['We agree', 'What, when and for how much, in writing, before any work starts.']];
+const STEPS = [['You write to me', 'A few questions, nothing long.'], ['I read it myself', 'If I can help, I tell you how. If not, I say so.'], ['We talk', 'By video, mostly on a weekend. The first 15 minutes are free.'], ['We go on, if you like', 'First we agree on what, when and how much.']];
 
 const ServicesPage = () => {
   const [id, setId] = useState(SERVICES[0].id);
@@ -29,9 +29,9 @@ const ServicesPage = () => {
           <h1 className="mt-12 sm:mt-16 text-4xl sm:text-6xl text-foreground">What do you need?</h1>
           <p className="pt-4 max-w-3xl text-lg text-muted-foreground">Find your sentence. Under it is what I can do for you, and a proof that I have done it before.</p>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {SERVICES.map(({ icon: Icon, ...s }) => (
-              <article key={s.id} id={s.id} className="group relative flex flex-col rounded-xl border border-border bg-card/50 p-6 hover:border-primary hover:bg-card focus-within:border-primary target:border-primary">
+          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+            {SERVICES.map(({ icon: Icon, ...s }, i) => (
+              <article key={s.id} id={s.id} className={`group relative flex flex-col rounded-xl border border-border bg-card/50 p-6 hover:border-primary hover:bg-card focus-within:border-primary target:border-primary ${i < 2 ? 'xl:col-span-3' : i === 4 ? 'md:max-xl:col-span-2 xl:col-span-2' : 'xl:col-span-2'}`}>
                 <p className="hand text-[1.7rem] leading-tight text-primary">“{s.need}”</p>
                 <h2 className="mt-4 flex items-center gap-3 text-2xl text-foreground"><Icon className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />{s.name}</h2>
                 {s.note && <p className="mt-3 self-start rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">{s.note}</p>}
@@ -48,7 +48,10 @@ const ServicesPage = () => {
           </ol>
         </div></div>
         <div className="px-4 sm:px-6 lg:px-8"><p className="max-w-7xl mx-auto mt-12 text-muted-foreground">Do you plan a talk, a workshop or a hackathon, or need something else? <a href="/#contact" className="font-semibold text-primary hover:underline underline-offset-4">Write to me here.</a></p></div>
-        <Contact key={service.id} topic={service.name} questions={service.questions} title={service.name} text="Three questions. I read your answers first, and then I write back to you." />
+        <Contact key={service.id} topic={service.name} questions={service.questions} title={service.name} text="Tell me a little, and I write back to you.">
+          <ul className="mt-6 space-y-3 text-foreground">{service.get.map(g => <li key={g} className="flex items-start gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{g}</li>)}</ul>
+          {service.note && <p className="mt-6 self-start rounded-full bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">{service.note}</p>}
+        </Contact>
       </main>
     </div>
   );
