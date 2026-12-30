@@ -60,7 +60,7 @@ const Testimonials = () => {
   return (
     <section id="testimonials" className="section-padding bg-card/30">
       <div className="container-custom">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8 fade-in">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               What <span className="text-primary">Mentees Say</span>
@@ -72,7 +72,7 @@ const Testimonials = () => {
 
           {/* Testimonial Slider */}
           <div className="relative">
-            <Card className="p-5 sm:p-7 md:px-12 card-hover neon-border bg-gradient-to-br from-card/80 to-card/60 backdrop-blur-sm hover:shadow-xl transition-all duration-300">
+            <Card className="p-5 sm:p-7 md:px-12 lg:px-28 card-hover neon-border bg-gradient-to-br from-card/80 to-card/60 backdrop-blur-sm hover:shadow-xl transition-all duration-300">
               <div className="space-y-4">
                 {/* Large Quote Icon */}
                 <div className="flex justify-center">
@@ -107,7 +107,7 @@ const Testimonials = () => {
             {/* Navigation Arrows */}
             <button
               onClick={prevTestimonial}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 sm:-translate-x-4 lg:-translate-x-12 p-1.5 sm:p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 sm:-translate-x-4 lg:translate-x-5 p-1.5 sm:p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="h-6 w-6" />
@@ -115,7 +115,7 @@ const Testimonials = () => {
             
             <button
               onClick={nextTestimonial}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 sm:translate-x-4 lg:translate-x-12 p-1.5 sm:p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 sm:translate-x-4 lg:-translate-x-5 p-1.5 sm:p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
               aria-label="Next testimonial"
             >
               <ChevronRight className="h-6 w-6" />
