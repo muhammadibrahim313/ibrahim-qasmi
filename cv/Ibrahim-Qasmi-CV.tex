@@ -1,0 +1,243 @@
+% The CV on ibrahimqasmi.com. After a change: pdflatex Ibrahim-Qasmi-CV.tex, then copy the PDF to public/
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+\hypersetup{pdftitle={Muhammad Ibrahim Qasmi, CV}, pdfauthor={Muhammad Ibrahim Qasmi}}
+
+% Custom commands
+\newcommand{\link}[2]{\href{#1}{\underline{#2}}}
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeSubheadingShort}[2]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%----------HEADER----------
+\begin{center}
+    {\Huge \scshape Muhammad Ibrahim Qasmi} \\ \vspace{2pt}
+    {\small Data Scientist $|$ 3$\times$ Kaggle Grandmaster $|$ Sahiwal, Pakistan} \\ \vspace{2pt}
+    \small
+    \link{mailto:ibrahimqasmi00@gmail.com}{ibrahimqasmi00@gmail.com} $|$
+    \link{https://ibrahimqasmi.com}{ibrahimqasmi.com} $|$
+    \link{https://www.linkedin.com/in/ibrahimqasmi313/}{LinkedIn} $|$
+    \link{https://github.com/muhammadibrahim313}{GitHub} $|$
+    \link{https://kaggle.ibrahimqasmi.com}{Kaggle} $|$
+    \link{https://scholar.google.com/citations?user=vo4psiEAAAAJ}{Google Scholar}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\small{Data scientist and researcher who works across machine learning, deep learning, computer vision and language models. First person from Pakistan with three Kaggle Grandmaster titles, number one in the world in Kaggle Datasets in June 2026, and 7$\times$ international hackathon winner. Published in \textit{Scientific Reports}. Trainer of 2,000+ engineers.}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+    \resumeSubheading
+        {Data Scientist}{Mar 2025 -- Present}
+        {\link{https://www.bluwhalestudios.com/}{Blu Whale Studios}}{USA (Remote)}
+    \resumeItemListStart
+        \resumeItem{Build data analytics solutions for fintech applications and process large financial datasets}
+        \resumeItem{Develop machine learning models for predictive analytics, A/B testing and business intelligence dashboards}
+        \resumeItem{Build full-stack applications around these models and work on their speed and code quality}
+    \resumeItemListEnd
+
+    \resumeSubheading
+        {AI Engineer}{Oct 2024 -- Mar 2025}
+        {\link{https://grinda.ai/}{Grinda.ai}}{South Korea (Remote)}
+    \resumeItemListStart
+        \resumeItem{Developed end-to-end AI pipelines for conversational agents and lead generation with LangChain and FastAPI}
+        \resumeItem{Implemented RAG systems and fine-tuned language models for on-premises deployment}
+    \resumeItemListEnd
+
+    \resumeSubheading
+        {Health Data Analyst / AI Engineer}{Jan 2024 -- Jul 2024}
+        {Eminent Enterprise Pakistan}{Pakistan}
+    \resumeItemListStart
+        \resumeItem{Analyzed healthcare datasets, built models that predict patient outcomes, and automated data pipelines and reports}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python (advanced), SQL, C++ (competitive programming), JavaScript} \\
+     \textbf{ML/DL}{: PyTorch, TensorFlow, scikit-learn, XGBoost, LightGBM, OpenCV, Hugging Face Transformers} \\
+     \textbf{LLMs \& AI}{: LangChain, RAG, vector databases (Pinecone, Chroma), LoRA fine-tuning, AI agents} \\
+     \textbf{Web \& Tools}{: FastAPI, Streamlit, Gradio, React, Git, Docker, Jupyter, Azure, Linux}
+    }}
+\end{itemize}
+
+%-----------KAGGLE-----------
+\section{Kaggle}
+\resumeSubHeadingListStart
+    \resumeSubheadingShort
+        {3$\times$ Grandmaster (Notebooks, Datasets, Discussions) and Number One in Datasets}{2024 -- 2026}
+    \resumeItemListStart
+        \resumeItem{First and youngest from Pakistan with all three titles, at 19 (2024); 1st in the world in Datasets (June 2026)}
+    \resumeItemListEnd
+
+    \resumeSubheadingShort
+        {Competitions Expert $|$ \link{https://kaggle.ibrahimqasmi.com/competitions}{All competitions}}{2025 -- 2026}
+    \resumeItemListStart
+        \resumeItem{\textbf{1st of 164 teams}: Social Media Extremism Detection (\$100 prize), which became a journal paper}
+        \resumeItem{\textbf{Silver}: NeuroGolf 2026 (26th/2,963), CSIRO Image2Biomass (33rd/3,802), Scientific Image Forgery Detection (65th/1,564), Deep Past Challenge (79th/2,674)}
+        \resumeItem{\textbf{Bronze}: PhysioNet ECG Digitization (141st/1,428), Kaggriculture (1,010th/10,148)}
+        \resumeItem{\textbf{Playground}: Loan Payback Prediction, 20th/3,724}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------PUBLICATIONS-----------
+\section{Publications}
+\resumeSubHeadingListStart
+    \resumeSubheadingShort
+        {\link{https://doi.org/10.1038/s41598-026-80011-4}{DATE: transformer ensembles for extremism detection in social media}}{\textit{Scientific Reports}, Nov 2026}
+    \resumeItemListStart
+        \resumeItem{Second of seven authors. Ten models vote together and show when their answer can be trusted}
+    \resumeItemListEnd
+
+    \resumeSubheadingShort
+        {AI for Children Challenge, CVPR 2026: 2nd in gait scoring, 4th overall}{2026}
+    \resumeItemListStart
+        \resumeItem{The method is described in \link{https://arxiv.org/abs/2608.00356}{the organizers' paper}}
+    \resumeItemListEnd
+
+    \resumeSubheadingShort
+        {Seven preprints, and four papers in review $|$ \link{https://research.ibrahimqasmi.com}{research.ibrahimqasmi.com}}{2026}
+    \resumeItemListStart
+        \resumeItem{Among them \link{https://doi.org/10.2139/ssrn.7343678}{LoRA rank and forgetting}, \link{https://doi.org/10.2139/ssrn.7355022}{LoRA merging}, \link{https://doi.org/10.31224/8013}{ECG image digitizers} and \link{https://doi.org/10.20944/preprints202605.1128.v2}{explainable AI for diabetic retinopathy}}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------HACKATHONS-----------
+\section{Hackathons and Contests}
+\resumeSubHeadingListStart
+    \resumeSubheadingShort
+        {7$\times$ International Hackathon Winner $|$ \link{https://ibrahimqasmi.com/\#hackathon-wins}{Certificates}}{2024 -- 2025}
+    \resumeItemListStart
+        \resumeItem{\textbf{1st}: Cursor $\times$ Replit (109 teams, PeriodCare) and ULEFUSA Generative AI (2nd overall, Dr.\ Well)}
+        \resumeItem{\textbf{2nd}: AIstronauts (126 teams, Humans to Mars), WordSprint, Women's Health Hackathon (HerPeriod)}
+        \resumeItem{\textbf{Most liked post}: Co-Creating with GPT-5 (785 teams) $|$ \textbf{Top 6}: Aria \& Allegro (63 teams)}
+    \resumeItemListEnd
+
+    \resumeSubheadingShort
+        {Competitive Programming}{2024 -- 2025}
+    \resumeItemListStart
+        \resumeItem{Harvard CS50x Puzzle Day: 9/9 $|$ MIT Winter Informatics: 65th/500+ teams $|$ UC Berkeley CALICO: Bronze $|$ Meta Hacker Cup 2024: Round 2 $|$ Advent of Code 2024: 2nd in Pakistan}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+    \resumeSubheading
+        {Bahauddin Zakariya University}{2022 -- 2027 (expected)}
+        {Bachelor of Science in Information Technology (CGPA: 3.50/4.00)}{Government Graduate College Sahiwal, Pakistan}
+    \resumeItemListStart
+        \resumeItem{Courses: Data Structures, Database Systems, Web Technologies, Networking, IT Infrastructure}
+    \resumeItemListEnd
+
+    \resumeSubheadingShort
+        {ML Summer School, Cohere Labs Open Science Community}{Jul 2025}
+    \vspace{5pt}
+    \resumeSubheadingShort
+        {Data Science with Bioengineering Applications, professors of UC Irvine and UC San Diego}{Autumn 2024}
+    \vspace{5pt}
+\resumeSubHeadingListEnd
+
+%-----------TEACHING-----------
+\section{Teaching, Judging and Leadership}
+\resumeSubHeadingListStart
+
+    \resumeSubheading
+        {Gen AI Instructor, Mentor \& Judge}{2025 -- 2026}
+        {Pakistan Engineering Council \& Higher Education Commission}{Remote}
+    \resumeItemListStart
+        \resumeItem{Engineering Council, Cohort 3: trainer and mentor in a six-week course for 2,000+ engineers}
+        \resumeItem{Higher Education Commission: instructor, mentor and judge, 900+ hackathon projects in three cohorts}
+    \resumeItemListEnd
+
+    \resumeSubheadingShort
+        {Judge and Organizer}{2025 -- 2026}
+    \resumeItemListStart
+        \resumeItem{NASA Space Apps Challenge (local judge, 2026) and Teens in AI Global Challenge 2027}
+        \resumeItem{WebMind Innovation Hackathon: lead organizer, host and judge, 256 participants, four tracks}
+        \resumeItem{Host or co-host of two Kaggle community competitions: OBSCURA and StormCost}
+    \resumeItemListEnd
+
+    \resumeSubheadingShort
+        {Top 0.1\% Mentor on \link{https://topmate.io/ibrahim_qasmi}{Topmate}, featured on Times Square, New York}{2025}
+    \resumeItemListStart
+        \resumeItem{500+ hours of mentoring, rated 4.9/5 by 78 people}
+    \resumeItemListEnd
+
+    \resumeSubheadingShort
+        {Trainer and Speaker}{2024 -- 2026}
+    \resumeItemListStart
+        \resumeItem{iCodeGuru: Python, data structures, data science and Gen AI workshops for 500+ students $|$ Guest speaker at UET Lahore and ITU $|$ Founder of \link{https://btaji-crew.ibrahimqasmi.com/}{BTAJI Crew} $|$ Data science volunteer at DataKind}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Selected Projects}
+\begin{itemize}[leftmargin=0.3in]
+    \resumeItem{\textbf{\link{https://legal-buddy-v3-frontend-deployed.vercel.app/}{Legal Buddy}}: reads a contract, scores the risk and answers questions (RAG, React, Django). Entered at Stanford's LLM x Law Hackathon}
+    \resumeItem{\textbf{\link{https://pypi.org/project/dsbro/}{dsbro}}: Python package on PyPI, the usual start of a data notebook in one import}
+    \resumeItem{\textbf{\link{https://neural-hydrology-explorer.streamlit.app/}{Neural Hydrology Explorer}}: LSTM and Transformer models that predict the flow of six American rivers}
+    \resumeItem{\textbf{\link{https://github.com/muhammadibrahim313/Nano-Banana-Product-Marketing}{Nano Banana Studio}}: one product photo becomes a post, a story and a banner (Gemini API, Google DeepMind hackathon)}
+\end{itemize}
+
+\end{document}
