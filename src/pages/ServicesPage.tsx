@@ -3,6 +3,7 @@ import { ArrowLeft, Check } from 'lucide-react';
 import Contact from '@/components/Contact';
 import Go from '@/components/Go';
 import ImageViewer from '@/components/ImageViewer';
+import ScrollToTop from '@/components/ScrollToTop';
 import ModeSwitch from '@/components/ModeSwitch';
 import { SERVICES } from '@/data/services';
 import portrait from '@/assets/profile-image.png';
@@ -30,6 +31,7 @@ const ServicesPage = () => {
     <div className="min-h-screen bg-background">
       <ModeSwitch />
       <ImageViewer />
+      <ScrollToTop />
       <main className="pt-7">
         <div className="px-4 sm:px-6 lg:px-8"><div className="max-w-7xl mx-auto">
           <a href="/" className="inline-flex items-center gap-3 min-h-[48px] font-semibold text-foreground hover:text-primary transition-colors"><ArrowLeft className="h-5 w-5" /><img src={portrait} alt="" className="h-10 w-10 rounded-full object-cover object-top" />Ibrahim Qasmi</a>
