@@ -9,6 +9,13 @@ import portrait from '@/assets/profile-image.png';
 
 const STEPS = [['You write to me', 'A few questions, nothing long.'], ['I read it myself', 'If I can help, I tell you how. If not, I say so.'], ['We talk', 'By video, mostly on a weekend. The first 15 minutes are free.'], ['We go on, if you like', 'First we agree on what, when and how much.']];
 
+/** Where the mouse is in the box, for the soft light under it */
+const light = (e: React.PointerEvent<HTMLElement>) => {
+  const box = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--x', `${e.clientX - box.left}px`);
+  e.currentTarget.style.setProperty('--y', `${e.clientY - box.top}px`);
+};
+
 const ServicesPage = () => {
   const [id, setId] = useState(SERVICES[0].id);
   const service = SERVICES.find(s => s.id === id) ?? SERVICES[0];
@@ -31,9 +38,9 @@ const ServicesPage = () => {
 
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
             {SERVICES.map(({ icon: Icon, ...s }, i) => (
-              <article key={s.id} id={s.id} className={`group relative flex flex-col rounded-xl border border-border bg-card/50 p-6 hover:border-primary hover:bg-card focus-within:border-primary target:border-primary ${i < 2 ? 'xl:col-span-3' : i === 4 ? 'md:max-xl:col-span-2 xl:col-span-2' : 'xl:col-span-2'}`}>
+              <article key={s.id} id={s.id} onPointerMove={light} className={`lit group relative flex flex-col rounded-xl border border-border bg-card/50 p-6 hover:border-primary hover:bg-card focus-within:border-primary target:border-primary ${i < 2 ? 'xl:col-span-3' : i === 4 ? 'md:max-xl:col-span-2 xl:col-span-2' : 'xl:col-span-2'}`}>
                 <p className="hand text-[1.7rem] leading-tight text-primary">“{s.need}”</p>
-                <h2 className="mt-4 flex items-center gap-3 text-2xl text-foreground"><Icon className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />{s.name}</h2>
+                <h2 className="mt-4 flex items-center gap-3 text-2xl text-foreground"><Icon className="lit-icon h-6 w-6 shrink-0 text-primary" aria-hidden="true" />{s.name}</h2>
                 {s.note && <p className="mt-3 self-start rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">{s.note}</p>}
                 <ul className="mt-3 mb-5 space-y-1.5 text-muted-foreground list-disc pl-5 marker:text-primary">{s.get.map(g => <li key={g}>{g}</li>)}</ul>
                 <a href={s.href} {...(s.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })} className="relative z-10 mt-auto inline-flex min-h-[44px] items-center self-start text-sm text-foreground hover:text-primary"><span className="grow-line">{s.proof}</span></a>
