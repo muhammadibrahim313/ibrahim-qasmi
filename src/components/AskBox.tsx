@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Reply, Send, X } from 'lucide-react';
+import { field as look } from '@/components/field';
 import Thanks from '@/components/Thanks';
 
 const EMAIL = 'ibrahimqasmi00@gmail.com';
@@ -9,7 +10,7 @@ const AskBox = ({ about, onClear }: { about: string; onClear: () => void }) => {
   const field = useRef<HTMLTextAreaElement>(null);
   // Reply was pressed: the box opens again if something was sent before, and the cursor waits in it
   useEffect(() => { if (about) setState(s => (s === 'sent' ? 'ready' : s)); }, [about]);
-  useEffect(() => { if (about) { field.current?.focus({ preventScroll: true }); field.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, [about]);
+  useEffect(() => { if (about) { field.current?.focus({ preventScroll: true }); } }, [about]);
   const [state, setState] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready');
   const [answer, setAnswer] = useState(false);
   const ask = async (e: FormEvent<HTMLFormElement>) => {
@@ -25,8 +26,8 @@ const AskBox = ({ about, onClear }: { about: string; onClear: () => void }) => {
     <form onSubmit={ask} className="mt-4">
       <div className="space-y-3">
         {about && <p className="flex items-start gap-2 rounded-lg bg-primary/10 pl-3 text-sm text-foreground"><Reply className="mt-3 h-4 w-4 shrink-0 text-primary" aria-hidden="true" /><span className="flex-1 my-2.5 line-clamp-2">{about}</span><button type="button" onClick={onClear} aria-label="Ask a new question" className="flex h-11 w-11 shrink-0 items-center justify-center text-muted-foreground hover:text-primary"><X className="h-4 w-4" /></button></p>}
-        <textarea ref={field} name="message" required minLength={5} maxLength={1000} rows={2} aria-label={about ? 'Your reply' : 'Your question'} placeholder={about ? 'What do you think?' : 'Ask me whatever you want'} className="block w-full resize-y rounded-lg border border-border bg-background px-4 py-2 hand text-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors" />
-        <input name="email" type="email" maxLength={200} autoComplete="email" aria-label="Your email, optional" placeholder="Your email (optional)" className="block w-full rounded-lg border border-border bg-background px-4 min-h-[44px] text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors" />
+        <textarea ref={field} name="message" required minLength={5} maxLength={1000} rows={3} aria-label={about ? 'Your reply' : 'Your question'} placeholder={about ? 'What do you think?' : 'Any question, any thought'} className={`${look} field-grow block min-h-[7rem] py-3.5 text-lg`} />
+        <input name="email" type="email" maxLength={200} autoComplete="email" aria-label="Your email, optional" placeholder="Your email (optional)" className={look} />
         <button type="submit" disabled={state === 'sending'} className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full px-7 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors"><Send className="h-5 w-5" /> {state === 'sending' ? 'Sending' : about ? 'Reply' : 'Ask'}</button>
       </div>
       {/* For robots only */}

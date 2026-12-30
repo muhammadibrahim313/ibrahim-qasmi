@@ -1,0 +1,2 @@
+/** One look for every field in a form. A box for longer text grows while you write (field-grow in index.css) */
+export const field = 'w-full rounded-xl border border-border/70 bg-muted/30 px-4 min-h-[52px] text-base text-foreground placeholder:text-muted-foreground/70 hover:border-border focus:outline-none focus:border-primary focus:bg-background focus:ring-4 focus:ring-primary/10 transition-[border-color,background-color,box-shadow] duration-300';

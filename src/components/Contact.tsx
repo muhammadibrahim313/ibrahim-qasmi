@@ -1,13 +1,13 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, ReactNode, useState } from 'react';
 import { Calendar, Check, Copy, Send } from 'lucide-react';
+import { field } from '@/components/field';
 import Thanks from '@/components/Thanks';
 
 const EMAIL = 'ibrahimqasmi00@gmail.com';
 const TOPICS = ['Research', 'Work or a project', 'Consultation', 'Judging or a talk', 'Mentoring', 'A question'];
-const field = 'w-full rounded-lg border border-border bg-background px-4 min-h-[48px] text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors';
 
 /** The services page gives a `topic` and its `questions`. Their answers become the message */
-const Contact = ({ topic, questions, title = 'Have a Question or an Idea?', text = 'Research, work, a talk, or just something you want to ask. Write to me here, I read every message.' }: { topic?: string; questions?: [string, string][]; title?: string; text?: string }) => {
+const Contact = ({ topic, questions, children, title = 'Have a Question or an Idea?', text = 'Research, work, a talk, or just something you want to ask. Write to me here, I read every message.' }: { topic?: string; questions?: [string, string][]; children?: ReactNode; title?: string; text?: string }) => {
   const [copied, setCopied] = useState(false);
   const [state, setState] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready');
   const [name, setName] = useState('');
@@ -32,6 +32,7 @@ const Contact = ({ topic, questions, title = 'Have a Question or an Idea?', text
         <div className="flex flex-col">
           <h2 className="text-3xl md:text-4xl !leading-[1.12] text-foreground">{title}</h2>
           <p className="text-muted-foreground text-lg pt-4">{text}</p>
+          {children}
           <div className="mt-8 lg:mt-auto lg:pt-10">
             <p className="text-sm text-muted-foreground">Or by email</p>
             <p className="flex flex-wrap items-center gap-x-3 text-lg sm:text-xl text-foreground">
@@ -50,10 +51,10 @@ const Contact = ({ topic, questions, title = 'Have a Question or an Idea?', text
             <label className="text-sm text-foreground">Your email<input name="email" type="email" required maxLength={200} autoComplete="email" className={`${field} mt-1.5`} /></label>
             {questions ? <>
               <input type="hidden" name="topic" value={topic} />
-              {questions.map(([q, example], i) => <label key={q} className="text-sm text-foreground sm:col-span-2">{q}<textarea name={`answer${i}`} required minLength={2} maxLength={1500} rows={i ? 2 : 1} placeholder={example} className={`${field} mt-1.5 py-3 resize-y`} /></label>)}
+              {questions.map(([q, example], i) => <label key={q} className="text-foreground sm:col-span-2">{q}<span className="block text-sm text-muted-foreground">{example}</span><textarea name={`answer${i}`} required minLength={2} maxLength={1500} rows={1} className={`${field} field-grow mt-2 block py-3.5`} /></label>)}
             </> : <>
             <label className="text-sm text-foreground sm:col-span-2">What is it about?<select key={topic} name="topic" defaultValue={topic} className={`${field} mt-1.5`}>{TOPICS.map(t => <option key={t}>{t}</option>)}</select></label>
-            <label className="text-sm text-foreground sm:col-span-2">Your message<textarea name="message" required minLength={10} maxLength={5000} rows={5} className={`${field} mt-1.5 py-3 resize-y`} /></label>
+            <label className="text-sm text-foreground sm:col-span-2">Your message<textarea name="message" required minLength={10} maxLength={5000} rows={5} className={`${field} field-grow mt-1.5 block min-h-[9rem] py-3.5`} /></label>
             </>}
             {/* For robots only */}
             <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
