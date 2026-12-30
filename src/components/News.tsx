@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { YEARS } from '@/data/news';
 
-// The three newest lines of my story (src/data/news.ts).
+// The three newest lines of the news page (src/data/news.ts).
 const LATEST = YEARS.flatMap(y => y.list.map(n => ({ ...n, when: `${n.d} ${y.year}`.trim() }))).slice(-3).reverse();
 
 const News = () => (
@@ -17,7 +17,7 @@ const News = () => (
         ))}
       </ul>
       <p className="mt-3 flex flex-wrap gap-x-8">
-        <a href="/news" className="group inline-flex items-center gap-2 min-h-[44px] text-primary font-medium hover:underline underline-offset-4">Read my story <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
+        <a href="/news" className="group inline-flex items-center gap-2 min-h-[44px] text-primary font-medium hover:underline underline-offset-4">All news <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
       </p>
     </div>
   </section>
