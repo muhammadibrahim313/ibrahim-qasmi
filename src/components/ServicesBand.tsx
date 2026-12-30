@@ -8,7 +8,7 @@ const ServicesBand = () => (
       <div className="max-w-7xl mx-auto grid gap-x-14 gap-y-8 rounded-2xl border border-border bg-card/60 px-5 py-9 sm:p-12 lg:grid-cols-[1fr_1.5fr]">
         <div className="flex flex-col items-start">
           <h2 id="services-title" className="text-3xl md:text-4xl !leading-[1.12] text-foreground">What can I do for you?</h2>
-          <p className="pt-4 text-lg text-muted-foreground">Mentoring, models, AI apps, research, talks and judging. Pick the sentence that fits you.</p>
+          <p className="pt-4 text-lg text-muted-foreground">Kaggle, research, data science, and an honest look at your CV. Pick the sentence that fits you.</p>
           <a href="/services" className="group mt-6 lg:mt-auto inline-flex min-h-[48px] items-center gap-3 font-semibold text-primary"><span className="grow-line">All my services</span><Go /></a>
         </div>
         <ul className="grid gap-x-8 sm:grid-cols-2">

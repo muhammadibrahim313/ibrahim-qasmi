@@ -5,8 +5,8 @@ import { readFileSync, writeFileSync } from "fs";
 
 // Each of these pages is the same app with a title and an address of its own, so that search engines and shared links show it right (vercel.json)
 const PAGES = [
-  ["news", "News | Ibrahim Qasmi", "From my first Kaggle notebook to number one in the world: titles, hackathons, papers, talks and judging, year by year."],
-  ["services", "Services | Ibrahim Qasmi", "Mentoring, machine learning models, AI apps, research, workshops and judging, with proof for each."],
+  ["news", "My Story | Ibrahim Qasmi", "From my first Kaggle notebook to number one in the world: titles, hackathons, papers, talks and judging, year by year."],
+  ["services", "Services | Ibrahim Qasmi", "Kaggle mentoring, research, data science and machine learning, and CV review."],
   ["thoughts", "Thoughts | Ibrahim Qasmi", "What is on my mind, in short notes. And a box to ask me something."],
 ];
 const ownPages = () => ({
