@@ -12,7 +12,7 @@ const News = () => (
         {LATEST.map(n => (
           <li key={n.t} className="grid sm:grid-cols-[10rem_minmax(0,1fr)] gap-x-6 py-3 border-t border-border">
             <span className="text-muted-foreground">{n.when}</span>
-            <a href={n.u} target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary grow-line">{n.t}</a>
+            <a href={n.u} target="_blank" rel="noopener noreferrer" className="justify-self-start text-foreground hover:text-primary transition-colors duration-300 grow-line">{n.t}</a>
           </li>
         ))}
       </ul>
