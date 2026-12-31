@@ -35,7 +35,7 @@ const Boxes = ({ list }: { list: Box[] }) => (
         <p className="text-sm text-primary mt-1">{role}</p>
         <p className="text-sm text-muted-foreground mt-2">{text}</p>
         <div className="mt-auto pt-2 flex flex-wrap gap-x-5">
-          {links.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${name}`} className="relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4">{label}</a>)}
+          {links.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${name}`} className="relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary"><span className="grow-line">{label}</span></a>)}
         </div>
       </article>
     ))}

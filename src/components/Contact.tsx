@@ -37,7 +37,7 @@ const Contact = ({ topic, questions, children, title = 'Have a Question or an Id
             <p className="text-sm text-muted-foreground">Or by email</p>
             <p className="flex flex-wrap items-center gap-x-3 text-lg sm:text-xl text-foreground">
               <a href={`mailto:${EMAIL}`} className="py-2 hover:text-primary">{EMAIL}</a>
-              <button type="button" onClick={copy} aria-label="Copy the email address" className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}<span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span></button>
+              <button type="button" onClick={copy} aria-label="Copy the email address" className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-primary">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}<span className="grow-line" aria-live="polite">{copied ? 'Copied' : 'Copy'}</span></button>
             </p>
             {!questions && <a href="https://topmate.io/ibrahim_qasmi/1438919" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] mt-4 px-5 rounded-lg border border-border text-foreground font-semibold hover:border-primary hover:text-primary transition-colors"><Coffee className="h-5 w-5" /> Chai with Ibrahim, a free 23-minute call</a>}
           </div>
@@ -60,7 +60,7 @@ const Contact = ({ topic, questions, children, title = 'Have a Question or an Id
             <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             <div className="sm:col-span-2 flex flex-wrap items-center gap-x-5 gap-y-2">
               <button type="submit" disabled={state === 'sending'} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors"><Send className="h-5 w-5" /> {state === 'sending' ? 'Sending' : 'Send message'}</button>
-              <p role="status" className="text-sm text-muted-foreground">{state === 'failed' && <>Sorry, this did not work. Please send your message to <a href={`mailto:${EMAIL}`} className="font-semibold text-primary hover:underline underline-offset-4">{EMAIL}</a>. Your text is still here.</>}</p>
+              <p role="status" className="text-sm text-muted-foreground">{state === 'failed' && <>Sorry, this did not work. Please send your message to <a href={`mailto:${EMAIL}`} className="font-semibold text-primary grow-line">{EMAIL}</a>. Your text is still here.</>}</p>
             </div>
           </form>
         )}

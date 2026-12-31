@@ -102,7 +102,7 @@ const Education = () => {
                   <p className="flex items-center gap-2.5 min-h-[2rem] text-foreground">{edu.institution.startsWith('Aspire') ? <Flag className="h-9 w-9 shrink-0 rounded-md bg-primary/10 p-2 text-primary" aria-hidden="true" /> : <img src={edu.institution.startsWith('Cohere') ? cohere : ucIrvine} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md" />}{edu.institution}</p>
                   <p className="text-sm text-muted-foreground mt-2">{edu.description}</p>
                   <div className="mt-auto flex flex-wrap gap-x-5">
-                    {[edu.project, edu.link].map(l => l?.[0] && <a key={l[1]} href={l[1]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4">{l[0]}</a>)}
+                    {[edu.project, edu.link].map(l => l?.[0] && <a key={l[1]} href={l[1]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-primary"><span className="grow-line">{l[0]}</span></a>)}
                   </div>
                 </article>
               ))}

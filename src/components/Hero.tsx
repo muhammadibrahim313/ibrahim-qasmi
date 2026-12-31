@@ -31,15 +31,15 @@ const Hero = () => {
               </p>
               
               <div className="flex flex-wrap gap-3 items-center text-left lg:text-left">
-                <a href="#hackathon-wins" className="text-base font-semibold hover:underline underline-offset-4">
+                <a href="#hackathon-wins" className="text-base font-semibold grow-line">
                   <span className="text-primary text-lg">7×</span> <span className="text-foreground">Hackathon Winner</span>
                 </a>
                 <span className="text-muted-foreground">•</span>
-                <a href="#kaggle-journey" className="text-base font-semibold hover:underline underline-offset-4">
+                <a href="#kaggle-journey" className="text-base font-semibold grow-line">
                   <span className="text-primary text-lg">Rank #1</span> <span className="text-foreground">Globally on Kaggle</span>
                 </a>
                 <span className="text-muted-foreground">•</span>
-                <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer" className="text-base font-semibold hover:underline underline-offset-4">
+                <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer" className="text-base font-semibold grow-line">
                   <span className="text-primary text-lg">Top 0.1%</span> <span className="text-foreground">Topmate Mentor</span>
                 </a>
               </div>

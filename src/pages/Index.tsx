@@ -94,7 +94,7 @@ const Index = () => {
             {/* Profiles */}
             <nav aria-label="Profiles" className="grid grid-cols-2 pl-6 sm:pl-0 sm:flex sm:flex-wrap sm:justify-center gap-x-7 text-foreground">
               {PROFILES.map(([name, url]) => (
-                <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[44px] hover:text-primary hover:underline underline-offset-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-6 w-6 shrink-0" style={{ color: BRAND[name] }}>{WHITE_INSIDE.includes(name) && <circle cx="12" cy="12" r={name === 'YouTube' ? 6 : 10.5} fill="#fff" />}<path d={LOGOS[name]} /></svg>{name}</a>
+                <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[44px] hover:text-primary"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-6 w-6 shrink-0" style={{ color: BRAND[name] }}>{WHITE_INSIDE.includes(name) && <circle cx="12" cy="12" r={name === 'YouTube' ? 6 : 10.5} fill="#fff" />}<path d={LOGOS[name]} /></svg><span className="grow-line">{name}</span></a>
               ))}
             </nav>
             

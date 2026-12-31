@@ -7,7 +7,7 @@ const Thanks = ({ title, text, again, onAgain }: { title: string; text: string; 
     </svg>
     <h3 className="mt-5 text-3xl text-foreground break-words max-w-full">{title}</h3>
     <p className="mt-2 max-w-sm text-muted-foreground">{text}</p>
-    <button type="button" onClick={onAgain} className="mt-4 min-h-[44px] text-primary font-semibold hover:underline underline-offset-4">{again}</button>
+    <button type="button" onClick={onAgain} className="mt-4 min-h-[44px] text-primary font-semibold"><span className="grow-line">{again}</span></button>
   </div>
 );
 

@@ -27,7 +27,7 @@ const StudentNotes = () => (
         ))}
       </div>
       <p className="text-center text-muted-foreground mt-8">
-        Want help or company? <a href="https://chat.whatsapp.com/LYWuNFqjhZs9CNRGdCgfJG" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline underline-offset-4">Join my community, BTAJI Crew</a>: free research sessions, Kaggle and shared projects.
+        Want help or company? <a href="https://chat.whatsapp.com/LYWuNFqjhZs9CNRGdCgfJG" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary grow-line">Join my community, BTAJI Crew</a>: free research sessions, Kaggle and shared projects.
       </p>
     </div>
   </section>

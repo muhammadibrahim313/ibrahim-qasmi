@@ -56,7 +56,7 @@ const ServicesPage = () => {
             {STEPS.map(([name, text], i) => <li key={name} className="border-t border-primary/50 pt-4"><span aria-hidden="true" className="hand text-3xl text-primary">{i + 1}</span><h3 className="text-xl text-foreground">{name}</h3><p className="pt-1 text-muted-foreground">{text}</p></li>)}
           </ol>
         </div></div>
-        <div className="px-4 sm:px-6 lg:px-8"><p className="max-w-7xl mx-auto mt-12 text-muted-foreground">Do you plan a talk, a workshop or a hackathon, or need something else? <a href="/#contact" className="font-semibold text-primary hover:underline underline-offset-4">Write to me here.</a></p></div>
+        <div className="px-4 sm:px-6 lg:px-8"><p className="max-w-7xl mx-auto mt-12 text-muted-foreground">Do you plan a talk, a workshop or a hackathon, or need something else? <a href="/#contact" className="font-semibold text-primary grow-line">Write to me here.</a></p></div>
         <Contact key={service.id} topic={service.name} questions={service.questions} title={service.name} text="Tell me a little, and I write back to you.">
           <ul className="mt-6 space-y-3 text-foreground">{service.get.map(g => <li key={g} className="flex items-start gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{g}</li>)}</ul>
           {service.note && <p className="mt-6 self-start rounded-full bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">{service.note}</p>}

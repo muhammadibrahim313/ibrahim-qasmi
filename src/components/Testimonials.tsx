@@ -66,7 +66,7 @@ const Testimonials = () => {
               What <span className="text-primary">Mentees Say</span>
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Rated 4.9 of 5 by 78 people on <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline underline-offset-4">Topmate</a>
+              Rated 4.9 of 5 by 78 people on <a href="https://topmate.io/ibrahim_qasmi" target="_blank" rel="noopener noreferrer" className="text-primary grow-line">Topmate</a>
             </p>
           </div>
 
@@ -147,7 +147,7 @@ const Testimonials = () => {
               </a>
             </Button>
             <p className="mt-5 text-muted-foreground">
-              My teammates wrote about me too: <a href="https://www.linkedin.com/in/ibrahimqasmi313/details/recommendations/" target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:underline underline-offset-4">recommendations on LinkedIn</a>
+              My teammates wrote about me too: <a href="https://www.linkedin.com/in/ibrahimqasmi313/details/recommendations/" target="_blank" rel="noopener noreferrer" className="text-primary font-medium grow-line">recommendations on LinkedIn</a>
             </p>
           </div>
         </div>

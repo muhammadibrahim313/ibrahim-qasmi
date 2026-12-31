@@ -52,7 +52,7 @@ const classes: {
   },
 ];
 
-const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
+const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary';
 
 const PLAYLIST = 'https://www.youtube.com/playlist?list=PLJPlXj5tLhiE';
 
@@ -78,10 +78,10 @@ const RecordedClasses = () => (
             <p className="text-sm text-primary mt-1">{c.course}</p>
             <p className="text-sm text-muted-foreground mt-2">{c.text}</p>
             <div className="mt-auto pt-2 flex flex-wrap gap-x-5">
-              {c.videos.map((v) => <a key={v.href} href={v.href} target="_blank" rel="noopener noreferrer" className={link}><Play className="mr-1.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />{v.label}, {v.length}</a>)}
-              <a href={c.code} target="_blank" rel="noopener noreferrer" className={link}>{c.codeLabel ?? 'Notebooks'}</a>
-              {c.second && <a href={c.second[1]} target="_blank" rel="noopener noreferrer" className={link}>{c.second[0]}</a>}
-              {c.slides && <a href={c.slides} target="_blank" rel="noopener noreferrer" className={link}>Slides</a>}
+              {c.videos.map((v) => <a key={v.href} href={v.href} target="_blank" rel="noopener noreferrer" className={link}><Play className="mr-1.5 h-3.5 w-3.5 fill-current" aria-hidden="true" /><span className="grow-line">{v.label}, {v.length}</span></a>)}
+              <a href={c.code} target="_blank" rel="noopener noreferrer" className={link}><span className="grow-line">{c.codeLabel ?? 'Notebooks'}</span></a>
+              {c.second && <a href={c.second[1]} target="_blank" rel="noopener noreferrer" className={link}><span className="grow-line">{c.second[0]}</span></a>}
+              {c.slides && <a href={c.slides} target="_blank" rel="noopener noreferrer" className={link}><span className="grow-line">Slides</span></a>}
             </div>
           </div>
         </Card>
@@ -95,14 +95,14 @@ const RecordedClasses = () => (
         <p className="text-sm text-primary mt-1">BTAJI Crew Research Lab, June and July 2026, with Zulqarnain Ali</p>
         <p className="text-sm text-muted-foreground mt-2">Six Saturdays, free for everyone: read a paper, find a real gap, run the first experiment, publish. With one extra session on LaTeX.</p>
         <div className="pt-2 flex flex-wrap gap-x-5">
-          <a href={PLAYLIST} target="_blank" rel="noopener noreferrer" className={link}><Play className="mr-1.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />Watch all sessions</a>
-          <a href="https://github.com/muhammadibrahim313/btaji-crew-research-lab" target="_blank" rel="noopener noreferrer" className={link}>Slides and notebooks</a>
+          <a href={PLAYLIST} target="_blank" rel="noopener noreferrer" className={link}><Play className="mr-1.5 h-3.5 w-3.5 fill-current" aria-hidden="true" /><span className="grow-line">Watch all sessions</span></a>
+          <a href="https://github.com/muhammadibrahim313/btaji-crew-research-lab" target="_blank" rel="noopener noreferrer" className={link}><span className="grow-line">Slides and notebooks</span></a>
         </div>
       </div>
     </Card>
     <p className="mt-6 text-muted-foreground">
       All my classes, with the code and the steps, are in one place:{' '}
-      <a href="https://github.com/muhammadibrahim313/teaching-sessions" target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:underline">teaching-sessions on GitHub</a>.
+      <a href="https://github.com/muhammadibrahim313/teaching-sessions" target="_blank" rel="noopener noreferrer" className="text-primary font-medium grow-line">teaching-sessions on GitHub</a>.
     </p>
   </div>
 );

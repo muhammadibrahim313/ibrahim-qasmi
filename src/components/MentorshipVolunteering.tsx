@@ -24,7 +24,7 @@ const SIGNS: Record<string, JSX.Element> = {
 /** GitHub and YouTube links show where they lead */
 const Where = ({ href }: { href: string }) => href.includes('github.com') ? <Github className="mr-1.5 h-4 w-4" aria-hidden="true" /> : /youtu\.?be/.test(href) ? <Youtube className="mr-1.5 h-4 w-4" aria-hidden="true" /> : null;
 
-const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4';
+const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary';
 
 const MentorshipVolunteering = () => {
   const mentorshipActivities: { title: string; role: string; organization: string; duration: string; topics: string[]; impact: string; link: string; linkText: string; second?: { href: string; text: string } }[] = [
@@ -176,8 +176,8 @@ const MentorshipVolunteering = () => {
                   <p className="text-sm text-muted-foreground mt-2">{activity.duration}. {activity.impact}.</p>
                   <p className="text-sm text-muted-foreground mt-1">{activity.topics.join(' · ')}</p>
                   <div className="mt-auto pt-2 flex flex-wrap gap-x-5">
-                    <a href={activity.link} target="_blank" rel="noopener noreferrer" className={link}><Where href={activity.link} />{activity.linkText}</a>
-                    {activity.second && <a href={activity.second.href} target="_blank" rel="noopener noreferrer" className={link}>{activity.second.text}</a>}
+                    <a href={activity.link} target="_blank" rel="noopener noreferrer" className={link}><Where href={activity.link} /><span className="grow-line">{activity.linkText}</span></a>
+                    {activity.second && <a href={activity.second.href} target="_blank" rel="noopener noreferrer" className={link}><span className="grow-line">{activity.second.text}</span></a>}
                   </div>
                 </article>
               ))}

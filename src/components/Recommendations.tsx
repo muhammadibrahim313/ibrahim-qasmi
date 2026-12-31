@@ -71,9 +71,9 @@ const Recommendations = () => (
             href="https://www.linkedin.com/in/ibrahimqasmi313/details/recommendations/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
           >
-            Read them in full on LinkedIn
+            <span className="grow-line">Read them in full on LinkedIn</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </p>
