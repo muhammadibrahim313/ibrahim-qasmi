@@ -7,6 +7,7 @@ import stormcost from '@/assets/community/stormcost.webp';
 import satellite from '@/assets/community/satellite.webp';
 import paper from '@/assets/lab/3.webp';
 import experiment from '@/assets/lab/6.webp';
+import logo from '@/assets/community/btaji.webp';
 import light from '@/assets/community/light.webp';
 import hec from '@/assets/logos/hec.webp';
 import pec from '@/assets/logos/pec.webp';
@@ -69,9 +70,12 @@ const Crew = () => (
     <img src={light} alt="" aria-hidden="true" loading="lazy" className="crew-light" />
     <div className="relative grid items-center gap-x-12 gap-y-9 p-6 sm:p-10 lg:grid-cols-[1fr_1fr] lg:p-14">
       <div>
-        <p className="text-sm font-semibold text-[#4fd8ea]">My community, since 2024</p>
+        <p className="flex items-center gap-3.5 text-sm font-semibold text-[#4fd8ea]"><img src={logo} alt="" className="h-11 w-auto rounded-lg border border-white/25" />My community, since 2024</p>
         <h3 aria-label="BTAJI Crew" className="crew-name title mt-2">{[...'BTAJI'].map((l, i) => <span key={i} aria-hidden="true" style={{ '--i': i } as React.CSSProperties}>{l}</span>)}<small aria-hidden="true">Crew</small></h3>
-        <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#d2cec6]">Nobody should learn alone. We read papers, enter competitions and build things together, in Urdu and English. Beginners are welcome, and any question is fine.</p>
+        <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#d2cec6]">Nobody should learn alone. We code, compete on Kaggle, build at hackathons and read papers together, in Urdu and English. And whoever finds something useful shares it.</p>
+        <ul aria-label="Our groups" className="mt-5 flex flex-wrap gap-2">
+          {['Coding', 'Kaggle', 'Hackathons', 'Research', 'Good info'].map(g => <li key={g} className="rounded-full border border-white/20 bg-white/5 px-3.5 py-1 text-sm text-[#e6e3dd]">{g}</li>)}
+        </ul>
         <ul className="mt-6 flex gap-x-5 sm:gap-x-9">
           {[['3', 'competitions hosted'], ['7', 'research sessions'], ['0', 'rupees to join']].map(([n, what]) => <li key={what}><span className="title block text-4xl text-[#4fd8ea]">{n}</span><span className="text-sm text-[#d2cec6]">{what}</span></li>)}
         </ul>
