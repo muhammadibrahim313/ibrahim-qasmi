@@ -4,7 +4,7 @@ import bzu from '@/assets/companies/bzu.webp';
 import cohere from '@/assets/companies/cohere.webp';
 import ucIrvine from '@/assets/companies/uc-irvine.webp';
 const Education = () => {
-  const education: { degree: string; institution: string; location: string; period: string; status: string; focus: string; description: string; coursework?: string[]; achievements?: string[]; link?: [string, string] }[] = [
+  const education: { degree: string; institution: string; location: string; period: string; status: string; focus: string; description: string; coursework?: string[]; achievements?: string[]; link?: [string, string]; project?: [string, string] }[] = [
     {
       degree: "BS Information Technology",
       institution: "Government Graduate College Sahiwal, Bahauddin Zakariya University",
@@ -35,7 +35,7 @@ const Education = () => {
       period: "Autumn 2024",
       status: "Five weeks",
       focus: "Data science for bioengineering research",
-      description: "Taught by Prof. Chen Li and Prof. Faisal Nawab (UC Irvine) and Prof. Reem Khojah (UC San Diego). Weekly lectures and practice with real bioengineering data.",
+      description: "Taught by Prof. Chen Li and Prof. Faisal Nawab (UC Irvine) and Prof. Reem Khojah (UC San Diego). Weekly lectures and practice with real bioengineering data. Final project, with a team: a tool that finds, counts and measures cells in microscope photos.",
       coursework: [
         "Data science for engineers",
         "Bioengineering datasets"
@@ -43,7 +43,8 @@ const Education = () => {
       achievements: [
         "Wrote a summary of all five weeks for other students"
       ],
-      link: ["Website of the program", "https://sites.google.com/uci.edu/datascience4bioengineering/home"]
+      link: ["Website of the program", "https://sites.google.com/uci.edu/datascience4bioengineering/home"],
+      project: ["Open the cell tool", "https://huggingface.co/spaces/ibrahim313/Bioengineering_Query_Tool_image_based"]
     },
     {
       degree: "ML Summer School",
@@ -100,7 +101,9 @@ const Education = () => {
                   <h3 className="text-xl text-foreground mt-1">{edu.degree}</h3>
                   <p className="flex items-center gap-2.5 min-h-[2rem] text-foreground">{edu.institution.startsWith('Aspire') ? <Flag className="h-9 w-9 shrink-0 rounded-md bg-primary/10 p-2 text-primary" aria-hidden="true" /> : <img src={edu.institution.startsWith('Cohere') ? cohere : ucIrvine} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md" />}{edu.institution}</p>
                   <p className="text-sm text-muted-foreground mt-2">{edu.description}</p>
-                  {edu.link && <a href={edu.link[1]} target="_blank" rel="noopener noreferrer" className="self-start inline-flex items-center min-h-[44px] mt-auto text-sm font-semibold text-primary hover:underline underline-offset-4">{edu.link[0]}</a>}
+                  <div className="mt-auto flex flex-wrap gap-x-5">
+                    {[edu.project, edu.link].map(l => l?.[0] && <a key={l[1]} href={l[1]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline underline-offset-4">{l[0]}</a>)}
+                  </div>
                 </article>
               ))}
             </div>
