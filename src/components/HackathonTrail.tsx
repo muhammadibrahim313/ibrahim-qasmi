@@ -171,18 +171,17 @@ const HackathonTrail = () => {
       </div>
 
       <div className="mb-6 overflow-hidden rounded-2xl border border-border bg-card/40 transition-colors duration-500 hover:border-primary/60">
-        <h3>
-          <button type="button" aria-expanded={open} aria-controls="all-hackathons" onClick={() => setOpen(!open)} className="group/list grid w-full gap-x-8 gap-y-5 p-6 text-left sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
-            <span>
-              <span className="flex items-center gap-3 text-[1.75rem] leading-tight title text-foreground sm:text-[2.2rem]"><Award className="h-7 w-7 shrink-0 text-primary" aria-hidden="true" />My hackathons and certificates</span>
-              <span className="mt-2 block max-w-2xl text-base text-muted-foreground">More than 50 hackathons and competitions: 19 on LabLab.ai, 29 on Devpost, and others in person or on Kaggle. You can check {lablab.length + elsewhere.length + CARDS_ABOVE} of them: {CARDS_ABOVE} are in the cards above, {lablab.length + elsewhere.length} are in here, each with a certificate or a project.</span>
-            </span>
-            <span className="flex flex-wrap items-center gap-5">
-              <span className="fan flex" aria-hidden="true">{FAN.map(name => { const Icon = ICONS[name]; return <span key={name} className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-card bg-[hsl(var(--muted))] text-primary"><Icon className="h-5 w-5" /></span>; })}</span>
-              <span className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-primary px-6 font-semibold text-primary-foreground">{open ? 'Close' : 'Open the list'}<ChevronDown className={`h-5 w-5 transition-transform duration-700 ${open ? 'rotate-180' : ''}`} aria-hidden="true" /></span>
-            </span>
-          </button>
-        </h3>
+        {/* The whole head opens the list, and the names in the text have links of their own */}
+        <div className="group/list relative grid gap-x-8 gap-y-5 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <h3 className="flex items-center gap-3 text-[1.75rem] leading-tight title text-foreground sm:text-[2.2rem]"><Award className="h-7 w-7 shrink-0 text-primary" aria-hidden="true" />My hackathons and certificates</h3>
+            <p className="mt-2 max-w-2xl text-base text-muted-foreground"><b className="text-foreground">More than 50</b> hackathons and competitions: {([['19 on LabLab.ai', LABLAB], ['29 on Devpost', 'https://devpost.com/oppoibrahim23']] as const).map(([words, href], n) => <span key={href}>{n ? ', ' : ''}<a href={href} target="_blank" rel="noopener noreferrer" className="relative z-10 font-semibold text-primary grow-line">{words}</a></span>)}, and others on <a href="https://kaggle.ibrahimqasmi.com/competitions" target="_blank" rel="noopener noreferrer" className="relative z-10 font-semibold text-primary grow-line">Kaggle</a> or in person. Here you can check <b className="text-foreground">{lablab.length + elsewhere.length + CARDS_ABOVE} of them</b>: {CARDS_ABOVE} in the cards above and {lablab.length + elsewhere.length} in this list, each with a certificate or a project.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-5">
+            <span className="fan flex" aria-hidden="true">{FAN.map(name => { const Icon = ICONS[name]; return <span key={name} className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-card bg-[hsl(var(--muted))] text-primary"><Icon className="h-5 w-5" /></span>; })}</span>
+            <button type="button" aria-expanded={open} aria-controls="all-hackathons" onClick={() => setOpen(!open)} className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-primary px-6 font-semibold text-primary-foreground after:absolute after:inset-0 after:content-['']">{open ? 'Close' : 'Open the list'}<ChevronDown className={`h-5 w-5 transition-transform duration-700 ${open ? 'rotate-180' : ''}`} aria-hidden="true" /></button>
+          </div>
+        </div>
         <div id="all-hackathons" className={`drawer ${open ? 'open' : ''}`}><div>
           {[
             { name: 'LabLab.ai', logo: <img src={lablabLogo} alt="" className="h-9 w-9 rounded-md" />, link: LABLAB, linkText: 'My LabLab profile', list: lablab },
