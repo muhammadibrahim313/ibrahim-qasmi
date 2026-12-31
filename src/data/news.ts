@@ -1,5 +1,3 @@
-import newyork from '@/assets/newyork.jpg';
-
 /*
  * The news page, one line for each thing, oldest first in every year.
  *   d  month, as people read it      t  what happened     u  the link that shows it
@@ -45,7 +43,7 @@ export const YEARS: Year[] = [
     { d: 'April', t: 'LLM x Law Hackathon at Stanford', text: 'With Legal Buddy. One of us was in this room, three of us joined from Pakistan.', u: 'https://lnkd.in/p/d3sZtV2d', p: '/events/stanford-2.jpg' },
     { d: 'May', t: 'Agentic Startup RAG-a-thon in Palo Alto, by application only', u: 'https://lnkd.in/p/d4r35aVZ', p: '/events/ragathon-3.jpg' },
     { d: 'August', t: 'Second place at the Women’s Health Hackathon', text: 'With Team B-taji and HerPeriod.', u: '/certificates/womens-health-result.jpg' },
-    { d: 'August', t: 'On a billboard in Times Square', text: 'Topmate showed me in New York as one of its top 0.1% mentors.', u: newyork },
+    { d: 'August', t: 'On a billboard in Times Square', text: 'Topmate showed me in New York as one of its top 0.1% mentors.', u: '/events/times-square-side.webp' },
     { d: 'August', t: 'Most liked post of 785 teams at Co-Creating with GPT-5', u: PROOF + 'proof-5.jpg' },
     { d: 'August', t: 'I trained engineers for the Pakistan Engineering Council, 2,000+ in the course', u: LINKEDIN + 'generativeai-pec-aieducation-share-7400049963289788419-l-JQ/' },
     { d: 'September', t: 'Mentor for 65 teams in 48 hours, at the hackathon of the Pakistan Engineering Council', u: 'https://lnkd.in/p/dmK_dVuT' },

@@ -1,5 +1,5 @@
 import Go from '@/components/Go';
-import type { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 import harvardLogo from '@/assets/contests/harvard.webp';
 import mitLogo from '@/assets/contests/mit.webp';
 import berkeleyLogo from '@/assets/contests/berkeley.webp';
@@ -11,6 +11,7 @@ import physionetLogo from '@/assets/logos/physionet.webp';
 import { BRAND, LOGOS } from '@/data/logos';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import HackathonTrail from '@/components/HackathonTrail';
+import TimesSquare, { PHOTOS } from '@/components/TimesSquare';
 import useSeen from '@/components/useSeen';
 import KaggleJourney from '@/components/KaggleJourney';
 import CardLink from '@/components/CardLink';
@@ -24,11 +25,10 @@ import aurora from '@/assets/projects/hackathons/aurora-ai.webp';
 import pulsePrism from '@/assets/projects/hackathons/pulse-prism.webp';
 
 // Import achievement images
-import newyorkImage from '@/assets/newyork.jpg';
 import adventImage from '@/assets/advent.jpeg';
 import hackathonGoldImage from '@/assets/hackathon_gold.jpg';
 import topmateLogo from '@/assets/topmate-logo.jpg';
-import kaggleGMImage from '@/assets/kagglegm.jpg';
+import kaggleGMImage from '@/assets/journey/2024-05-30.webp';
 import calcioCertImage from '@/assets/certificate_calcio_fall_24.jpg';
 import harvardCertImage from '@/assets/certificates_harvard.jpg';
 import aiAstronatImage from '@/assets/ai_astronat_hack.jpg';
@@ -55,14 +55,15 @@ const LABLAB = 'https://lablab.build/ai-hackathons/';
 
 const Achievements = () => {
   const [big, seen] = useSeen<HTMLDivElement>();
+  const [photo, setPhoto] = useState(PHOTOS[0].src);
   const majorAchievements = [
     {
       title: "Featured on Times Square NYC",
       subtitle: "Topmate Top 0.1% Mentor",
       description: "My portrait on a billboard in New York, August 2025",
-      image: newyorkImage,
+      image: photo,
       icon: <img src={topmateLogo} alt="" className="h-11 w-11 rounded-lg object-cover" />,
-      light: 'bulbs-card',
+      light: 'film-card',
       links: [['My post', 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7367005967646969856/'], ['My Topmate page', 'https://topmate.io/ibrahim_qasmi']]
     },
     {
@@ -242,14 +243,13 @@ const Achievements = () => {
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative">
                 <div className="aspect-video relative overflow-hidden rounded-t-lg">
-                  <img
+                  {achievement.light === 'film-card' ? <TimesSquare onChange={setPhoto} /> : <img
                     src={achievement.image}
                     alt={achievement.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
                     loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  {achievement.light === 'bulbs-card' && <svg className="bulbs" aria-hidden="true"><rect className="halo" /><rect className="halo second" /><rect /><rect className="second" /></svg>}
+                  />}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 </div>
                 <CardHeader>
                   <div className="flex items-center gap-3">
