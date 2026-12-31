@@ -193,11 +193,11 @@ const HackathonTrail = () => {
                 <h4 className="flex items-center gap-3 text-2xl text-foreground">{group.logo}{group.name} <span className="text-base text-muted-foreground">{group.list.length}</span></h4>
                 <a href={group.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-primary"><span className="grow-line">{group.linkText}</span></a>
               </div>
-              <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {group.list.map((h, i) => {
                   const Icon = ICONS[h.repo ?? ''] ?? Trophy, cert = h.certUrl ?? (h.cert && `${LABLAB}/ai-hackathons/${h.cert}/certificate`);
                   return (
-                    <li key={h.event} style={{ '--i': i } as React.CSSProperties} className="flex gap-3.5 rounded-xl border border-border bg-card/60 p-4 pb-2 hover:bg-primary/5">
+                    <li key={h.event} style={{ '--i': i } as React.CSSProperties} className="flex gap-3.5 rounded-xl border border-border bg-card/60 p-4 pb-2 hover:border-primary/60 hover:bg-primary/5 lg:flex-col lg:gap-3">
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
                       <span className="flex min-w-0 flex-1 flex-col">
                         <span className="leading-snug text-foreground">{h.event}</span>
