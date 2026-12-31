@@ -200,7 +200,7 @@ const MentorshipVolunteering = () => {
               </div>
               <p className="text-sm text-primary mt-1">{b.role}</p>
               <p className="text-sm text-muted-foreground mt-2">{b.text}</p>
-              <p className="mt-auto pt-2 flex items-center min-h-[44px] text-sm font-semibold text-primary"><span className="grow-line">{b.label}</span></p>
+              <p className="mt-auto pt-2 flex text-sm font-semibold text-primary"><span className="group/open inline-flex items-center min-h-[44px]"><span className="grow-line">{b.label}</span></span></p>
             </article>
           ))}
         </div>

@@ -300,7 +300,7 @@ const Achievements = () => {
                       <h4 className="mt-1 text-xl leading-snug text-foreground"><CardLink href={win.proof} label={`${win.title}, see the proof`}>{win.title}</CardLink></h4>
                       <p className="mt-1.5 mb-3 text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">{win.built}.</span> {win.text}</p>
                       <p className="mt-auto flex items-center gap-6 min-h-[44px] text-sm font-semibold text-primary">
-                        <span aria-hidden="true" className="grow-line">See the proof</span>
+                        <span aria-hidden="true" className="group/open inline-flex items-center min-h-[44px]"><span className="grow-line">See the proof</span></span>
                         {win.event && <a href={win.event} target="_blank" rel="noopener noreferrer" aria-label={`Event page of ${win.title}`} className="relative z-10 inline-flex items-center min-h-[44px]"><span className="grow-line">Event page</span></a>}
                         <span className="ml-auto"><Go /></span>
                       </p>
