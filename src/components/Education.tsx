@@ -35,7 +35,7 @@ const Education = () => {
       period: "Autumn 2024",
       status: "Five weeks",
       focus: "Data science for bioengineering research",
-      description: "Taught by Prof. Chen Li and Prof. Faisal Nawab (UC Irvine) and Prof. Reem Khojah (UC San Diego). Weekly lectures and practice with real bioengineering data. Final project, with a team: a tool that finds, counts and measures cells in microscope photos.",
+      description: "Taught by Prof. Chen Li, Prof. Faisal Nawab and Prof. Reem Khojah, with real bioengineering data. Our final project is a tool that finds, counts and measures cells in microscope photos.",
       coursework: [
         "Data science for engineers",
         "Bioengineering datasets"
@@ -53,7 +53,7 @@ const Education = () => {
       period: "2 to 14 July 2025",
       status: "Two weeks",
       focus: "Machine learning",
-      description: "Two weeks of machine learning with the open science community of Cohere Labs.",
+      description: "From the math behind models to transformers, diffusion and web agents, with speakers from Google DeepMind, Meta AI, Adobe and MIT. It ended with a mentoring session by Sara Hooker.",
       link: ["See the certificate", "/certificates/cohere-ml-summer-school.jpg"]
     },
     {
@@ -63,7 +63,7 @@ const Education = () => {
       period: "2026",
       status: "Nine weeks",
       focus: "Leadership",
-      description: "Goals, communication and critical thinking, designed by professors of Harvard Business School. 10,588 people of my cohort finished it.",
+      description: "40 hours about goals, communication and critical thinking, designed by professors of Harvard Business School. Of 50,284 students who were accepted, 10,588 finished. I am one of them.",
       link: ["See my post", "https://www.linkedin.com/feed/update/urn:li:ugcPost:7481250798665007105/"]
     }
   ];
