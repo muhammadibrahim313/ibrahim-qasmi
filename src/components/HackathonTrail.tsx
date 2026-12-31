@@ -114,11 +114,11 @@ const elsewhere: Entry[] = [
 /** Shown as cards above: Women's Health, WordSprint, ULEFUSA and the three on-site ones. */
 const CARDS_ABOVE = 6;
 
-const FEW = 6;
+/** The icons next to the button */
+const FAN = ['Third-Chair', 'Deep-Love', 'TeleGuide', 'DataVue', 'Humans-to-Mars'];
 
 const HackathonTrail = () => {
-  const [open, setOpen] = useState<string[]>([]);
-  const toggle = (name: string) => setOpen(open.includes(name) ? open.filter(n => n !== name) : [...open, name]);
+  const [open, setOpen] = useState(false);
 
   return (
     <div id="hackathons" className="mb-16 scroll-mt-24">
@@ -170,64 +170,54 @@ const HackathonTrail = () => {
         ))}
       </div>
 
-      <h3 className="sub mb-3 flex items-center gap-3">
-        <Award className="h-6 w-6 text-primary flex-shrink-0" />
-        {lablab.length + elsewhere.length + CARDS_ABOVE} Hackathons You Can Check
-      </h3>
-      <p className="text-muted-foreground mb-6 max-w-3xl">
-        I have entered more than 50 hackathons and competitions: 19 on LabLab.ai, 29 on Devpost, and others in person or on Kaggle. These are the ones with a certificate, a project or a photo to show: {CARDS_ABOVE} are in the cards above, the rest are in these two lists.
-      </p>
-      {[
-        { name: 'LabLab.ai', logo: <img src={lablabLogo} alt="" className="h-7 w-7 rounded" />, link: LABLAB, linkText: 'My LabLab profile', list: lablab },
-        { name: 'Devpost, Kaggle and others', logo: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-7 w-7" style={{ color: BRAND.Devpost }}><path d={LOGOS.Devpost} /></svg>, link: 'https://devpost.com/oppoibrahim23', linkText: 'My Devpost profile', list: elsewhere },
-      ].map((group) => (
-      <div key={group.name} className="mb-6 overflow-hidden rounded-xl border border-border bg-card/40">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border bg-primary/10 pl-4 sm:pl-5 pr-3 py-2">
-        <h4 className="text-xl">
-          <button type="button" aria-expanded={open.includes(group.name)} onClick={() => toggle(group.name)} className="group/list flex items-center gap-3 min-h-[44px] text-left hover:text-primary transition-colors duration-300">
-            {group.logo}{group.name}
-            <span className="flex items-center gap-1.5 rounded-full border border-primary/40 px-3 py-1 text-sm font-semibold text-primary group-hover/list:bg-primary group-hover/list:text-primary-foreground transition-colors duration-300">{group.list.length} <ChevronDown className={`h-4 w-4 transition-transform duration-500 ease-out ${open.includes(group.name) ? 'rotate-180' : ''}`} aria-hidden="true" /></span>
-          </button>
-        </h4>
-        <a href={group.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-2 text-sm font-semibold text-primary"><span className="grow-line">{group.linkText}</span></a>
-      </div>
-      <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 px-2 sm:px-3">
-        {group.list.slice(0, open.includes(group.name) ? undefined : FEW).map((h) => (
-          <li key={h.event} className="flex items-start gap-3 py-3 px-2 border-b border-border hover:bg-primary/5 transition-colors duration-300 animate-in fade-in duration-500">
-            {(() => { const Icon = ICONS[h.repo ?? ''] ?? Trophy; return <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>; })()}
-            <span className="flex-1 min-w-0 text-sm sm:text-base">
-              {h.event}
-              {(h.result || h.cert || h.certUrl) && (
-                <span className="block text-xs mt-0.5">
-                  {h.result && <span className="font-semibold text-primary mr-3">{h.result}</span>}
-                  {(h.cert || h.certUrl) && (
-                    <a href={h.certUrl ?? `${LABLAB}/ai-hackathons/${h.cert}/certificate`} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline underline-offset-2 hover:text-primary" aria-label={`Certificate: ${h.event}`}>
-                      Certificate
-                    </a>
-                  )}
-                </span>
-              )}
+      <div className="mb-6 overflow-hidden rounded-2xl border border-border bg-card/40 transition-colors duration-500 hover:border-primary/60">
+        <h3>
+          <button type="button" aria-expanded={open} aria-controls="all-hackathons" onClick={() => setOpen(!open)} className="group/list grid w-full gap-x-8 gap-y-5 p-6 text-left sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <span>
+              <span className="flex items-center gap-3 text-[1.75rem] leading-tight title text-foreground sm:text-[2.2rem]"><Award className="h-7 w-7 shrink-0 text-primary" aria-hidden="true" />My hackathons and certificates</span>
+              <span className="mt-2 block max-w-2xl text-base text-muted-foreground">More than 50 hackathons and competitions: 19 on LabLab.ai, 29 on Devpost, and others in person or on Kaggle. You can check {lablab.length + elsewhere.length + CARDS_ABOVE} of them: {CARDS_ABOVE} are in the cards above, {lablab.length + elsewhere.length} are in here, each with a certificate or a project.</span>
             </span>
-            {h.repo && (
-              <a
-                href={REPO + h.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline whitespace-nowrap"
-              >
-                <Github className="h-3.5 w-3.5" />
-                {h.built}
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
-      <button type="button" aria-expanded={open.includes(group.name)} aria-label={`${open.includes(group.name) ? 'Show less' : 'See all'}: ${group.name}`} onClick={() => toggle(group.name)} className="mx-4 sm:mx-5 my-1 min-h-[48px] text-primary font-semibold"><span className="grow-line">{open.includes(group.name) ? 'Show less' : `See all ${group.list.length}`}</span></button>
+            <span className="flex flex-wrap items-center gap-5">
+              <span className="fan flex" aria-hidden="true">{FAN.map(name => { const Icon = ICONS[name]; return <span key={name} className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-card bg-[hsl(var(--muted))] text-primary"><Icon className="h-5 w-5" /></span>; })}</span>
+              <span className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-primary px-6 font-semibold text-primary-foreground">{open ? 'Close' : 'Open the list'}<ChevronDown className={`h-5 w-5 transition-transform duration-700 ${open ? 'rotate-180' : ''}`} aria-hidden="true" /></span>
+            </span>
+          </button>
+        </h3>
+        <div id="all-hackathons" className={`drawer ${open ? 'open' : ''}`}><div>
+          {[
+            { name: 'LabLab.ai', logo: <img src={lablabLogo} alt="" className="h-9 w-9 rounded-md" />, link: LABLAB, linkText: 'My LabLab profile', list: lablab },
+            { name: 'Devpost, Kaggle and others', logo: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-9 w-9" style={{ color: BRAND.Devpost }}><path d={LOGOS.Devpost} /></svg>, link: 'https://devpost.com/oppoibrahim23', linkText: 'My Devpost profile', list: elsewhere },
+          ].map((group) => (
+            <div key={group.name} className="border-t border-border px-4 pb-6 pt-5 sm:px-8">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6">
+                <h4 className="flex items-center gap-3 text-2xl text-foreground">{group.logo}{group.name} <span className="text-base text-muted-foreground">{group.list.length}</span></h4>
+                <a href={group.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-primary"><span className="grow-line">{group.linkText}</span></a>
+              </div>
+              <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {group.list.map((h, i) => {
+                  const Icon = ICONS[h.repo ?? ''] ?? Trophy, cert = h.certUrl ?? (h.cert && `${LABLAB}/ai-hackathons/${h.cert}/certificate`);
+                  return (
+                    <li key={h.event} style={{ '--i': i } as React.CSSProperties} className="flex gap-3.5 rounded-xl border border-border bg-card/60 p-4 pb-2 hover:bg-primary/5">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="leading-snug text-foreground">{h.event}</span>
+                        {h.result && <span className="mt-0.5 text-sm font-semibold text-primary">{h.result}</span>}
+                        <span className="mt-auto flex flex-wrap gap-x-5">
+                          {h.repo && <a href={REPO + h.repo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary"><Github className="h-3.5 w-3.5" aria-hidden="true" /><span className="grow-line">{h.built}</span></a>}
+                          {cert && <a href={cert} target="_blank" rel="noopener noreferrer" aria-label={`Certificate: ${h.event}`} className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary"><span className="grow-line">Certificate</span></a>}
+                        </span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div></div>
       </div>
-      ))}
       <p className="text-sm text-muted-foreground">
         More certificates, from NASA, Harvard, Cohere Labs and others, are on my{' '}
-        <a href="https://research.ibrahimqasmi.com/#awards" target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:underline">
+        <a href="https://research.ibrahimqasmi.com/#awards" target="_blank" rel="noopener noreferrer" className="text-primary font-medium grow-line">
           research site
         </a>
         .
