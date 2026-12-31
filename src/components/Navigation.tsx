@@ -127,9 +127,14 @@ const Navigation = () => {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth'
-      });
+      // Gliding through half of the page is slow and stutters. From far away: jump near, then glide the rest
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const way = element.getBoundingClientRect().top, near = window.innerHeight * 0.9;
+      if (!calm && Math.abs(way) > window.innerHeight * 2.5) {
+        window.scrollTo({ top: window.scrollY + way - Math.sign(way) * near, behavior: 'instant' });
+        document.getElementById('main-content')?.animate({ opacity: [0, 1] }, { duration: 450, easing: 'ease-out' });
+      }
+      element.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
     }
     setIsMenuOpen(false);
     setIsDropdownOpen(false);
@@ -160,7 +165,7 @@ const Navigation = () => {
               e.stopPropagation();
               scrollToSection('home');
             }} aria-label="Go to top" style={{
-              animation: 'slideInLeft 0.7s cubic-bezier(.22,1,.36,1) 0.15s both'
+              animation: 'slideInLeft 0.4s cubic-bezier(.22,1,.36,1) 0.06s both'
             }} className="font-bold text-primary hover:text-primary/80 transition-colors text-3xl">MIQ
             </button>
 
@@ -170,12 +175,12 @@ const Navigation = () => {
                 e.stopPropagation();
                 scrollToSection(item.id);
               }} className={`px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 ${activeSection === item.id ? 'text-primary bg-primary/10' : 'text-foreground hover:text-primary hover:bg-primary/5'}`} aria-label={`Navigate to ${item.label} section`} style={{
-                animation: `slideInRight 0.7s cubic-bezier(.22,1,.36,1) ${0.18 + index * 0.06}s both`
+                animation: `slideInRight 0.4s cubic-bezier(.22,1,.36,1) ${0.08 + index * 0.03}s both`
               }}>
                       {item.label}
                     </button>)}
                   
-                  <a href="/services" onClick={e => e.stopPropagation()} className="px-3 py-2 text-sm font-medium rounded-md text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-200" style={{ animation: 'slideInRight 0.7s cubic-bezier(.22,1,.36,1) 0.3s both' }}>Services</a>
+                  <a href="/services" onClick={e => e.stopPropagation()} className="px-3 py-2 text-sm font-medium rounded-md text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-200" style={{ animation: 'slideInRight 0.4s cubic-bezier(.22,1,.36,1) 0.2s both' }}>Services</a>
 
                   {/* More dropdown */}
                   <div className="relative">
@@ -183,19 +188,19 @@ const Navigation = () => {
                   e.stopPropagation();
                   setIsDropdownOpen(!isDropdownOpen);
                 }} className="flex items-center px-3 py-2 text-sm font-medium rounded-md text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-200" aria-label="More navigation options" aria-expanded={isDropdownOpen} style={{
-                  animation: `slideInRight 0.7s cubic-bezier(.22,1,.36,1) 0.35s both`
+                  animation: `slideInRight 0.4s cubic-bezier(.22,1,.36,1) 0.2s both`
                 }}>
                       More
                       <ChevronDown className={`ml-1 h-4 w-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
                     </button>
                     
-                    {isDropdownOpen && <div id="nav-dropdown" className="absolute right-0 top-12 w-60 glass-list rounded-xl animate-in fade-in-0 slide-in-from-top-2 duration-500">
+                    {isDropdownOpen && <div id="nav-dropdown" className="absolute right-0 top-12 w-60 glass-list rounded-xl animate-in fade-in-0 slide-in-from-top-2 duration-300">
                         <div className="py-2 space-y-1">
                           {secondaryNavItems.map((item, index) => <button key={item.id} onClick={e => {
                       e.stopPropagation();
                       scrollToSection(item.id);
                     }} className={`w-full text-left px-5 py-2 text-sm font-medium transition-all duration-200 hover:text-primary hover:bg-primary/5 ${activeSection === item.id ? 'text-primary bg-primary/10' : 'text-foreground'}`} aria-label={`Navigate to ${item.label} section`} style={{
-                      animation: `fadeInUp 0.5s cubic-bezier(.22,1,.36,1) ${index * 0.035}s both`
+                      animation: `fadeInUp 0.3s cubic-bezier(.22,1,.36,1) ${index * 0.018}s both`
                     }}>
                               {item.label}
                             </button>)}
@@ -210,16 +215,16 @@ const Navigation = () => {
                 e.stopPropagation();
                 scrollToSection(item.id);
               }} className={`px-2 py-1 text-xs font-medium rounded transition-all duration-200 ${activeSection === item.id ? 'text-primary bg-primary/10' : 'text-foreground hover:text-primary hover:bg-primary/5'}`} aria-label={`Navigate to ${item.label} section`} style={{
-                animation: `slideInRight 0.7s cubic-bezier(.22,1,.36,1) ${0.18 + index * 0.06}s both`
+                animation: `slideInRight 0.4s cubic-bezier(.22,1,.36,1) ${0.08 + index * 0.03}s both`
               }}>
                       {item.label}
                     </button>)}
-                  <a href="/services" onClick={e => e.stopPropagation()} className="px-2 py-1 text-xs font-medium rounded text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-200" style={{ animation: 'slideInRight 0.7s cubic-bezier(.22,1,.36,1) 0.22s both' }}>Services</a>
+                  <a href="/services" onClick={e => e.stopPropagation()} className="px-2 py-1 text-xs font-medium rounded text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-200" style={{ animation: 'slideInRight 0.4s cubic-bezier(.22,1,.36,1) 0.2s both' }}>Services</a>
                   <button onClick={e => {
                 e.stopPropagation();
                 setIsDropdownOpen(!isDropdownOpen);
               }} className="px-2 py-1 text-xs font-medium rounded text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-200" style={{
-                animation: `slideInRight 0.7s cubic-bezier(.22,1,.36,1) 0.25s both`
+                animation: `slideInRight 0.4s cubic-bezier(.22,1,.36,1) 0.2s both`
               }}>
                     More
                   </button>
@@ -234,7 +239,7 @@ const Navigation = () => {
                 scrollToSection(item.id);
                 setIsDropdownOpen(false);
               }} className={`w-full text-left px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${activeSection === item.id ? 'text-primary bg-primary/10' : 'text-foreground hover:text-primary hover:bg-primary/5'}`} aria-label={`Navigate to ${item.label} section`} style={{
-                animation: `fadeInUp 0.5s cubic-bezier(.22,1,.36,1) ${index * 0.035}s both`
+                animation: `fadeInUp 0.3s cubic-bezier(.22,1,.36,1) ${index * 0.018}s both`
               }}>
                         {item.label}
                       </button>)}
