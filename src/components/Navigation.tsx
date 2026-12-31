@@ -79,6 +79,18 @@ const Navigation = () => {
       }
     };
     
+    // The menu stays open after a choice. It goes away when somebody moves on in the page
+    let moved = 0;
+    const handleMove = (event: Event) => {
+      if (document.getElementById('expandable-navbar')?.contains(event.target as Node)) return;
+      moved += event instanceof WheelEvent ? Math.abs(event.deltaY) : 12;
+      if (moved < 120) return;
+      moved = 0;
+      setIsExpanded(false);
+      setIsDropdownOpen(false);
+    };
+    const handleStart = () => { moved = 0; };
+    
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsExpanded(false);
@@ -89,11 +101,17 @@ const Navigation = () => {
     window.addEventListener('scroll', handleScroll);
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleEscape);
+    window.addEventListener('wheel', handleMove, { passive: true });
+    window.addEventListener('touchmove', handleMove, { passive: true });
+    document.addEventListener('pointerdown', handleStart);
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleEscape);
+      window.removeEventListener('wheel', handleMove);
+      window.removeEventListener('touchmove', handleMove);
+      document.removeEventListener('pointerdown', handleStart);
     };
   }, []);
   const handleNavbarMouseEnter = () => {
@@ -103,7 +121,7 @@ const Navigation = () => {
   };
   const handleNavbarClick = () => {
     if (window.innerWidth < 1024) {
-      setIsExpanded(!isExpanded);
+      setIsExpanded(true);
     }
   };
   const scrollToSection = (sectionId: string) => {
@@ -115,7 +133,6 @@ const Navigation = () => {
     }
     setIsMenuOpen(false);
     setIsDropdownOpen(false);
-    setIsExpanded(false);
   };
   return <>
       <a href="#main-content" className="skip-link" onFocus={e => e.currentTarget.focus()}>
