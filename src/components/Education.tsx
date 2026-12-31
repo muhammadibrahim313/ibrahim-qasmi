@@ -1,7 +1,7 @@
-import { Flag } from 'lucide-react';
 import SiteLink from '@/components/SiteLink';
 import bzu from '@/assets/companies/bzu.webp';
 import cohere from '@/assets/companies/cohere.webp';
+import aspire from '@/assets/companies/aspire.webp';
 import ucIrvine from '@/assets/companies/uc-irvine.webp';
 const Education = () => {
   const education: { degree: string; institution: string; location: string; period: string; status: string; focus: string; description: string; coursework?: string[]; achievements?: string[]; link?: [string, string]; project?: [string, string] }[] = [
@@ -99,7 +99,7 @@ const Education = () => {
                 <article key={edu.degree} className="flex flex-col rounded-lg border border-border bg-card/50 p-5 pb-3 hover:border-primary transition-colors duration-500">
                   <p className="text-sm text-primary font-semibold">{edu.period} · {edu.status}</p>
                   <h3 className="text-xl text-foreground mt-1">{edu.degree}</h3>
-                  <p className="flex items-center gap-2.5 min-h-[2rem] text-foreground">{edu.institution.startsWith('Aspire') ? <Flag className="h-9 w-9 shrink-0 rounded-md bg-primary/10 p-2 text-primary" aria-hidden="true" /> : <img src={edu.institution.startsWith('Cohere') ? cohere : ucIrvine} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md" />}{edu.institution}</p>
+                  <p className="flex items-center gap-2.5 min-h-[2rem] text-foreground"><img src={edu.institution.startsWith('Aspire') ? aspire : edu.institution.startsWith('Cohere') ? cohere : ucIrvine} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md" />{edu.institution}</p>
                   <p className="text-sm text-muted-foreground mt-2">{edu.description}</p>
                   <div className="mt-auto flex flex-wrap gap-x-5">
                     {[edu.project, edu.link].map(l => l?.[0] && <a key={l[1]} href={l[1]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-primary"><span className="grow-line">{l[0]}</span></a>)}
