@@ -7,6 +7,7 @@ import arcPrize from '@/assets/logos/arc-prize.webp';
 import csiro from '@/assets/logos/csiro.webp';
 import deepPast from '@/assets/logos/deep-past.webp';
 import groq from '@/assets/logos/groq.webp';
+import hec from '@/assets/logos/hec.webp';
 import ijcai from '@/assets/logos/ijcai.webp';
 import physionet from '@/assets/logos/physionet.webp';
 import recod from '@/assets/logos/recod.webp';
@@ -59,6 +60,7 @@ const NAMES: [string, ReactNode, string, string][] = [
   ['Deep Past', picture(deepPast), 'Silver medal', KAGGLE + '/deep-past-initiative-machine-translation'],
   ['GitHub', mark('GitHub'), 'The code of my projects', 'https://github.com/muhammadibrahim313'],
   ['UC Berkeley', picture(berkeley), 'CALICO, bronze tier', PROOF + 'proof-7.jpg'],
+  ['HEC Pakistan', picture(hec), 'Judge and mentor, AI hackathon', '/certificates/hec.jpg'],
   ['DeepSeek', mark('DeepSeek'), 'Hackathon with DeepSeek', LAB + 'fall-in-love-with-deepseek'],
   ['PhysioNet', picture(physionet), 'Bronze medal', KAGGLE + '/physionet-ecg-image-digitization'],
   ['ARC Prize', picture(arcPrize), 'ARC-AGI-2', KAGGLE + '#arc-prize-2026-arc-agi-2'],
