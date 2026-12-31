@@ -6,7 +6,7 @@ import ImageViewer from '@/components/ImageViewer';
 import ScrollToTop from '@/components/ScrollToTop';
 import ModeSwitch from '@/components/ModeSwitch';
 import { SERVICES } from '@/data/services';
-import portrait from '@/assets/profile-image.png';
+import portrait from '@/assets/profile-image.webp';
 
 const STEPS = [['You write to me', 'A few questions, nothing long.'], ['I read it myself', 'If I can help, I tell you how. If not, I say so.'], ['We talk', 'By video, mostly on a weekend. The first 23 minutes are free.'], ['We go on, if you like', 'First we agree on what, when and how much.']];
 

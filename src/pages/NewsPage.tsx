@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import ImageViewer from '@/components/ImageViewer';
 import ModeSwitch from '@/components/ModeSwitch';
 import ScrollToTop from '@/components/ScrollToTop';
-import portrait from '@/assets/profile-image.png';
+import portrait from '@/assets/profile-image.webp';
 import { YEARS } from '@/data/news';
 
 const isPicture = (u: string) => /\.(jpe?g|png|webp)$/i.test(u);

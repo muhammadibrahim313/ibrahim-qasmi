@@ -4,7 +4,7 @@ import AskBox from '@/components/AskBox';
 import ImageViewer from '@/components/ImageViewer';
 import ScrollToTop from '@/components/ScrollToTop';
 import ModeSwitch from '@/components/ModeSwitch';
-import portrait from '@/assets/profile-image.png';
+import portrait from '@/assets/profile-image.webp';
 import { ANSWERS, THOUGHTS } from '@/data/thoughts';
 
 const FIRST = 9;
