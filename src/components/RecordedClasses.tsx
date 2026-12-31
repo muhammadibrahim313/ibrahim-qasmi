@@ -5,7 +5,13 @@ import fineTuning from '@/assets/classes/fine-tuning.webp';
 import agents from '@/assets/classes/agents.webp';
 import numpyPandas from '@/assets/classes/numpy-pandas.webp';
 import gitGithub from '@/assets/classes/git-github.webp';
-import researchLab from '@/assets/classes/research-lab.webp';
+import lab1 from '@/assets/lab/1.webp';
+import lab2 from '@/assets/lab/2.webp';
+import lab3 from '@/assets/lab/3.webp';
+import lab4 from '@/assets/lab/4.webp';
+import lab5 from '@/assets/lab/5.webp';
+import lab6 from '@/assets/lab/6.webp';
+import lab7 from '@/assets/lab/7.webp';
 import { Card } from '@/components/ui/card';
 
 const classes: {
@@ -62,6 +68,17 @@ const CODESTART = [
   { name: 'Git and GitHub', length: '1 h 29 min', href: 'https://www.youtube.com/watch?v=d5ui4u4qlUk', image: gitGithub },
 ];
 
+/** Seven evenings, in the order to watch them */
+const LAB = [
+  { name: 'Read a paper', length: '1 h 46', href: 'https://www.youtube.com/watch?v=IMJx7ECaIEk', image: lab1 },
+  { name: 'Find a gap', length: '1 h 49', href: 'https://www.youtube.com/watch?v=fiJni4jwVuo', image: lab2 },
+  { name: 'Is the gap real?', length: '1 h 53', href: 'https://www.youtube.com/watch?v=lGJdD1jZDdo', image: lab3 },
+  { name: 'Plan the paper', length: '1 h 45', href: 'https://www.youtube.com/watch?v=ln9pncI2niw', image: lab4 },
+  { name: 'Extra: LaTeX', length: '1 h 10', href: 'https://www.youtube.com/watch?v=2XXJIIBPfok', image: lab5 },
+  { name: 'The first experiment', length: '1 h 10', href: 'https://www.youtube.com/watch?v=-VfKmHZJ5I0', image: lab6 },
+  { name: 'Publish it', length: '1 h 21', href: 'https://www.youtube.com/watch?v=vVOQ_LU0WZc', image: lab7 },
+];
+
 const PLAYLIST = 'https://www.youtube.com/playlist?list=PLJPlXj5tLhiE';
 
 /** "Watch", or "Watch part 2" where a class has more than one video */
@@ -116,18 +133,28 @@ const RecordedClasses = () => (
         </div>
       </div>
     </Card>
-    {/* My own series: six evenings and one extra, in one wide box */}
-    <Card className="group relative mt-4 sm:mt-6 grid lg:grid-cols-[1.15fr_1fr] items-center overflow-hidden border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
-      <img src={researchLab} alt="The covers of the six research sessions" width={784} height={294} loading="lazy" className="w-full bg-white" />
-      <div className="p-6 lg:px-8">
-        <h4 className="text-xl text-foreground"><CardLink href={PLAYLIST} label="Research from Zero, watch the playlist on YouTube">Research from Zero, in Urdu</CardLink></h4>
-        <p className="text-sm text-primary mt-1">BTAJI Crew Research Lab, June and July 2026, with Zulqarnain Ali</p>
-        <p className="text-sm text-muted-foreground mt-2">Six Saturdays, free for everyone: read a paper, find a real gap, run the first experiment, publish. With one extra session on LaTeX.</p>
-        <div className="pt-2 flex flex-wrap gap-x-5">
-          <a href={PLAYLIST} target="_blank" rel="noopener noreferrer" className={link}><Play className="mr-1.5 h-3.5 w-3.5 fill-current" aria-hidden="true" /><span className="grow-line">Watch all sessions</span></a>
-          <a href="https://github.com/muhammadibrahim313/btaji-crew-research-lab" target="_blank" rel="noopener noreferrer" className={link}><span className="grow-line">Slides and notebooks</span></a>
+    {/* My own series: every evening has its cover, and the last field opens all of them */}
+    <Card className="mt-4 sm:mt-6 border-border bg-card/50 p-5 sm:p-7">
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
+        <div>
+          <h4 className="text-2xl text-foreground">Research from Zero, in Urdu</h4>
+          <p className="text-sm text-primary mt-1">BTAJI Crew Research Lab, June and July 2026, with Zulqarnain Ali</p>
+          <p className="text-sm text-muted-foreground mt-2 max-w-2xl">Six Saturdays, free for everyone: from your first paper to your own. With one extra session on LaTeX, by Naima Yaqub.</p>
         </div>
+        <a href="https://github.com/muhammadibrahim313/btaji-crew-research-lab" target="_blank" rel="noopener noreferrer" className={link}><span className="grow-line">Slides and notebooks</span></a>
       </div>
+      <ol className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4 sm:gap-x-4">
+        {LAB.map(v => (
+          <li key={v.href}><a href={v.href} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${v.name}, ${v.length} minutes, on YouTube`} className="group/video block">
+            <span className="relative block aspect-video overflow-hidden rounded-md">
+              <img src={v.image} alt="" loading="lazy" className="h-full w-full object-cover object-left transition-transform duration-700 group-hover/video:scale-105" />
+              <span aria-hidden="true" className="absolute inset-0 hidden items-center justify-center bg-black/45 opacity-0 transition-opacity duration-500 group-hover/video:opacity-100 [@media(hover:hover)]:flex"><span className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-lg"><Play className="h-5 w-5 translate-x-px fill-current text-[#e11d1d]" /></span></span>
+            </span>
+            <span className="mt-2 flex items-baseline justify-between gap-2 text-sm"><span className="font-semibold text-foreground transition-colors group-hover/video:text-primary">{v.name}</span><span className="shrink-0 text-muted-foreground">{v.length}</span></span>
+          </a></li>
+        ))}
+        <li><a href={PLAYLIST} target="_blank" rel="noopener noreferrer" className="group/video flex aspect-video flex-col items-center justify-center gap-2 rounded-md border border-primary/50 text-center font-semibold text-primary transition-colors duration-500 hover:bg-primary hover:text-primary-foreground"><Play className="h-6 w-6 fill-current" aria-hidden="true" />Watch all seven</a></li>
+      </ol>
     </Card>
     <p className="mt-6 text-muted-foreground">
       All my classes, with the code and the steps, are in one place:{' '}
