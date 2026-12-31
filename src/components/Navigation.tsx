@@ -79,22 +79,21 @@ const Navigation = () => {
       }
     };
     
-    const handleMouseLeave = () => {
-      // Only auto-collapse on desktop after a delay
-      if (window.innerWidth >= 1024) {
-        setTimeout(() => {
-          setIsExpanded(false);
-          setIsDropdownOpen(false);
-        }, 500);
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsExpanded(false);
+        setIsDropdownOpen(false);
       }
     };
     
     window.addEventListener('scroll', handleScroll);
     document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
     };
   }, []);
   const handleNavbarMouseEnter = () => {
@@ -116,31 +115,25 @@ const Navigation = () => {
     }
     setIsMenuOpen(false);
     setIsDropdownOpen(false);
+    setIsExpanded(false);
   };
   return <>
       <a href="#main-content" className="skip-link" onFocus={e => e.currentTarget.focus()}>
         Skip to Content
       </a>
       
-      <nav id="expandable-navbar" className="fixed top-6 left-1/2 transform -translate-x-1/2 z-40" style={{
-      perspective: '1000px'
-    }} onMouseEnter={handleNavbarMouseEnter} onClick={handleNavbarClick}>
+      <nav id="expandable-navbar" className="fixed top-6 left-1/2 transform -translate-x-1/2 z-40" onMouseEnter={handleNavbarMouseEnter} onClick={handleNavbarClick}>
         <div className={`
-            relative bg-background/95 backdrop-blur-md border border-border shadow-lg
+            glass relative
             transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
             ${isExpanded ? 'rounded-2xl w-[90vw] max-w-6xl' : 'rounded-full w-48 lg:w-56'}
-          `} style={{
-        transformStyle: 'preserve-3d',
-        transform: isExpanded ? 'rotateY(0deg) scale(1)' : 'rotateY(-2deg) scale(1)',
-        boxShadow: isExpanded ? '0 25px 50px -12px rgba(8, 145, 178, 0.25), 0 0 40px rgba(8, 145, 178, 0.1)' : '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
-        willChange: 'transform, width, border-radius'
-      }}>
+          `}>
           {/* Collapsed State - Logo Only */}
-          {!isExpanded && <div className="flex items-center justify-center h-14 px-6">
+          {!isExpanded && <div className="flex items-center justify-center h-14">
               <button onClick={e => {
             e.stopPropagation();
-            scrollToSection('home');
-          }} className="text-lg lg:text-xl font-bold text-primary hover:text-primary/80 transition-colors" aria-label="Go to top">
+            setIsExpanded(true);
+          }} className="h-full w-full text-lg lg:text-xl font-bold text-primary hover:text-primary/80 transition-colors" aria-label="Ibrahim Qasmi, open the menu" aria-expanded={false}>
                 <span className="hidden sm:inline">Ibrahim Qasmi</span>
                 <span className="sm:hidden">IQ</span>
               </button>
@@ -184,14 +177,12 @@ const Navigation = () => {
                       <ChevronDown className={`ml-1 h-4 w-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
                     </button>
                     
-                    {isDropdownOpen && <div id="nav-dropdown" className="absolute right-0 top-12 w-56 bg-card/95 backdrop-blur-sm border border-border rounded-lg shadow-lg animate-in fade-in-0 zoom-in-95 duration-200" style={{
-                  boxShadow: '0 20px 25px -5px rgba(8, 145, 178, 0.1), 0 10px 10px -5px rgba(8, 145, 178, 0.04)'
-                }}>
+                    {isDropdownOpen && <div id="nav-dropdown" className="absolute right-0 top-12 w-60 glass-list rounded-xl animate-in fade-in-0 zoom-in-95 duration-200">
                         <div className="py-2 space-y-1">
                           {secondaryNavItems.map((item, index) => <button key={item.id} onClick={e => {
                       e.stopPropagation();
                       scrollToSection(item.id);
-                    }} className={`w-full text-left px-4 py-2 text-sm font-medium rounded-md mx-2 transition-all duration-200 hover:text-primary hover:bg-primary/5 ${activeSection === item.id ? 'text-primary bg-primary/10' : 'text-foreground'}`} aria-label={`Navigate to ${item.label} section`} style={{
+                    }} className={`w-full text-left px-5 py-2 text-sm font-medium transition-all duration-200 hover:text-primary hover:bg-primary/5 ${activeSection === item.id ? 'text-primary bg-primary/10' : 'text-foreground'}`} aria-label={`Navigate to ${item.label} section`} style={{
                       animation: `fadeInUp 0.2s ease-out ${index * 0.03}s both`
                     }}>
                               {item.label}
@@ -224,7 +215,7 @@ const Navigation = () => {
               </div>
 
               {/* Mobile Dropdown */}
-              {isDropdownOpen && <div className="lg:hidden border-t border-border bg-card/95 backdrop-blur-sm rounded-b-2xl">
+              {isDropdownOpen && <div className="lg:hidden border-t border-foreground/10">
                   <div className="py-4 px-6 space-y-1 max-h-60 overflow-y-auto">
                     {[...primaryNavItems.slice(2), ...secondaryNavItems].map((item, index) => <button key={item.id} onClick={e => {
                 e.stopPropagation();
