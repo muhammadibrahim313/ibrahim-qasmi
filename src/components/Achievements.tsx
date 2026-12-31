@@ -11,8 +11,7 @@ import physionetLogo from '@/assets/logos/physionet.webp';
 import { BRAND, LOGOS } from '@/data/logos';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import HackathonTrail from '@/components/HackathonTrail';
-import TimesSquare, { PHOTOS } from '@/components/TimesSquare';
-import useSeen from '@/components/useSeen';
+import Film, { type Shot } from '@/components/Film';
 import KaggleJourney from '@/components/KaggleJourney';
 import CardLink from '@/components/CardLink';
 import { ArrowRight, Trophy, Award, Medal, Code } from 'lucide-react';
@@ -28,6 +27,7 @@ import pulsePrism from '@/assets/projects/hackathons/pulse-prism.webp';
 import adventImage from '@/assets/advent.jpeg';
 import hackathonGoldImage from '@/assets/hackathon_gold.jpg';
 import topmateLogo from '@/assets/topmate-logo.jpg';
+import numberOneImage from '@/assets/journey/2026-06-04.webp';
 import kaggleGMImage from '@/assets/journey/2024-05-30.webp';
 import calcioCertImage from '@/assets/certificate_calcio_fall_24.jpg';
 import harvardCertImage from '@/assets/certificates_harvard.jpg';
@@ -51,28 +51,39 @@ import deepPastImage from '@/assets/kaggle-competitions/deep-past.jpg';
 
 const Mark = ({ d, color }: { d: string; color: string }) => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-9 w-9" style={{ color }}><path d={d} /></svg>;
 
+const NEW_YORK: Shot[] = [
+  { src: '/events/times-square-side.webp', alt: 'Times Square in New York, with my portrait on a pink billboard', at: '25% 42%', zoom: 1.14 },
+  { src: '/events/times-square-people.webp', alt: 'The crowd in Times Square below the billboard with my portrait', at: '60% 56%', zoom: 1.75 },
+  { src: '/events/times-square-close.webp', alt: 'The billboard from close: my portrait, my name and my Topmate page', at: '53% 55%', zoom: 1.1 },
+];
+const KAGGLE: Shot[] = [
+  { src: kaggleGMImage, alt: 'My Kaggle profile on 30 May 2024: Grandmaster in datasets, notebooks and discussions', at: '84% 85%', zoom: 1.1 },
+  { src: numberOneImage, alt: 'My Kaggle profile on 4 June 2026: number one in the world in datasets', at: '48% 36%', zoom: 1.35 },
+];
+
 const LABLAB = 'https://lablab.build/ai-hackathons/';
 
 const Achievements = () => {
-  const [big, seen] = useSeen<HTMLDivElement>();
-  const [photo, setPhoto] = useState(PHOTOS[0].src);
+  const [newYork, setNewYork] = useState(NEW_YORK[0].src), [kaggle, setKaggle] = useState(KAGGLE[0].src);
   const majorAchievements = [
     {
       title: "Featured on Times Square NYC",
       subtitle: "Topmate Top 0.1% Mentor",
       description: "My portrait on a billboard in New York, August 2025",
-      image: photo,
+      image: newYork,
       icon: <img src={topmateLogo} alt="" className="h-11 w-11 rounded-lg object-cover" />,
-      light: 'film-card',
+      shots: NEW_YORK,
+      onChange: setNewYork,
       links: [['My post', 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7367005967646969856/'], ['My Topmate page', 'https://topmate.io/ibrahim_qasmi']]
     },
     {
       title: "3× Kaggle Grandmaster",
       subtitle: "Notebooks • Discussions • Datasets",
-      description: "First Pakistani and 88th person in the world to reach all three, at 19",
-      image: kaggleGMImage,
+      description: "First Pakistani and 88th person in the world to reach all three, at 19. Number one in Datasets in June 2026",
+      image: kaggle,
       icon: <Mark d={LOGOS.Kaggle} color={BRAND.Kaggle} />,
-      light: 'gold',
+      shots: KAGGLE,
+      onChange: setKaggle,
       links: [['My post', 'https://www.linkedin.com/posts/ibrahimqasmi313_1stpakistani-88th-python-share-7201843356413444098-rF8B/'], ['The whole journey', 'https://kaggle.ibrahimqasmi.com/journey']]
     }
   ];
@@ -237,21 +248,16 @@ const Achievements = () => {
         </div>
 
         {/* Major Achievements */}
-        <div ref={big} className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-12 sm:mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-12 sm:mb-16">
           {majorAchievements.map((achievement, index) => (
-            <Card key={index} className={`group relative overflow-hidden border-0 bg-card/50 hover:bg-card/70 transition-colors duration-500 ${achievement.light} ${seen ? 'seen' : ''}`}>
+            <Card key={index} className="group relative overflow-hidden border-0 bg-card/50 hover:bg-card/70 transition-colors duration-500">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative">
-                <div className="aspect-video relative overflow-hidden rounded-t-lg">
-                  {achievement.light === 'film-card' ? <TimesSquare onChange={setPhoto} /> : <img
-                    src={achievement.image}
-                    alt={achievement.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-                    loading="lazy"
-                  />}
+                <div className="aspect-video relative">
+                  <Film name={achievement.title} shots={achievement.shots} onChange={achievement.onChange} />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 </div>
-                <CardHeader>
+                <CardHeader className="pt-9">
                   <div className="flex items-center gap-3">
                     <div className="text-primary">{achievement.icon}</div>
                     <div>
