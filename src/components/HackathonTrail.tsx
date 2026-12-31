@@ -42,7 +42,7 @@ const onSite = [
       { src: '/events/daira-certificate.jpg', alt: 'Daira 2025 certificate of recognition for Muhammad Ibrahim Qasmi' },
     ],
     links: [
-      { label: 'Code', href: REPO + 'Global_Buyer_Scout' },
+      { label: 'Code', href: REPO + 'global-buyer-scout' },
       { label: 'Certificate', href: '/events/daira-certificate.jpg' },
     ],
   },
@@ -67,7 +67,7 @@ const onSite = [
 
 /** An icon for each project, the same as in the list of projects where it is there too */
 const ICONS: Record<string, LucideIcon> = {
-  'Agent-Force-': Users, 'Third-Chair': Scale, 'Deep-Love': HeartHandshake, 'SPOT-CONNECT': Satellite, 'Network-Log-Translator': Network, TeleGuide: RadioTower, OmniBoost: Megaphone, 'EDUNEXUS-2.0': GraduationCap, DataVue: ChartColumn, LegalBuddy_o1: Scale, 'Llama_impact-3.2': Landmark, 'Humans-to-Mars': Rocket, 'aurora-ai': Target, 'aria-and-allegro-hackathon': Clapperboard, 'Tech-Flow-ai': MessageCircle, 'Nasa-Flood-Infrastructure-Platform': Waves, 'Nvidia-ODSC-Hackathon': SlidersHorizontal, 'Nano-Banana-Product-Marketing': Banana, 'CT2Path-Medgemma-GoogleDeepmind-hackathon': ScanLine, Examinator: GraduationCap, My_Baby: Baby, 'Sehat-Connect': HeartPulse, 'Video-Rag-VideoDB': Video, 'AI-Post-Creator2': PenLine,
+  'agent-force-multi-agent': Users, 'Third-Chair': Scale, 'Deep-Love': HeartHandshake, 'SPOT-CONNECT': Satellite, 'Network-Log-Translator': Network, TeleGuide: RadioTower, OmniBoost: Megaphone, 'EDUNEXUS-2.0': GraduationCap, DataVue: ChartColumn, LegalBuddy_o1: Scale, 'Llama_impact-3.2': Landmark, 'Humans-to-Mars': Rocket, 'aurora-ai': Target, 'aria-and-allegro-hackathon': Clapperboard, 'Tech-Flow-ai': MessageCircle, 'Nasa-Flood-Infrastructure-Platform': Waves, 'Nvidia-ODSC-Hackathon': SlidersHorizontal, 'Nano-Banana-Product-Marketing': Banana, 'CT2Path-Medgemma-GoogleDeepmind-hackathon': ScanLine, Examinator: GraduationCap, My_Baby: Baby, 'Sehat-Connect': HeartPulse, 'Video-Rag-VideoDB': Video, 'AI-Post-Creator2': PenLine,
 };
 
 type Entry = { event: string; cert?: string; certUrl?: string; built?: string; repo?: string; result?: string };
@@ -76,7 +76,7 @@ const LABLAB = 'https://lablab.build/u/@qasmi92';
 
 /** LabLab.ai hackathons. `cert` is the name of the event on the public certificate page. */
 const lablab: Entry[] = [
-  { event: 'Internet of Agents @ Solana Skyline', cert: 'internet-of-agents', built: 'Agent Force', repo: 'Agent-Force-', result: 'Pitched at the AI/ML API Shark Tank' },
+  { event: 'Internet of Agents @ Solana Skyline', cert: 'internet-of-agents', built: 'Agent Force', repo: 'agent-force-multi-agent', result: 'Pitched at the AI/ML API Shark Tank' },
   { event: 'Trae AI IDE: Zero Limits', cert: 'code-craft-ai-x-dev-hackathon', built: 'Third Chair', repo: 'Third-Chair' },
   { event: 'Fall in Love with DeepSeek', cert: 'fall-in-love-with-deepseek', built: 'Deep Love', repo: 'Deep-Love' },
   { event: 'AI for Connectivity II: Resilient Networks', cert: 'ai-for-connectivity-hackathon-building-resilient-networks', built: 'SPOT Connect', repo: 'SPOT-CONNECT' },
