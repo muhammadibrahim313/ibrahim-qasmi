@@ -3,8 +3,9 @@
  *   d  month, as people read it      t  what happened     u  the link that shows it
  *   text  only for the big moments: they are written larger
  *   p  a picture, if the link itself is not one
+ *   more  further pictures in a row below, each with its words
  */
-export type NewsItem = { d: string; t: string; u: string; text?: string; p?: string };
+export type NewsItem = { d: string; t: string; u: string; text?: string; p?: string; more?: [string, string][] };
 export type Year = { year: string; title: string; list: NewsItem[] };
 
 const LINKEDIN = 'https://www.linkedin.com/posts/ibrahimqasmi313_', PROOF = 'https://research.ibrahimqasmi.com/assets/', KAGGLE = 'https://kaggle.ibrahimqasmi.com/';
@@ -68,7 +69,11 @@ export const YEARS: Year[] = [
     { d: 'May', t: 'Judge again for the Higher Education Commission, 400+ projects', u: '/certificates/hec.jpg' },
     { d: 'May', t: '4th in the AI for Children Challenge at CVPR 2026', u: 'https://www.linkedin.com/feed/update/urn:li:share:7465040277368492032/' },
     { d: 'May', t: 'I built my own small Kaggle: notebooks that run on Kubernetes', u: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7466838741043634176/' },
-    { d: 'June', t: 'Invited as a contributor to the CVPR 2026 workshop on computer vision for children', text: 'My report was accepted there too. I joined from Pakistan.', u: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7468521200521203713/', p: '/events/cvpr-2026-workshop.webp' },
+    { d: 'June', t: 'Invited as a contributor to the CVPR 2026 workshop on computer vision for children', text: 'My report was accepted there too. I joined on Zoom from Pakistan, with speakers from Stanford, EPFL and Google DeepMind.', u: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7468521200521203713/', p: '/events/cvpr-2026-workshop.webp', more: [
+      ['/events/cvpr-2026-hospital.webp', 'A talk about medical models that get weaker in a new hospital'],
+      ['/events/cvpr-2026-pixels.webp', 'The talk Seeing without Pixels, by Dima Damen'],
+      ['/events/cvpr-2026-panel.webp', 'The panel: can AI agents support the care of children?'],
+    ] },
     { d: 'June', t: 'Number one in the world', text: 'In Kaggle Datasets, two years after my third Grandmaster title.', u: 'https://kaggle.ibrahimqasmi.com/journey', p: '/thoughts/number-one.webp' },
     { d: 'July', t: 'Silver medal in NeuroGolf 2026, 26th of 2,900+ teams', u: 'https://www.kaggle.com/certification/competitions/ibrahimqasimi/neurogolf-2026' },
     { d: 'July', t: 'Finished the Aspire Leaders Program, nine weeks about leadership', u: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7481250798665007105/' },
