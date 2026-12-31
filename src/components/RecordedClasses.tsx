@@ -3,6 +3,8 @@ import CardLink from '@/components/CardLink';
 import voice from '@/assets/classes/voice.webp';
 import fineTuning from '@/assets/classes/fine-tuning.webp';
 import agents from '@/assets/classes/agents.webp';
+import numpyPandas from '@/assets/classes/numpy-pandas.webp';
+import gitGithub from '@/assets/classes/git-github.webp';
 import researchLab from '@/assets/classes/research-lab.webp';
 import { Card } from '@/components/ui/card';
 
@@ -54,6 +56,12 @@ const classes: {
 
 const link = 'relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary';
 
+/** The last two evenings of the Python course of BioSkillz */
+const CODESTART = [
+  { name: 'NumPy and pandas', length: '1 h 43 min', href: 'https://www.youtube.com/watch?v=wmUevNzP288', image: numpyPandas },
+  { name: 'Git and GitHub', length: '1 h 29 min', href: 'https://www.youtube.com/watch?v=d5ui4u4qlUk', image: gitGithub },
+];
+
 const PLAYLIST = 'https://www.youtube.com/playlist?list=PLJPlXj5tLhiE';
 
 /** "Watch", or "Watch part 2" where a class has more than one video */
@@ -62,7 +70,7 @@ const watch = (label: string) => label === 'Watch' ? label : `Watch ${label.toLo
 const RecordedClasses = () => (
   <div className="mb-12 sm:mb-16">
     <h3 className="sub mb-3">Watch My Lectures</h3>
-    <p className="text-muted-foreground mb-8 max-w-3xl">Classes from Pakistan's national Generative AI courses, taught with Hassan Mehmood, and my own research series.</p>
+    <p className="text-muted-foreground mb-8 max-w-3xl">Classes from Pakistan's national Generative AI courses, taught with Hassan Mehmood, two evenings of a Python course, and my own research series.</p>
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
       {classes.map((c) => (
         <Card key={c.title} className="group relative flex flex-col overflow-hidden border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
@@ -87,6 +95,27 @@ const RecordedClasses = () => (
         </Card>
       ))}
     </div>
+    {/* Two videos in one wide box, each picture opens its own */}
+    <Card className="group relative mt-4 sm:mt-6 grid lg:grid-cols-[1fr_1.35fr] items-center overflow-hidden border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
+      <div className="grid sm:grid-cols-2 gap-3 p-3 lg:order-last lg:pl-0">
+        {CODESTART.map(v => (
+          <a key={v.href} href={v.href} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${v.name} on YouTube`} className="group/video relative z-10 block aspect-video overflow-hidden rounded-md">
+            <img src={v.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover/video:scale-105" />
+            <span aria-hidden="true" className="absolute inset-0 hidden items-center justify-center bg-black/55 opacity-0 transition-opacity duration-500 group-hover/video:opacity-100 [@media(hover:hover)]:flex"><span className="inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 shadow-lg"><Play className="h-4 w-4 fill-current text-[#e11d1d]" /> Watch on YouTube</span></span>
+          </a>
+        ))}
+      </div>
+      <div className="p-6 lg:px-8">
+        <h4 className="text-xl text-foreground"><CardLink href={CODESTART[0].href} label="Python for beginners, watch NumPy and pandas on YouTube">Python for beginners: data and GitHub</CardLink></h4>
+        <p className="text-sm text-primary mt-1">BioSkillz CodeStart, December 2026</p>
+        <p className="text-sm text-muted-foreground mt-2">I taught the last two of eight sessions: explore and clean real data, then put your own project on GitHub.</p>
+        <div className="pt-2 flex flex-wrap gap-x-5">
+          {CODESTART.map(v => <a key={v.href} href={v.href} target="_blank" rel="noopener noreferrer" className={link}><Play className="mr-1.5 h-3.5 w-3.5 fill-current" aria-hidden="true" /><span className="grow-line">{v.name}, {v.length}</span></a>)}
+          <a href="https://www.youtube.com/playlist?list=PLOMPeCDSq-kc" target="_blank" rel="noopener noreferrer" className={link}><span className="grow-line">Whole course</span></a>
+          <a href="https://github.com/YasirQurashi/bioskillz_codestart_batch_01/tree/main/week_04" target="_blank" rel="noopener noreferrer" className={link}><span className="grow-line">Notebooks</span></a>
+        </div>
+      </div>
+    </Card>
     {/* My own series: six evenings and one extra, in one wide box */}
     <Card className="group relative mt-4 sm:mt-6 grid lg:grid-cols-[1.15fr_1fr] items-center overflow-hidden border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
       <img src={researchLab} alt="The covers of the six research sessions" width={784} height={294} loading="lazy" className="w-full bg-white" />
