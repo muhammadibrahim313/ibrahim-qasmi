@@ -470,6 +470,8 @@ a.grow-line:hover,.group\/open:hover>.grow-line{background-size:100% 1.5px}
 /* News: small prints at the right, and where a line leads */
 .news-print{width:5.2rem;padding:.25rem .25rem .7rem;margin:.35rem 0;box-shadow:0 6px 16px rgb(0 0 0 / .3)}.news-print.big{width:8.4rem;padding:.35rem .35rem 1rem}
 @media (max-width:639px){.news-print,.news-print.big{width:4.6rem;padding:.22rem .22rem .6rem}}
+.news-print.more{width:10rem;padding:.35rem .35rem 1rem;rotate:-1.6deg!important}.news-print.more:nth-child(even){rotate:1.8deg!important}
+@media (max-width:639px){.news-print.more{width:auto;flex:1;min-width:0;padding:.22rem .22rem .6rem}}
 .news-line:nth-child(even) .news-print{rotate:-3deg}
 @media (hover:hover){.news-print:hover{rotate:0deg!important;scale:1.35;z-index:2}}
 .news-arrow{display:inline;height:1rem;width:1rem;margin-left:.3rem;margin-right:-1.3rem;color:hsl(var(--primary));opacity:0;transition:opacity .4s}

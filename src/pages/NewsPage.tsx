@@ -44,7 +44,7 @@ const NewsPage = () => {
                 {list.map((n, i) => {
                   const picture = n.p ?? (isPicture(n.u) ? n.u : undefined), big = !!n.text;
                   return (
-                    <li key={n.t} className={`news-line group relative flex gap-4 rounded-r-lg pr-2 hover:bg-primary/5 transition-colors duration-500 ${big ? 'items-start' : 'items-center'}`}>
+                    <li key={n.t} className={`news-line group relative flex gap-4 rounded-r-lg pr-2 hover:bg-primary/5 transition-colors duration-500 ${big ? 'items-start' : 'items-center'} ${n.more ? 'flex-wrap' : ''}`}>
                       <span aria-hidden="true" className={`absolute rounded-full border-2 border-primary transition-transform duration-500 ease-out group-hover:scale-125 ${big ? '-left-[8px] top-[1.7rem] h-[15px] w-[15px] bg-primary' : '-left-[5.5px] top-1/2 -mt-[5px] h-2.5 w-2.5 bg-background'}`} />
                       <a href={n.u} target="_blank" rel="noopener noreferrer" className={`grid min-w-0 flex-1 sm:grid-cols-[7rem_1fr] gap-x-4 pl-7 ${big ? 'py-5' : 'py-2.5'}`}>
                         <span className={`text-sm text-muted-foreground max-sm:empty:hidden ${big ? 'sm:pt-1.5' : 'sm:pt-0.5'}`}>{n.d === list[i - 1]?.d ? '' : n.d}</span>
@@ -55,6 +55,7 @@ const NewsPage = () => {
                         </span>
                       </a>
                       {picture && <a href={picture} target="_blank" rel="noopener noreferrer" aria-label={`${n.t}, open the picture`} className={`print news-print ${big ? 'big' : ''}`}><img src={picture} alt="" loading="lazy" /></a>}
+                      {n.more && <div className="flex w-full gap-3 pb-5 pl-7 sm:pl-[9.75rem]">{n.more.map(([src, words]) => <a key={src} href={src} target="_blank" rel="noopener noreferrer" aria-label={`${words}, open the picture`} title={words} className="print news-print more"><img src={src} alt="" loading="lazy" /></a>)}</div>}
                     </li>
                   );
                 })}
