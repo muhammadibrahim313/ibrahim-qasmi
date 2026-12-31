@@ -36,11 +36,11 @@ const KaggleGallery = () => (
         {NOTEBOOKS.map(([field, name, line, image, page]) => (
           <article key={page} className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card/50 hover:border-primary hover:bg-card transition-colors duration-500">
             <div className="aspect-[2/1] overflow-hidden"><img src={image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>
-            <div className="flex flex-1 flex-col p-4 pb-3 [&>p:last-child]:mt-auto">
+            <div className="flex flex-1 flex-col p-4 pb-3">
               <p className="text-sm font-semibold text-primary">{field}</p>
               <h3 className="mt-0.5 text-lg text-foreground"><CardLink href={`${SITE}code/${page}`} label={`${name}, open the notebook`}>{name}</CardLink></h3>
               <p className="text-sm text-muted-foreground mt-1 mb-3">{line}</p>
-              <p aria-hidden="true" className="flex items-center gap-1.5 border-t border-border/70 pt-3 pb-1 font-semibold text-primary"><span className="grow-line">Open notebook</span><ArrowUpRight className="h-[1.15rem] w-[1.15rem] transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:-translate-y-1" /></p>
+              <div aria-hidden="true" className="mt-auto border-t border-border/70 pt-2"><p className="group/open inline-flex items-center gap-1.5 py-1.5 font-semibold text-primary"><span className="grow-line">Open notebook</span><ArrowUpRight className="h-[1.15rem] w-[1.15rem] transition-transform duration-500 ease-out group-hover/open:translate-x-1 group-hover/open:-translate-y-1" /></p></div>
             </div>
           </article>
         ))}

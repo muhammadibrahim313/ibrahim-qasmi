@@ -105,7 +105,7 @@ const KaggleJourney = () => {
             <div className={`${picture ? 'bg-[#1b1d20]' : 'bg-primary/10'} h-52 sm:h-64 rounded-lg overflow-hidden flex items-stretch`}>
               {picture
                 ? <>
-                    <a href={picture[0]} target="_blank" rel="noopener noreferrer" aria-label={`${step.title}, ${picture[1]}, open the picture`} className="flex min-w-0 flex-1 cursor-zoom-in items-center justify-center p-2"><img src={picture[0]} alt={`Kaggle on ${picture[1]}${shown ? '' : `: ${step.title}. ${step.ranks.join(', ')}`}`} className="max-w-full max-h-full object-contain" /></a>
+                    <a href={picture[0]} target="_blank" rel="noopener noreferrer" aria-label={`${step.title}, ${picture[1]}, open the picture`} className="flex min-w-0 flex-1 cursor-zoom-in items-center justify-center p-2"><img src={picture[0]} alt={`Kaggle on ${picture[1]}${shown ? '' : `: ${step.title}. ${step.ranks.join(', ')}`}`} className="shot max-w-full max-h-full object-contain" /></a>
                     {step.pictures.length > 1 && <div role="group" aria-label="More pictures of this step" className="flex w-20 sm:w-28 shrink-0 flex-col justify-center gap-2 bg-black/25 p-2">
                       {step.pictures.map(([src, text], i) => <button key={src} type="button" aria-label={text} aria-pressed={i === shown} onClick={() => setShown(i)} className={`h-14 sm:h-[4.5rem] overflow-hidden rounded border-2 transition-[border-color,opacity] duration-300 ${i === shown ? 'border-primary' : 'border-transparent opacity-60 hover:opacity-100'}`}><img src={src} alt="" className="h-full w-full object-cover object-left-top" /></button>)}
                     </div>}

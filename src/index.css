@@ -370,7 +370,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 
 /* Words that lead somewhere: the line below grows from the left */
 .grow-line{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .5s cubic-bezier(.22,1,.36,1)}
-a:hover>.grow-line,button:hover>.grow-line,.group:hover>p>.grow-line{background-size:100% 1.5px}
+a:hover>.grow-line,button:hover>.grow-line{background-size:100% 1.5px}
 
 /* The heading of a part inside a section */
 .sub{font-size:1.75rem;line-height:1.2;color:hsl(var(--foreground))}
@@ -432,22 +432,17 @@ a:hover>.grow-line,button:hover>.grow-line,.group:hover>p>.grow-line{background-
 /* A click on a card opens it, and its words can be marked */
 article:has(a[data-card]){cursor:pointer}
 
-/* A link inside a sentence, and "Open notebook" on its card, get the same line */
-a.grow-line:hover,article.group:hover p[aria-hidden]>.grow-line{background-size:100% 1.5px}
+/* A link inside a sentence, and "Open notebook" under the mouse, get the same line */
+a.grow-line:hover,.group\/open:hover>.grow-line{background-size:100% 1.5px}
 
 /* Glass: the menu. The blur is on a layer of its own, so the list that opens from the menu can blur the page too */
 .glass{isolation:isolate}
 .glass::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,hsl(var(--card) / .62),hsl(var(--background) / .48));-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid hsl(var(--foreground) / .16);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .1),0 12px 34px -16px rgb(0 0 0 / .55)}
 .glass-list{background:hsl(var(--card) / .78);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);border:1px solid hsl(var(--foreground) / .16);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .08),0 24px 50px -20px rgb(0 0 0 / .6)!important}
 
-/* Times Square: the bulbs of a theatre sign run around the photo */
-.bulbs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.bulbs rect{x:9px;y:9px;width:calc(100% - 18px);height:calc(100% - 18px);rx:9px;fill:none;stroke:#ffe2a0;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 28;opacity:.4}
-.bulbs .halo{stroke:#ffb93b;stroke-width:13;opacity:.12}
-.bulbs .second{stroke-dashoffset:14}
-.seen .bulbs rect{animation:bulb 1.3s ease-in-out 5}.seen .bulbs .halo{animation-name:halo}.seen .bulbs .second{animation-delay:.65s}
-.group:hover .bulbs rect{animation:bulb 1.3s ease-in-out infinite}.group:hover .bulbs .halo{animation-name:halo}.group:hover .bulbs .second{animation-delay:.65s}
-@keyframes bulb{50%{opacity:1}}@keyframes halo{50%{opacity:.42}}
+/* Times Square: three photos, and a camera that moves slowly towards the billboard */
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 0s 1.8s,transform 0s 1.8s}
+.film.on{opacity:1;z-index:1;transition:opacity 1.8s ease-in-out}.film.on.run{transform:scale(var(--zoom));transition:opacity 1.8s ease-in-out,transform 8.5s cubic-bezier(.4,.05,.35,1)}
 
 /* 3x Grandmaster: a golden light runs around the card */
 @property --turn{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -473,7 +468,7 @@ a.grow-line:hover,article.group:hover p[aria-hidden]>.grow-line{background-size:
 .fan>span{transition:margin .6s cubic-bezier(.22,1,.36,1)}.fan>span+span{margin-left:-.6rem}
 @media (hover:hover){button:hover .fan>span+span{margin-left:.2rem}}
 
-@media (prefers-reduced-motion:reduce){.bulbs rect,.gold::after,.way.seen>svg,.way.seen .step,.way .step::after{animation:none!important}.drawer,.drawer li{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.gold::after,.way.seen>svg,.way.seen .step,.way .step::after{animation:none!important}.drawer,.drawer li,.menu,.film{transition:none!important}.film.on.run{transform:none}}
 
 /* News: small prints at the right, and where a line leads */
 .news-print{width:5.2rem;padding:.25rem .25rem .7rem;margin:.35rem 0;box-shadow:0 6px 16px rgb(0 0 0 / .3)}.news-print.big{width:8.4rem;padding:.35rem .35rem 1rem}
@@ -485,3 +480,12 @@ a.grow-line:hover,article.group:hover p[aria-hidden]>.grow-line{background-size:
 .title{font-family:Philosopher,Georgia,serif!important}
 :root[data-mode=light] .glass::before{background:linear-gradient(180deg,hsl(var(--card) / .84),hsl(var(--background) / .74))}
 :root[data-mode=light] .glass-list{background:hsl(var(--card) / .9)}
+
+/* The menu opens and closes in one slow, soft movement */
+.menu{width:11.5rem;border-radius:28px;transition:width .95s cubic-bezier(.3,.9,.25,1),border-radius .95s cubic-bezier(.3,.9,.25,1)}
+@media (min-width:1024px){.menu{width:14rem}}
+.menu.wide{width:min(90vw,72rem);border-radius:18px}
+.menu-in{animation:menu-in .7s cubic-bezier(.22,1,.36,1) .12s both}.menu-name{animation:menu-in .6s ease .25s both}
+@keyframes menu-in{from{opacity:0;filter:blur(4px)}}
+/* Bright screenshots from Kaggle's light theme are a little softer on the dark page */
+:root:not([data-mode=light]) .shot{filter:brightness(.9) contrast(1.03)}.shot{border-radius:6px}
