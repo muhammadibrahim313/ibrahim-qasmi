@@ -21,7 +21,7 @@ const ScrollToTop = () => {
   }, []);
   const up = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
-    <button type="button" onClick={up} aria-label="Back to the top" title="Back to the top" className={`group fixed bottom-20 left-3 lg:bottom-6 lg:left-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg shadow-black/25 backdrop-blur transition-[opacity,transform,color] duration-500 ease-out hover:text-primary ${visible ? '' : 'pointer-events-none translate-y-3 opacity-0'}`}>
+    <button type="button" onClick={up} aria-label="Back to the top" title="Back to the top" className={`group fixed bottom-20 left-3 lg:bottom-6 lg:left-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-card/95 text-foreground shadow-lg shadow-black/25 transition-[opacity,transform,color] duration-500 ease-out hover:text-primary ${visible ? '' : 'pointer-events-none translate-y-3 opacity-0'}`}>
       <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" fill="none" aria-hidden="true">
         <circle cx="24" cy="24" r="22.5" stroke="hsl(var(--border))" strokeWidth="1.5" />
         <circle ref={ring} cx="24" cy="24" r="22.5" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset="1" />

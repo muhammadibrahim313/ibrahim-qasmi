@@ -334,7 +334,7 @@ main [class*=to-cyan-500\/]{background-image:none}
 @keyframes calm{50%{opacity:.9}}
 /* Soft, slow answers to the mouse */
 main :is(.group,.card-hover,article,a,button,img){transition-timing-function:cubic-bezier(.22,1,.36,1)}
-main :is(.group,.card-hover){transition-duration:.6s}
+main :is(.group,.card-hover){transition-duration:.4s}
 main .hover\:scale-105:hover{--tw-scale-x:1.02;--tw-scale-y:1.02}
 main .group:hover .group-hover\:scale-110{--tw-scale-x:1.05;--tw-scale-y:1.05}
 @media (prefers-reduced-motion:reduce){#home *{animation:none!important}}
@@ -344,7 +344,7 @@ main [class*=muted-foreground\/]{color:hsl(var(--muted-foreground))}
 main section[id]{scroll-margin-top:2.5rem}
 main div[id]{scroll-margin-top:7rem}
 /* Every box moves the same way under the mouse: it rises a little, softly */
-main article{transition-property:transform,background-color,border-color,box-shadow!important;transition-duration:.6s!important;transition-timing-function:cubic-bezier(.22,1,.36,1)!important}
+main article{transition-property:transform,background-color,border-color,box-shadow!important;transition-duration:.4s!important;transition-timing-function:cubic-bezier(.22,1,.36,1)!important}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){main article:hover{transform:translateY(-4px)}}
 
 /* Chrome paints a field white when it fills it in by itself. Keep our colours */
@@ -369,7 +369,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 @media (prefers-reduced-motion:reduce){.years::before,.years .dot{animation:none}}
 
 /* Words that lead somewhere: the line below grows from the left */
-.grow-line{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .5s cubic-bezier(.22,1,.36,1)}
+.grow-line{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .32s cubic-bezier(.22,1,.36,1)}
 a:hover>.grow-line,button:hover>.grow-line{background-size:100% 1.5px}
 
 /* The heading of a part inside a section */
@@ -437,18 +437,15 @@ a.grow-line:hover,.group\/open:hover>.grow-line{background-size:100% 1.5px}
 
 /* Glass: the menu. The blur is on a layer of its own, so the list that opens from the menu can blur the page too */
 .glass{isolation:isolate}
-.glass::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,hsl(var(--card) / .62),hsl(var(--background) / .48));-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid hsl(var(--foreground) / .16);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .1),0 12px 34px -16px rgb(0 0 0 / .55)}
-.glass-list{background:hsl(var(--card) / .78);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);border:1px solid hsl(var(--foreground) / .16);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .08),0 24px 50px -20px rgb(0 0 0 / .6)!important}
+.glass::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,hsl(var(--card) / .7),hsl(var(--background) / .58));-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border:1px solid hsl(var(--foreground) / .16);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .1),0 12px 34px -16px rgb(0 0 0 / .55)}
+.glass-list{background:hsl(var(--card) / .86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid hsl(var(--foreground) / .16);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .08),0 24px 50px -20px rgb(0 0 0 / .6)!important}
 
 /* Times Square: three photos, and a camera that moves slowly towards the billboard */
 .film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 0s 1.8s,transform 0s 1.8s}
 .film.on{opacity:1;z-index:1;transition:opacity 1.8s ease-in-out}.film.on.run{transform:scale(var(--zoom));transition:opacity 1.8s ease-in-out,transform 8.5s cubic-bezier(.4,.05,.35,1)}
 
-/* 3x Grandmaster: a golden light runs around the card */
-@property --turn{syntax:'<angle>';inherits:false;initial-value:0deg}
-.gold::after{content:'';position:absolute;inset:0;z-index:5;padding:2px;border-radius:inherit;pointer-events:none;opacity:0;background:conic-gradient(from var(--turn),transparent 0 58%,#8a6414 70%,#ffc93c 88%,#fff3c4 95%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.gold.seen::after{animation:turn 2.6s linear 3,gold-in 7.8s ease both}.gold:hover::after{opacity:1;animation:turn 2.6s linear infinite}
-@keyframes turn{to{--turn:360deg}}@keyframes gold-in{8%,86%{opacity:1}100%{opacity:0}}
+.film-bar{transform-origin:left;animation:film-bar 6.5s linear both}
+@keyframes film-bar{from{transform:translateX(-100%)}}
 
 /* The Kaggle journey: the way draws itself, and the steps light up one after the other */
 .way.seen>svg{animation:way 2.2s cubic-bezier(.45,.1,.35,1) both}
@@ -460,15 +457,15 @@ a.grow-line:hover,.group\/open:hover>.grow-line{background-size:100% 1.5px}
 @keyframes step-in{from{scale:.35;opacity:.15}}@keyframes ring{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(2.1)}}
 
 /* The drawer with all hackathons */
-.drawer{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .75s cubic-bezier(.22,1,.36,1),visibility 0s .75s}
-.drawer.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .75s cubic-bezier(.22,1,.36,1),visibility 0s}
+.drawer{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1),visibility 0s .55s}
+.drawer.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1),visibility 0s}
 .drawer>div{overflow:hidden;min-height:0}
-.drawer li{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1),background-color .5s}
-.drawer.open li{opacity:1;transform:none;transition-delay:calc(var(--i) * 28ms + .12s),calc(var(--i) * 28ms + .12s),0s}
+.drawer li{opacity:0;transform:translateY(10px);transition:opacity .35s,transform .4s cubic-bezier(.22,1,.36,1),background-color .5s}
+.drawer.open li{opacity:1;transform:none;transition-delay:calc(var(--i) * 16ms + .08s),calc(var(--i) * 16ms + .08s),0s}
 .fan>span{transition:margin .6s cubic-bezier(.22,1,.36,1)}.fan>span+span{margin-left:-.6rem}
 @media (hover:hover){button:hover .fan>span+span{margin-left:.2rem}}
 
-@media (prefers-reduced-motion:reduce){.gold::after,.way.seen>svg,.way.seen .step,.way .step::after{animation:none!important}.drawer,.drawer li,.menu,.film{transition:none!important}.film.on.run{transform:none}}
+@media (prefers-reduced-motion:reduce){.way.seen>svg,.way.seen .step,.way .step::after{animation:none!important}.drawer,.drawer li,.menu,.film{transition:none!important}.film.on.run{transform:none}}
 
 /* News: small prints at the right, and where a line leads */
 .news-print{width:5.2rem;padding:.25rem .25rem .7rem;margin:.35rem 0;box-shadow:0 6px 16px rgb(0 0 0 / .3)}.news-print.big{width:8.4rem;padding:.35rem .35rem 1rem}
@@ -482,10 +479,10 @@ a.grow-line:hover,.group\/open:hover>.grow-line{background-size:100% 1.5px}
 :root[data-mode=light] .glass-list{background:hsl(var(--card) / .9)}
 
 /* The menu opens and closes in one slow, soft movement */
-.menu{width:11.5rem;border-radius:28px;transition:width .95s cubic-bezier(.3,.9,.25,1),border-radius .95s cubic-bezier(.3,.9,.25,1)}
+.menu{width:11.5rem;border-radius:28px;transition:width .52s cubic-bezier(.3,.85,.3,1),border-radius .52s cubic-bezier(.3,.85,.3,1)}
 @media (min-width:1024px){.menu{width:14rem}}
 .menu.wide{width:min(90vw,72rem);border-radius:18px}
-.menu-in{animation:menu-in .7s cubic-bezier(.22,1,.36,1) .12s both}.menu-name{animation:menu-in .6s ease .25s both}
-@keyframes menu-in{from{opacity:0;filter:blur(4px)}}
+.menu-in{animation:menu-in .32s ease .06s both}.menu-name{animation:menu-in .3s ease .16s both}
+@keyframes menu-in{from{opacity:0}}
 /* Bright screenshots from Kaggle's light theme are a little softer on the dark page */
 :root:not([data-mode=light]) .shot{filter:brightness(.9) contrast(1.03)}.shot{border-radius:6px}

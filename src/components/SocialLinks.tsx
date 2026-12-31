@@ -20,7 +20,7 @@ const Logo = ({ name }: { name: string }) => name === 'Topmate'
 const SocialLinks = () => (
   <>
     {/* Laptop: one slim bar at the right, the name comes out under the mouse */}
-    <nav aria-label="My profiles" className="fixed right-3 xl:right-5 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col rounded-full border border-border bg-card/90 backdrop-blur-sm p-1.5">
+    <nav aria-label="My profiles" className="fixed right-3 xl:right-5 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col rounded-full border border-border bg-card/95 p-1.5">
       {LINKS.map(([name, url]) => (
         <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} className="group relative flex h-11 w-11 items-center justify-center rounded-full outline-none hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-300">
           <span className="transition-transform duration-500 ease-out group-hover:scale-[1.18]"><Logo name={name} /></span>
@@ -30,7 +30,7 @@ const SocialLinks = () => (
     </nav>
 
     {/* Phone and tablet: the bar at the bottom */}
-    <nav aria-label="My profiles" className="fixed bottom-0 left-0 right-0 z-30 lg:hidden bg-card/95 backdrop-blur-md border-t border-border" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+    <nav aria-label="My profiles" className="fixed bottom-0 left-0 right-0 z-30 lg:hidden bg-card border-t border-border" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
       <div className="flex justify-around items-center px-1 py-1 max-w-md mx-auto">
         {LINKS.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} className="h-11 w-11 flex items-center justify-center rounded-full active:bg-primary/15 transition-colors duration-300"><Logo name={name} /></a>)}
       </div>

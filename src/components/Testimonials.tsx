@@ -72,7 +72,7 @@ const Testimonials = () => {
 
           {/* Testimonial Slider */}
           <div className="relative">
-            <Card className="p-5 sm:p-7 md:px-12 lg:px-28 card-hover neon-border bg-gradient-to-br from-card/80 to-card/60 backdrop-blur-sm hover:shadow-xl transition-all duration-300">
+            <Card className="p-5 sm:p-7 md:px-12 lg:px-28 card-hover neon-border bg-gradient-to-br from-card/80 to-card/60 hover:shadow-xl transition-all duration-300">
               <div className="space-y-4">
                 {/* Large Quote Icon */}
                 <div className="flex justify-center">
