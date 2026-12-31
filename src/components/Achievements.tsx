@@ -11,9 +11,10 @@ import physionetLogo from '@/assets/logos/physionet.webp';
 import { BRAND, LOGOS } from '@/data/logos';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import HackathonTrail from '@/components/HackathonTrail';
+import useSeen from '@/components/useSeen';
 import KaggleJourney from '@/components/KaggleJourney';
 import CardLink from '@/components/CardLink';
-import { ArrowRight, Trophy, Award, Medal, Code, Globe } from 'lucide-react';
+import { ArrowRight, Trophy, Award, Medal, Code } from 'lucide-react';
 
 import periodCare from '@/assets/projects/hackathons/periodcare.webp';
 import humansToMars from '@/assets/projects/humans-to-mars.jpg';
@@ -26,6 +27,7 @@ import pulsePrism from '@/assets/projects/hackathons/pulse-prism.webp';
 import newyorkImage from '@/assets/newyork.jpg';
 import adventImage from '@/assets/advent.jpeg';
 import hackathonGoldImage from '@/assets/hackathon_gold.jpg';
+import topmateLogo from '@/assets/topmate-logo.jpg';
 import kaggleGMImage from '@/assets/kagglegm.jpg';
 import calcioCertImage from '@/assets/certificate_calcio_fall_24.jpg';
 import harvardCertImage from '@/assets/certificates_harvard.jpg';
@@ -52,20 +54,25 @@ const Mark = ({ d, color }: { d: string; color: string }) => <svg viewBox="0 0 2
 const LABLAB = 'https://lablab.build/ai-hackathons/';
 
 const Achievements = () => {
+  const [big, seen] = useSeen<HTMLDivElement>();
   const majorAchievements = [
     {
       title: "Featured on Times Square NYC",
       subtitle: "Topmate Top 0.1% Mentor",
-      description: "Global recognition for exceptional mentorship and AI expertise",
+      description: "My portrait on a billboard in New York, August 2025",
       image: newyorkImage,
-      icon: <Globe className="h-6 w-6" />
+      icon: <img src={topmateLogo} alt="" className="h-11 w-11 rounded-lg object-cover" />,
+      light: 'bulbs-card',
+      links: [['My post', 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7367005967646969856/'], ['My Topmate page', 'https://topmate.io/ibrahim_qasmi']]
     },
     {
       title: "3× Kaggle Grandmaster",
       subtitle: "Notebooks • Discussions • Datasets",
       description: "First Pakistani and 88th person in the world to reach all three, at 19",
       image: kaggleGMImage,
-      icon: <Trophy className="h-6 w-6" />
+      icon: <Mark d={LOGOS.Kaggle} color={BRAND.Kaggle} />,
+      light: 'gold',
+      links: [['My post', 'https://www.linkedin.com/posts/ibrahimqasmi313_1stpakistani-88th-python-share-7201843356413444098-rF8B/'], ['The whole journey', 'https://kaggle.ibrahimqasmi.com/journey']]
     }
   ];
 
@@ -229,9 +236,9 @@ const Achievements = () => {
         </div>
 
         {/* Major Achievements */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-12 sm:mb-16">
+        <div ref={big} className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-12 sm:mb-16">
           {majorAchievements.map((achievement, index) => (
-            <Card key={index} className="group relative overflow-hidden border-0 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
+            <Card key={index} className={`group relative overflow-hidden border-0 bg-card/50 hover:bg-card/70 transition-colors duration-500 ${achievement.light} ${seen ? 'seen' : ''}`}>
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative">
                 <div className="aspect-video relative overflow-hidden rounded-t-lg">
@@ -242,6 +249,7 @@ const Achievements = () => {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  {achievement.light === 'bulbs-card' && <svg className="bulbs" aria-hidden="true"><rect className="halo" /><rect className="halo second" /><rect /><rect className="second" /></svg>}
                 </div>
                 <CardHeader>
                   <div className="flex items-center gap-3">
@@ -256,6 +264,7 @@ const Achievements = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">{achievement.description}</p>
+                  <div className="mt-2 flex flex-wrap gap-x-5">{achievement.links.map(([text, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex items-center min-h-[44px] text-sm font-semibold text-primary"><span className="grow-line">{text}</span></a>)}</div>
                 </CardContent>
               </div>
             </Card>

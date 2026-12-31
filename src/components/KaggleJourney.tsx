@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import useSeen from '@/components/useSeen';
 import { Card } from '@/components/ui/card';
 import { ChevronLeft, ChevronRight, ArrowRight, Heart, Linkedin, Notebook, Search, Sprout, TrendingUp, Youtube, type LucideIcon } from 'lucide-react';
 import expert from '@/assets/journey/2024-04-10.webp';
@@ -44,6 +45,7 @@ const line = points.slice(0, -1).map((p, i, all) => {
 const last = points[steps.length - 2];
 
 const KaggleJourney = () => {
+  const [way, seen] = useSeen<HTMLDivElement>();
   const [at, setStep] = useState(steps.length - 1), [shown, setShown] = useState(0);
   const setAt = (to: number) => { setStep(to); setShown(0); };
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -66,7 +68,7 @@ const KaggleJourney = () => {
       <p className="text-muted-foreground mb-8">Three Grandmaster titles in one month, May 2024. Two years later, number one in Datasets. Choose a step to see what my profile looked like that day.</p>
 
       <Card className="border-0 bg-card/50 p-4 sm:p-6 lg:p-8 grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-10 items-end">
-        <div role="tablist" aria-label="Steps of the journey" onKeyDown={keys} className="relative h-64 sm:h-80 lg:h-[27rem] lg:self-center">
+        <div ref={way} role="tablist" aria-label="Steps of the journey" onKeyDown={keys} className={`way ${seen ? 'seen' : ''} relative h-64 sm:h-80 lg:h-[27rem] lg:self-center`}>
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full text-primary">
             <defs><linearGradient id="journey-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="currentColor" stopOpacity="0.2" /><stop offset="1" stopColor="currentColor" stopOpacity="0" /></linearGradient><linearGradient id="journey-fade"><stop offset="0.6" stopColor="#fff" /><stop offset="0.98" stopColor="#fff" stopOpacity="0" /></linearGradient><mask id="journey-mask"><path d={`${line} L${last.x} 100 L${points[0].x} 100 Z`} fill="url(#journey-fade)" /></mask></defs>
             <path d={`${line} L${last.x} 100 L${points[0].x} 100 Z`} fill="url(#journey-shade)" mask="url(#journey-mask)" />
@@ -88,7 +90,7 @@ const KaggleJourney = () => {
                 style={{ left: `${points[i].x}%`, top: `${points[i].y}%`, width: `${100 / steps.length}%` }}
                 className="group absolute -translate-x-1/2 -mt-[18px] sm:-mt-7 flex flex-col items-center rounded-md"
               >
-                <span className={`flex items-center justify-center rounded-full border-2 font-bold transition-[transform,background-color,border-color,color] duration-500 ease-out group-hover:scale-110 h-9 w-9 sm:h-14 sm:w-14 text-xs sm:text-lg ${on ? 'bg-primary border-primary text-primary-foreground scale-110' : 'bg-card border-primary/60 text-primary group-hover:border-primary'} ${top ? 'ring-4 ring-primary/20' : ''}`}>
+                <span style={{ '--i': i } as React.CSSProperties} className={`step ${top ? 'top' : ''} relative flex items-center justify-center rounded-full border-2 font-bold transition-[transform,background-color,border-color,color] duration-500 ease-out group-hover:scale-110 h-9 w-9 sm:h-14 sm:w-14 text-xs sm:text-lg ${on ? 'bg-primary border-primary text-primary-foreground scale-110' : 'bg-card border-primary/60 text-primary group-hover:border-primary'} ${top ? 'ring-4 ring-primary/20' : ''}`}>
                   {s.mark || <Sprout className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />}
                 </span>
                 <span className={`hidden md:block mt-2.5 text-xs font-semibold leading-tight transition-colors duration-300 ${on ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'}`}>{s.label}</span>
@@ -120,8 +122,8 @@ const KaggleJourney = () => {
             <p className="text-muted-foreground mt-4 min-h-[9rem] sm:min-h-[6rem]">{step.post && !step.own ? `“${step.words}”` : step.words}</p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 mt-5">
-            {step.post ? <a href={step.post} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline">
-              <Linkedin className="h-4 w-4" /> {picture ? `See my post from ${step.date}` : 'See the LinkedIn post where I wrote about it'}
+            {step.post ? <a href={step.post} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-semibold">
+              <Linkedin className="h-4 w-4" /> <span className="grow-line">{picture ? `See my post from ${step.date}` : 'See the LinkedIn post where I wrote about it'}</span>
             </a> : <span className="text-sm text-muted-foreground">From my own screenshots of that time</span>}
             <span className="flex gap-2">
               <button onClick={() => go(at - 1)} aria-label="Previous step" className="h-10 w-10 inline-flex items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary transition-colors"><ChevronLeft className="h-5 w-5" /></button>
@@ -131,8 +133,8 @@ const KaggleJourney = () => {
         </div>
       </Card>
 
-      <a href="https://kaggle.ibrahimqasmi.com/journey" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-6 text-primary font-semibold hover:underline">
-        The whole journey, post by post <ArrowRight className="h-4 w-4" />
+      <a href="https://kaggle.ibrahimqasmi.com/journey" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-6 text-primary font-semibold">
+        <span className="grow-line">The whole journey, post by post</span> <ArrowRight className="h-4 w-4" />
       </a>
     </div>
   );
