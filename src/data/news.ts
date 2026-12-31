@@ -4,8 +4,9 @@ import newyork from '@/assets/newyork.jpg';
  * The news page, one line for each thing, oldest first in every year.
  *   d  month, as people read it      t  what happened     u  the link that shows it
  *   text  only for the big moments: they are written larger
+ *   p  a picture, if the link itself is not one
  */
-export type NewsItem = { d: string; t: string; u: string; text?: string };
+export type NewsItem = { d: string; t: string; u: string; text?: string; p?: string };
 export type Year = { year: string; title: string; list: NewsItem[] };
 
 const LINKEDIN = 'https://www.linkedin.com/posts/ibrahimqasmi313_', PROOF = 'https://research.ibrahimqasmi.com/assets/', KAGGLE = 'https://kaggle.ibrahimqasmi.com/';
@@ -19,10 +20,10 @@ export const YEARS: Year[] = [
   { year: '2024', title: 'From beginner to Grandmaster', list: [
     { d: 'January', t: 'My first job with data: health data analyst at Eminent Enterprise', u: 'https://www.linkedin.com/company/eminent-enterprise-pakistan/' },
     { d: 'February', t: 'My first two Kaggle titles: Expert in notebooks and in discussions', u: '/journey/2024-02-10.webp' },
-    { d: 'March', t: 'Notebooks Master', text: 'I started as number 311 of 55,997. Six days later I was 199th, after 60 days in a row on Kaggle.', u: 'https://www.linkedin.com/feed/update/urn:li:share:7172026398709170176/' },
+    { d: 'March', t: 'Notebooks Master', text: 'I started as number 311 of 55,997. Six days later I was 199th, after 60 days in a row on Kaggle.', u: 'https://www.linkedin.com/feed/update/urn:li:share:7172026398709170176/', p: '/journey/2024-03-09.webp' },
     { d: 'April', t: 'Expert in datasets too', u: LINKEDIN + 'kaggle-datasetexpert-keeplearning-share-7183846370456264706-vCpI/' },
     { d: 'April', t: 'Master in datasets, notebooks and discussions', u: LINKEDIN + '3x-share-7189575829926924290-SKzj/' },
-    { d: 'May', t: '3× Kaggle Grandmaster', text: 'The first from Pakistan and the 88th in the world. All three Grandmaster titles came in May.', u: LINKEDIN + '1stpakistani-88th-python-share-7201843356413444098-rF8B/' },
+    { d: 'May', t: '3× Kaggle Grandmaster', text: 'The first from Pakistan and the 88th in the world. All three Grandmaster titles came in May.', u: LINKEDIN + '1stpakistani-88th-python-share-7201843356413444098-rF8B/', p: '/thoughts/grandmaster.webp' },
     { d: 'June', t: 'In the top 15 of Kaggle in notebooks, discussions and datasets', u: 'https://www.linkedin.com/feed/update/urn:li:share:7207460595510501377/' },
     { d: 'September', t: 'My first hackathon project: DataVue, an app that explores a dataset with you', u: 'https://github.com/muhammadibrahim313/DataVue' },
     { d: 'October', t: 'First place at the Cursor × Replit Hackathon', text: '109 teams and 836 people. We built PeriodCare.', u: LINKEDIN + 'hackathonchampions-techforchange-innovationunleashed-ugcPost-7275193524453568512-xaMk/' },
@@ -40,9 +41,9 @@ export const YEARS: Year[] = [
     { d: 'February', t: 'Second place at AIstronauts, of 126 teams, with Humans to Mars', u: LINKEDIN + 'what-if-anyone-could-explore-mars-using-ai-share-7297660726217699328-uwl6/' },
     { d: 'February', t: 'First at ULEFUSA and second overall at the Generative AI Hackathon of Pak Angels, with Dr. Well', u: LINKEDIN + 'generativeai-healthcaretech-aihackathon-ugcPost-7304962276833333248-7aXh/' },
     { d: 'March', t: 'Data scientist at Blu Whale Studios', text: 'A studio in the USA. I still work there, from Pakistan.', u: 'https://www.bluwhalestudios.com/' },
-    { d: 'April', t: 'All 9 puzzles at Harvard CS50x Puzzle Day', u: 'https://www.linkedin.com/feed/update/urn:li:share:7314799666217259008/' },
-    { d: 'April', t: 'LLM x Law Hackathon at Stanford', text: 'With Legal Buddy. One of us was in this room, three of us joined from Pakistan.', u: 'https://lnkd.in/p/d3sZtV2d' },
-    { d: 'May', t: 'Agentic Startup RAG-a-thon in Palo Alto, by application only', u: 'https://lnkd.in/p/d4r35aVZ' },
+    { d: 'April', t: 'All 9 puzzles at Harvard CS50x Puzzle Day', u: 'https://www.linkedin.com/feed/update/urn:li:share:7314799666217259008/', p: '/thoughts/harvard.webp' },
+    { d: 'April', t: 'LLM x Law Hackathon at Stanford', text: 'With Legal Buddy. One of us was in this room, three of us joined from Pakistan.', u: 'https://lnkd.in/p/d3sZtV2d', p: '/events/stanford-2.jpg' },
+    { d: 'May', t: 'Agentic Startup RAG-a-thon in Palo Alto, by application only', u: 'https://lnkd.in/p/d4r35aVZ', p: '/events/ragathon-3.jpg' },
     { d: 'August', t: 'Second place at the Women’s Health Hackathon', text: 'With Team B-taji and HerPeriod.', u: '/certificates/womens-health-result.jpg' },
     { d: 'August', t: 'On a billboard in Times Square', text: 'Topmate showed me in New York as one of its top 0.1% mentors.', u: newyork },
     { d: 'August', t: 'Most liked post of 785 teams at Co-Creating with GPT-5', u: PROOF + 'proof-5.jpg' },
@@ -63,11 +64,11 @@ export const YEARS: Year[] = [
     { d: 'March', t: '5th in datasets and 10th in notebooks on Kaggle', u: 'https://www.linkedin.com/feed/update/urn:li:share:7439809731218558977/' },
     { d: 'March', t: 'dsbro, my own Python package, is on PyPI', u: 'https://pypi.org/project/dsbro/' },
     { d: 'April', t: 'Silver medal for finding forged images in research', u: KAGGLE + 'competitions/recodai-luc-scientific-image-forgery-detection' },
-    { d: 'April', t: 'All 9 puzzles again at Harvard CS50x Puzzle Day', u: 'https://www.linkedin.com/feed/update/urn:li:share:7454807938944208896/' },
+    { d: 'April', t: 'All 9 puzzles again at Harvard CS50x Puzzle Day', u: 'https://www.linkedin.com/feed/update/urn:li:share:7454807938944208896/', p: '/certificates/cs50-2026.jpg' },
     { d: 'May', t: 'Judge again for the Higher Education Commission, 400+ projects', u: '/certificates/hec.jpg' },
     { d: 'May', t: '4th in the AI for Children Challenge at CVPR 2026', u: 'https://www.linkedin.com/feed/update/urn:li:share:7465040277368492032/' },
     { d: 'May', t: 'I built my own small Kaggle: notebooks that run on Kubernetes', u: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7466838741043634176/' },
-    { d: 'June', t: 'Number one in the world', text: 'In Kaggle Datasets, two years after my third Grandmaster title.', u: 'https://kaggle.ibrahimqasmi.com/journey' },
+    { d: 'June', t: 'Number one in the world', text: 'In Kaggle Datasets, two years after my third Grandmaster title.', u: 'https://kaggle.ibrahimqasmi.com/journey', p: '/thoughts/number-one.webp' },
     { d: 'July', t: 'Silver medal in NeuroGolf 2026, 26th of 2,900+ teams', u: 'https://www.kaggle.com/certification/competitions/ibrahimqasimi/neurogolf-2026' },
     { d: 'July', t: 'Finished the Aspire Leaders Program, nine weeks about leadership', u: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7481250798665007105/' },
     { d: 'July', t: 'Six weeks of free research lessons in Urdu, every session recorded', u: 'https://www.linkedin.com/feed/update/urn:li:share:7487660694058901504/' },

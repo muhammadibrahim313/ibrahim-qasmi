@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import ImageViewer from '@/components/ImageViewer';
 import ModeSwitch from '@/components/ModeSwitch';
 import ScrollToTop from '@/components/ScrollToTop';
 import portrait from '@/assets/profile-image.png';
 import { YEARS } from '@/data/news';
+
+const isPicture = (u: string) => /\.(jpe?g|png|webp)$/i.test(u);
+/** Where a line leads, in words */
+const where = (u: string) => isPicture(u) ? 'See the picture' : /linkedin\.com\/(posts|feed)|lnkd\.in/.test(u) ? 'See my post' : /github\.com/.test(u) ? 'See the code' : /doi\.org|arxiv\.org/.test(u) ? 'Read the paper' : /youtube\.com/.test(u) ? 'Open the channel' : 'Open the page';
 
 const NewsPage = () => {
   const [newest, setNewest] = useState(true);
@@ -37,18 +41,23 @@ const NewsPage = () => {
               <h2 id={`y${y.year}`} className="flex flex-wrap items-baseline gap-x-5 text-foreground"><span className="text-5xl sm:text-6xl">{y.year}</span><span className="text-2xl sm:text-3xl">{y.title}</span></h2>
               {/* One line from month to month. The big moments have a full dot and larger letters */}
               <ol className="relative mt-8 ml-[7px] border-l border-border">
-                {list.map((n, i) => (
-                  <li key={n.t}>
-                    <a href={n.u} target="_blank" rel="noopener noreferrer" className={`group relative grid sm:grid-cols-[7rem_1fr] gap-x-4 pl-7 rounded-r-lg hover:bg-primary/5 transition-colors duration-500 ${n.text ? 'py-5' : 'py-2.5'}`}>
-                      <span aria-hidden="true" className={`absolute rounded-full border-2 border-primary transition-transform duration-500 ease-out group-hover:scale-125 ${n.text ? '-left-[8px] top-[1.7rem] h-[15px] w-[15px] bg-primary' : '-left-[5.5px] top-[1.05rem] h-2.5 w-2.5 bg-background'}`} />
-                      <span className={`text-sm text-muted-foreground max-sm:empty:hidden ${n.text ? 'sm:pt-1.5' : 'sm:pt-0.5'}`}>{n.d === list[i - 1]?.d ? '' : n.d}</span>
-                      <span className="min-w-0">
-                        {n.text ? <h3 className="text-2xl leading-snug text-foreground group-hover:text-primary transition-colors duration-500">{n.t}</h3> : <span className="text-foreground group-hover:text-primary transition-colors duration-500">{n.t}</span>}
-                        {n.text && <span className="block mt-1 text-muted-foreground">{n.text}</span>}
-                      </span>
-                    </a>
-                  </li>
-                ))}
+                {list.map((n, i) => {
+                  const picture = n.p ?? (isPicture(n.u) ? n.u : undefined), big = !!n.text;
+                  return (
+                    <li key={n.t} className={`news-line group relative flex gap-4 rounded-r-lg pr-2 hover:bg-primary/5 transition-colors duration-500 ${big ? 'items-start' : 'items-center'}`}>
+                      <span aria-hidden="true" className={`absolute rounded-full border-2 border-primary transition-transform duration-500 ease-out group-hover:scale-125 ${big ? '-left-[8px] top-[1.7rem] h-[15px] w-[15px] bg-primary' : '-left-[5.5px] top-1/2 -mt-[5px] h-2.5 w-2.5 bg-background'}`} />
+                      <a href={n.u} target="_blank" rel="noopener noreferrer" className={`grid min-w-0 flex-1 sm:grid-cols-[7rem_1fr] gap-x-4 pl-7 ${big ? 'py-5' : 'py-2.5'}`}>
+                        <span className={`text-sm text-muted-foreground max-sm:empty:hidden ${big ? 'sm:pt-1.5' : 'sm:pt-0.5'}`}>{n.d === list[i - 1]?.d ? '' : n.d}</span>
+                        <span className="min-w-0">
+                          {big ? <h3 className="text-2xl leading-snug text-foreground group-hover:text-primary transition-colors duration-500">{n.t}</h3> : <span className="text-foreground group-hover:text-primary transition-colors duration-500"><span className="grow-line">{n.t}</span><ArrowUpRight className="news-arrow" aria-hidden="true" /></span>}
+                          {big && <span className="block mt-1 text-muted-foreground">{n.text}</span>}
+                          {big && <span className="mt-2 flex items-center gap-1 text-sm font-semibold text-primary"><span className="grow-line">{where(n.u)}</span><ArrowUpRight className="h-4 w-4" aria-hidden="true" /></span>}
+                        </span>
+                      </a>
+                      {picture && <a href={picture} target="_blank" rel="noopener noreferrer" aria-label={`${n.t}, open the picture`} className={`print news-print ${big ? 'big' : ''}`}><img src={picture} alt="" loading="lazy" /></a>}
+                    </li>
+                  );
+                })}
               </ol>
             </section>
           );
