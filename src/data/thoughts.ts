@@ -5,8 +5,8 @@
  */
 const LINKEDIN = 'https://www.linkedin.com/posts/ibrahimqasmi313_';
 export const THOUGHTS: { d: string; t: string; u?: string; p?: [src: string, alt: string][] }[] = [
-  { d: '1 January 2027, 12:43 at night', t: '2027 started, and I was still working. For me New Year is a day like the others: most of my work happens at night, when everything is quiet. No big promises this time. I open the laptop, and I continue.' },
-  { d: '30 December 2026', t: 'My cup of tea says “hope”. Last year I wrote that hope is a discipline, and I still believe it. Some days you don’t know if the work will pay off. On those days, hope is what lifts you up.', u: 'https://www.linkedin.com/feed/update/urn:li:share:7411410306372976641/' },
+  { d: '1 January 2027, 12:43 at night', t: '2027 started, and I was still working. For me New Year is a day like the others: most of my work happens at night, when everything is quiet. No big promises this time. I open the laptop, and I continue.', p: [['/thoughts/cup-new-year.webp', 'My cup with the word hope in my hand, in front of the laptop at night']] },
+  { d: '30 December 2026', t: 'My cup of tea says “hope”. Last year I wrote that hope is a discipline, and I still believe it. Some days you don’t know if the work will pay off. On those days, hope is what lifts you up.', u: 'https://www.linkedin.com/feed/update/urn:li:share:7411410306372976641/', p: [['/thoughts/cup-hope.webp', 'My cup of tea. It says hope, under a row of small hearts']] },
   { d: '30 December 2026', t: 'With AI, almost anyone can build almost anything. The gap is in how you think. So don’t only ask for the result. Ask it to explain, step by step.' },
   { d: '30 December 2026', t: 'Nobody is perfect, and everybody wastes time. Some days you bloom, some days you grow roots.' },
   { d: '30 December 2026', t: 'Winter evenings, and I am putting everything I have done in one place. When the next chance comes, I want to be ready.' },
