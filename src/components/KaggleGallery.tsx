@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, NotebookText } from 'lucide-react';
 import CardLink from './CardLink';
 import netflix from '@/assets/notebooks/netflix.webp';
 import wine from '@/assets/notebooks/wine.webp';
@@ -40,7 +40,7 @@ const KaggleGallery = () => (
               <p className="text-sm font-semibold text-primary">{field}</p>
               <h3 className="mt-0.5 text-lg text-foreground"><CardLink href={`${SITE}code/${page}`} label={`${name}, open the notebook`}>{name}</CardLink></h3>
               <p className="text-sm text-muted-foreground mt-1 mb-3">{line}</p>
-              <div aria-hidden="true" className="mt-auto border-t border-border/70 pt-2"><p className="group/open inline-flex items-center gap-1.5 py-1.5 font-semibold text-primary"><span className="grow-line">Open notebook</span><ArrowUpRight className="h-[1.15rem] w-[1.15rem] transition-transform duration-500 ease-out group-hover/open:translate-x-1 group-hover/open:-translate-y-1" /></p></div>
+              <div aria-hidden="true" className="mt-auto border-t border-border/70 pt-2"><p className="group/open inline-flex items-center gap-2 py-1.5 font-semibold text-primary"><NotebookText className="h-[1.15rem] w-[1.15rem]" /><span className="grow-line">Open notebook</span></p></div>
             </div>
           </article>
         ))}
