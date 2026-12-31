@@ -28,7 +28,7 @@ export const YEARS: Year[] = [
     { d: 'October', t: 'I joined Grinda.ai in South Korea as an AI engineer', u: 'https://grinda.ai' },
     { d: 'October', t: 'Round 2 of the Meta Hacker Cup', u: PROOF + 'proof-9.jpg' },
     { d: 'November', t: 'In the final of the Aria & Allegro Hackathon', text: 'Top 6 of 63 teams, with Pulse & Prism.', u: LINKEDIN + 'btaji-hackathonlife-weouthere-share-7262044200647462912-1_2t/' },
-    { d: 'November', t: 'Bronze tier at UC Berkeley CALICO, with team BeTa Force', u: PROOF + 'proof-7.jpg' },
+    { d: 'November', t: 'Bronze tier at UC Berkeley CALICO, with team BEta-Force', u: PROOF + 'proof-7.jpg' },
     { d: 'November', t: 'Second place at the WordSprint Hackathon', u: PROOF + 'proof-2.jpg' },
     { d: 'November', t: 'My first big talk: how to master Kaggle, at Data Fest 2024', u: PROOF + 'proof-data-seekho.jpg' },
     { d: 'December', t: '22nd in the world at Advent of Code', text: '25 days of puzzles. On the overall leaderboard I was 22nd, and second from Pakistan.', u: 'https://adventofcode.com/2024/leaderboard' },
