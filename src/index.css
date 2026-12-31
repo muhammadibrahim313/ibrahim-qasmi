@@ -431,3 +431,57 @@ a:hover>.grow-line,button:hover>.grow-line,.group:hover>p>.grow-line{background-
 
 /* A click on a card opens it, and its words can be marked */
 article:has(a[data-card]){cursor:pointer}
+
+/* A link inside a sentence, and "Open notebook" on its card, get the same line */
+a.grow-line:hover,article.group:hover p[aria-hidden]>.grow-line{background-size:100% 1.5px}
+
+/* Glass: the menu. The blur is on a layer of its own, so the list that opens from the menu can blur the page too */
+.glass{isolation:isolate}
+.glass::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,hsl(var(--card) / .62),hsl(var(--background) / .48));-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid hsl(var(--foreground) / .16);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .1),0 12px 34px -16px rgb(0 0 0 / .55)}
+.glass-list{background:hsl(var(--card) / .78);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);border:1px solid hsl(var(--foreground) / .16);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .08),0 24px 50px -20px rgb(0 0 0 / .6)!important}
+
+/* Times Square: the bulbs of a theatre sign run around the photo */
+.bulbs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bulbs rect{x:9px;y:9px;width:calc(100% - 18px);height:calc(100% - 18px);rx:9px;fill:none;stroke:#ffe2a0;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 28;opacity:.4}
+.bulbs .halo{stroke:#ffb93b;stroke-width:13;opacity:.12}
+.bulbs .second{stroke-dashoffset:14}
+.seen .bulbs rect{animation:bulb 1.3s ease-in-out 5}.seen .bulbs .halo{animation-name:halo}.seen .bulbs .second{animation-delay:.65s}
+.group:hover .bulbs rect{animation:bulb 1.3s ease-in-out infinite}.group:hover .bulbs .halo{animation-name:halo}.group:hover .bulbs .second{animation-delay:.65s}
+@keyframes bulb{50%{opacity:1}}@keyframes halo{50%{opacity:.42}}
+
+/* 3x Grandmaster: a golden light runs around the card */
+@property --turn{syntax:'<angle>';inherits:false;initial-value:0deg}
+.gold::after{content:'';position:absolute;inset:0;z-index:5;padding:2px;border-radius:inherit;pointer-events:none;opacity:0;background:conic-gradient(from var(--turn),transparent 0 58%,#8a6414 70%,#ffc93c 88%,#fff3c4 95%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.gold.seen::after{animation:turn 2.6s linear 3,gold-in 7.8s ease both}.gold:hover::after{opacity:1;animation:turn 2.6s linear infinite}
+@keyframes turn{to{--turn:360deg}}@keyframes gold-in{8%,86%{opacity:1}100%{opacity:0}}
+
+/* The Kaggle journey: the way draws itself, and the steps light up one after the other */
+.way.seen>svg{animation:way 2.2s cubic-bezier(.45,.1,.35,1) both}
+@keyframes way{from{clip-path:inset(-20% 100% 0 0)}to{clip-path:inset(-20% 0 0 0)}}
+.way.seen .step{animation:step-in .55s cubic-bezier(.34,1.7,.6,1) calc(var(--i) * .28s) both}
+.way .step::after{content:'';position:absolute;inset:-2px;border-radius:999px;border:2px solid hsl(var(--primary));opacity:0}
+.way.seen .step::after{animation:ring 1s ease-out calc(var(--i) * .28s + .12s)}
+.way.seen .step.top::after{border-color:#ffc93c;animation:ring 1.3s ease-out calc(var(--i) * .28s + .12s) 3}
+@keyframes step-in{from{scale:.35;opacity:.15}}@keyframes ring{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(2.1)}}
+
+/* The drawer with all hackathons */
+.drawer{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .75s cubic-bezier(.22,1,.36,1),visibility 0s .75s}
+.drawer.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .75s cubic-bezier(.22,1,.36,1),visibility 0s}
+.drawer>div{overflow:hidden;min-height:0}
+.drawer li{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1),background-color .5s}
+.drawer.open li{opacity:1;transform:none;transition-delay:calc(var(--i) * 28ms + .12s),calc(var(--i) * 28ms + .12s),0s}
+.fan>span{transition:margin .6s cubic-bezier(.22,1,.36,1)}.fan>span+span{margin-left:-.6rem}
+@media (hover:hover){button:hover .fan>span+span{margin-left:.2rem}}
+
+@media (prefers-reduced-motion:reduce){.bulbs rect,.gold::after,.way.seen>svg,.way.seen .step,.way .step::after{animation:none!important}.drawer,.drawer li{transition:none!important}}
+
+/* News: small prints at the right, and where a line leads */
+.news-print{width:5.2rem;padding:.25rem .25rem .7rem;margin:.35rem 0;box-shadow:0 6px 16px rgb(0 0 0 / .3)}.news-print.big{width:8.4rem;padding:.35rem .35rem 1rem}
+@media (max-width:639px){.news-print,.news-print.big{width:4.6rem;padding:.22rem .22rem .6rem}}
+.news-line:nth-child(even) .news-print{rotate:-3deg}
+@media (hover:hover){.news-print:hover{rotate:0deg!important;scale:1.35;z-index:2}}
+.news-arrow{display:inline;height:1rem;width:1rem;margin-left:.3rem;margin-right:-1.3rem;color:hsl(var(--primary));opacity:0;transition:opacity .4s}
+.news-line a:is(:hover,:focus-visible) .news-arrow{opacity:1}.news-line a:is(:hover,:focus-visible) .grow-line{background-size:100% 1.5px}
+.title{font-family:Philosopher,Georgia,serif!important}
+:root[data-mode=light] .glass::before{background:linear-gradient(180deg,hsl(var(--card) / .84),hsl(var(--background) / .74))}
+:root[data-mode=light] .glass-list{background:hsl(var(--card) / .9)}
