@@ -23,6 +23,7 @@
 
 - Published: DATE, domain-aware transformer ensembles for extremism detection, Scientific Reports, 2026: https://doi.org/10.1038/s41598-026-80011-4
 - AI for Children Challenge, CVPR 2026 workshop: 2nd in gait scoring and 4th overall of the 7 teams in the final evaluation. The organisers' paper describes the method: https://arxiv.org/abs/2608.00356
+- CVPR 2026 workshop on computer vision for children: report accepted, and invited as a contributor
 - Seven preprints and four papers in review, on medical imaging and on what language models learn and forget
 - All papers: https://research.ibrahimqasmi.com
 
