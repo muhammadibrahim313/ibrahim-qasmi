@@ -41,6 +41,9 @@
 
 - Instructor, mentor and judge in the generative AI training of HEC Pakistan (three cohorts, 900+ project submissions), and trainer and mentor in the one of the Pakistan Engineering Council
 - Founder of BTAJI Crew: free lessons on doing research from zero, in Urdu: https://btaji-crew.ibrahimqasmi.com
+- Local judge at the NASA Space Apps Challenge 2026, and judge of the Teens in AI Global Challenge 2027
+- Section leader at Code in Place, the Python course of Stanford, 2026
+- Taught NumPy, pandas, Git and GitHub in the Python course of BioSkillz, 2026: https://www.youtube.com/playlist?list=PLOMPeCDSq-kc
 - Topmate Top 0.1% mentor, shown on a billboard in Times Square, New York
 - Recordings and code of the classes: https://github.com/muhammadibrahim313/teaching-sessions
 
