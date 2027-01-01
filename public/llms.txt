@@ -35,7 +35,7 @@
 - Meta Hacker Cup: Round 2 in 2024, Round 1 in 2025
 - Advent of Code 2024: 22nd in the world, 2nd in Pakistan
 - Harvard CS50x Puzzle Day: 9 of 9 puzzles in 2025 and again in 2026
-- Hosted three competitions of their own: WebMind (2025), StormCost and OBSCURA (2026)
+- Host of three competitions: WebMind (2025), StormCost and OBSCURA (2026)
 
 ## Teaching
 
