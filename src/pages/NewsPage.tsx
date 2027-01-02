@@ -8,7 +8,7 @@ import { YEARS } from '@/data/news';
 
 const isPicture = (u: string) => /\.(jpe?g|png|webp)$/i.test(u);
 /** Where a line leads, in words */
-const where = (u: string) => isPicture(u) ? 'See the picture' : /linkedin\.com\/(posts|feed)|lnkd\.in/.test(u) ? 'See my post' : /github\.com/.test(u) ? 'See the code' : /doi\.org|arxiv\.org/.test(u) ? 'Read the paper' : /youtube\.com/.test(u) ? 'Open the channel' : 'Open the page';
+const where = (u: string) => isPicture(u) ? 'See the picture' : /linkedin\.com\/(posts|feed)|lnkd\.in/.test(u) ? 'See my post' : /github\.com/.test(u) ? 'See the code' : /doi\.org|arxiv\.org|mdpi\.com/.test(u) ? 'Read the paper' : /youtube\.com/.test(u) ? 'Open the channel' : 'Open the page';
 
 const NewsPage = () => {
   const [newest, setNewest] = useState(true);
