@@ -24,7 +24,7 @@ My research and academic pages live on their own subdomains, linked above.
 - **Skills and Projects:** what I work with and things I've built, with links to code and demos
 - **Experience and Education:** where I've worked and my degree at BZU
 - **Mentorship and community:** Topmate, teaching, BTAJI Crew and the events I've hosted or judged
-- **Publications:** preprints and papers under review
+- **Publications:** two journal papers, preprints and papers under review
 - **Blogs:** competition write-ups and notes, including my CSIRO solution
 - **Recommendations and testimonials:** what people I've worked with say
 - **Contact:** how to reach me
