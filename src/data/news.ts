@@ -92,4 +92,7 @@ export const YEARS: Year[] = [
     { d: 'December', t: 'This website is new, and it has a page with my services', u: '/services' },
     { d: 'December', t: 'Chai with Ibrahim: a free call of 23 minutes, for any question', u: 'https://topmate.io/ibrahim_qasmi/1438919' },
   ] },
+  { year: '2027', title: 'It goes on', list: [
+    { d: 'January', t: 'Published in the journal Information: AI that explains skin lesions', text: 'My first journal paper as first author. The model reads photos of skin lesions and writes a short report with the signs doctors use.', u: 'https://www.mdpi.com/2078-2489/18/1/32' },
+  ] },
 ];
