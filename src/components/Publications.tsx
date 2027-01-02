@@ -1,6 +1,7 @@
 import Go from '@/components/Go';
 import { ArrowRight, BrainCircuit, Eye, Footprints, HeartPulse, Merge, ScanSearch, SlidersHorizontal, type LucideIcon } from 'lucide-react';
 import CardLink from '@/components/CardLink';
+import SkinSigns from '@/components/SkinSigns';
 import phone from '@/assets/kaggle/unsplash/06-extremism.jpg';
 
 // Each preprint is one question, the same words as on my research site
@@ -23,8 +24,18 @@ const Publications = () => (
           <p className="text-muted-foreground text-lg">Every paper starts with one question.</p>
         </div>
 
-        {/* The published one, with a picture */}
-        <article className="group relative grid md:grid-cols-[1.1fr_1fr] overflow-hidden rounded-xl border border-border bg-card/50 hover:border-primary transition-colors duration-500">
+        {/* The published ones, each with a picture */}
+        <article className="group relative grid md:grid-cols-[1fr_1.1fr] overflow-hidden rounded-xl border border-border bg-card/50 hover:border-primary transition-colors duration-500">
+          <div className="aspect-[16/10] md:aspect-auto md:min-h-[21rem] overflow-hidden"><div className="w-full h-full group-hover:scale-105 transition-transform duration-700"><SkinSigns /></div></div>
+          <div className="p-6 sm:p-9 flex flex-col justify-center">
+            <p className="text-primary font-semibold">Published in the journal Information, January 2027</p>
+            <h3 className="text-3xl lg:text-[2.6rem] text-foreground mt-3 leading-tight"><CardLink href="https://www.mdpi.com/2078-2489/18/1/32">Can a model explain a skin lesion the way a doctor would?</CardLink></h3>
+            <p className="text-muted-foreground mt-4">It looks at a small photo and writes a short report with the five signs doctors use. This is research, not a tool for patients.</p>
+            <p className="text-sm text-muted-foreground mt-4">First author, with Tayyab Sajjad, Abdullah Wahbeh and Omar El-Gayar</p>
+          </div>
+        </article>
+
+        <article className="mt-6 group relative grid md:grid-cols-[1.1fr_1fr] overflow-hidden rounded-xl border border-border bg-card/50 hover:border-primary transition-colors duration-500">
           <div className="p-6 sm:p-9 flex flex-col justify-center max-md:order-last">
             <p className="text-primary font-semibold">Published in Scientific Reports, November 2026</p>
             <h3 className="text-3xl lg:text-[2.6rem] text-foreground mt-3 leading-tight"><CardLink href="https://doi.org/10.1038/s41598-026-80011-4">Can a model tell you when to trust it on extremist posts?</CardLink></h3>
@@ -51,7 +62,7 @@ const Publications = () => (
         </ul>
 
         <div className="flex flex-wrap items-center justify-between gap-4 mt-6">
-          <p className="text-muted-foreground">Four more papers are in review.</p>
+          <p className="text-muted-foreground">Three more papers are in review.</p>
           <a href="https://research.ibrahimqasmi.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90">See all my research <ArrowRight className="h-5 w-5" /></a>
         </div>
       </div>
